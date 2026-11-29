@@ -245,6 +245,15 @@ jobs:
           capy_dir.mkdir(parents=True, exist_ok=True)
           (capy_dir / "index.html").write_bytes(capy_html)
 
+          # Vocab Racer 3D, published independently at /vocab-racer-3d/.
+          vocab_src = Path("vocab-racer-3d/index.html")
+          vocab_html = vocab_src.read_bytes()
+          if not vocab_html.lstrip().lower().startswith(b"<!doctype html>") or not vocab_html.rstrip().lower().endswith(b"</html>"):
+              raise SystemExit("Unexpected Vocab Racer HTML")
+          vocab_dir = out / "vocab-racer-3d"
+          vocab_dir.mkdir(parents=True, exist_ok=True)
+          (vocab_dir / "index.html").write_bytes(vocab_html)
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
