@@ -255,8 +255,23 @@ function drawRegularPolygon(n,rotation=90){
 puzzle(9,'兩條直線交於一點。',125,'相鄰的兩角組成平角，X ＝ 180° − 55° ＝ 125°。',()=>{
  const rays=[0,55,180,235].map(a=>move(center,a,110));line(rays[0],rays[2]);line(rays[1],rays[3]);ang(center,rays[0],rays[1],55);ang(center,rays[1],rays[2],'X');
 });
-puzzle(10,'圖中四邊形有三個角已標出。',100,'四邊形內角和為 360°。X ＝ 360° − 90° − 90° − 80° ＝ 100°。',()=>{
- const a=p(0,0),b=p(180,0),c=p(180,-80),d=p(0,-80-180*Math.tan(10*rad));trace(a,b,c,d,a);ang(a,b,d,'□');ang(b,a,c,'□');ang(d,a,c,80);ang(c,d,b,'X');
+function concaveOutline(vertices){
+ parts.push('<polygon points="'+vertices.join(' ')+'" fill="#e5f4ff"/>');
+ trace(...vertices,vertices[0]);
+}
+function reflexAngle(v,a,b,label,r=27){
+ const start=dir(v,a),short=((dir(v,b)-start+540)%360)-180;
+ const turn=short>0?short-360:short+360,first=move(v,start,r),last=move(v,start+turn,r);
+ const arc=' A'+r+' '+r+' 0 1 '+(turn<0?1:0)+' '+last;
+ const color=label==='X'?pink:blue;
+ parts.push('<path d="M'+v+' L'+first+arc+' Z" fill="'+(label==='X'?'#fad9e4':'#cae6f8')+'"/>');
+ parts.push('<path d="M'+first+arc+'" fill="none" stroke="'+color+'" stroke-width="2"/>');
+ txt(move(v,start+turn/2,r+14),label==='X'?label:label+'°',color);
+}
+puzzle(10,'求 L 形六邊形在轉角處的內角 X。',270,
+ '凹頂點周圍一圈是 360°。缺口處的直角占 90°，所以圖形內側的 X＝360° − 90°＝270°。',()=>{
+ const a=p(0,0),b=p(220,0),c=p(220,-75),d=p(85,-75),e=p(85,-175),f=p(0,-175);
+ concaveOutline([a,b,c,d,e,f]);ang(d,c,e,'□');reflexAngle(d,c,e,'X',26);
 });
 puzzle(19,'圖形是正九邊形，一邊向外延長。',40,'正九邊形的九個外角相等。360° ÷ 9 ＝ 40°。',()=>{
  const v=drawRegularPolygon(9,70),e=move(v[1],dir(v[0],v[1]),80);line(v[1],e);ang(v[1],e,v[2],'X',20);
@@ -289,15 +304,10 @@ puzzle(40,'ABCD 是正方形。求 X ＝ ?。',65,
  ang(a,e,f,45,37);ang(f,b,a,70,24);ang(e,a,f,'X',27);
  for(const [v,label,aim] of [[a,'A',150],[b,'B',40],[c,'C',-40],[d,'D',-140],[e,'E',-90],[f,'F',0]])txt(move(v,aim,16),label,ink);
 });
-puzzle(18,'ABCDEF 是正六邊形，AG 平分 ∠CAF。求 ∠CAG。',45,
- '每個內角都是 120°。在 △ABC 中，AB＝BC，頂角 B 為 120°，所以 ∠BAC＝30°。從內角 ∠BAF 扣掉 30°，得到 ∠CAF＝90°。AG 平分此角，故 X＝45°。',()=>{
- const v=drawRegularPolygon(6),[a,b,c,,,f]=v;
- const bearing=dir(a,c)+((dir(a,f)-dir(a,c)+540)%360-180)/2;
- const g=move(a,bearing,104);
- line(a,c);line(a,g);
- ang(a,c,g,'X',41);ang(a,c,g,'○',19);ang(a,g,f,'○',19);
- v.forEach((vertex,i)=>txt(move(vertex,90+i*60,14),'ABCDEF'[i],ink));
- namedPoint(g,'G',0);
+puzzle(18,'求箭頭形凹四邊形的內角 X。',220,
+ '凹四邊形的內角和也是 360°，凹頂點要算圖形內側的大角。扣掉其餘三角，X＝360° − 60° − 40° − 40°＝220°。',()=>{
+ const a=p(-120,0),b=p(0,-120*Math.tan(60*rad)),c=p(120,0),d=p(0,-120*Math.tan(20*rad));
+ concaveOutline([a,b,c,d]);ang(a,b,d,40,28);ang(b,a,c,60,24);ang(c,b,d,40,28);reflexAngle(d,a,c,'X',24);
 });
 function ringAt(o,r){
  points.push(p(o[0]-r,o[1]-r),p(o[0]+r,o[1]+r));
@@ -354,12 +364,12 @@ puzzle(43,'右側的外角由射線平分；帶箭頭的兩段平行。',30,
  ang(a,b,c,35,28);ang(b,c,a,50,29);ang(b,ext,bisector,'○',23);ang(b,bisector,c,'○',23);
  ang(c,a,parallel,'X',27);
 });
-circleLevel(44,'','水平線段是直徑，右側直線是切線。',55,
- '依弦切角定理，與 35° 弦切角同弧的圓周角也是 35°，這條弦所對的小弧為 70°。上半圓剩下的弧為 180° − 70° ＝ 110°。X 對著這段弧，所以 X ＝ 55°。',()=>{
- circleOutline(false);
- const left=rim(180),right=rim(0),upper=rim(70),lower=rim(285),tangent=move(right,90,108);
- line(left,right);line(right,upper);trace(left,lower,upper);line(move(right,270,40),tangent);
- ang(right,tangent,upper,35,25);ang(lower,left,upper,'X',25);
+circleLevel(44,'','O 是圓心，陰影為凹四邊形 ABCO。直線在 A 點與圓相切。求 ∠BCO。',35,
+ '凹角是 240°，對應從 A 經 B 到 C 的弧。切線與弦 AB 夾 65°，由弦切角定理，小弧 AB＝130°。因此弧 BC＝240° − 130°＝110°。連接 OB 得等腰三角形 BOC，X＝（180° − 110°）÷ 2＝35°。',()=>{
+ const o=center,a=rim(0),b=rim(130),c=rim(240),t=move(a,90,105);
+ circleOutline(false);concaveOutline([a,b,c,o]);line(move(a,270,38),t);
+ reflexAngle(o,c,a,240,25);ang(a,t,b,65,21);ang(c,b,o,'X',23);
+ for(const [v,label,h] of [[a,'A',325],[b,'B',130],[c,'C',240],[o,'O',305]])namedPoint(v,label,h);
 });
 circleLevel(45,'','弦 AB、CD 交於 P，E 在 PB 上。\nPA＝3，PB＝8，PC＝4，PE＝6',55,
  '由圓內冪，PC × PD ＝ PA × PB ＝ 24，故 PD ＝ 6。PD 與 PE 等長，所以三角形 PDE 的兩底角相等，X ＝（180° − 70°）÷ 2 ＝ 55°。',()=>{
@@ -399,11 +409,18 @@ puzzle(32,'ABCD 是正方形。E、F 在 BC 上。',70,
  line(a,e);line(a,f);ang(a,d,f,50,25);ang(a,b,e,'○',39);ang(a,e,f,'○',39);
  ang(b,a,c,'□');ang(e,a,b,'X',22);txt(move(e,0,16),'E',ink);txt(move(f,0,16),'F',ink);
 });
-puzzle(33,'ABCD 是正方形，P 在正方形內。',110,
- '∠DAP 為 55°，因此 ∠PAB ＝ 90° − 55° ＝ 35°。∠PBA 與 ∠PAB 有相同的小圈，也是 35°。由三角形 APB 的內角和可得 X ＝ 180° − 35° − 35° ＝ 110°。',()=>{
- const {a,b,d}=squareForPuzzle(),inside=p(120,-120*Math.tan(35*rad));
- trace(a,inside,b);ang(a,d,inside,55,25);ang(a,inside,b,'○',27);ang(b,a,inside,'○',27);
- ang(inside,a,b,'X',22);txt(move(inside,90,15),'P',ink);
+puzzle(33,'五芒星的虛線是星邊的延伸。求第五個尖角 X。',35,
+ '沿著直線從一個星尖走到隔一個的星尖，走完五段後，方向共轉了兩圈（720°）。每次轉角與對應的尖角合計 180°，故五個尖角和為 5 × 180° − 720°＝180°。扣掉其餘四個尖角，X＝35°。',()=>{
+ const tips=[90,150,220,300,360].map(h=>move(center,h,155));
+ const cross=(u,v)=>u[0]*v[1]-u[1]*v[0],sub=(u,v)=>p(u[0]-v[0],u[1]-v[1]);
+ const notches=tips.map((v,i)=>{
+  const w=tips[(i+1)%5],ray=sub(tips[(i+2)%5],v),other=sub(tips[(i+4)%5],w);
+  const t=cross(sub(w,v),other)/cross(ray,other);return p(v[0]+t*ray[0],v[1]+t*ray[1]);
+ });
+ concaveOutline(tips.flatMap((v,i)=>[v,notches[i]]));
+ parts.push('<polygon points="'+notches.join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="1.4" stroke-dasharray="4 5"/>');
+ const labels=[40,30,45,30,'X'];
+ tips.forEach((v,i)=>ang(v,notches[(i+4)%5],notches[i],labels[i],23));
 });
 puzzle(36,'ABCD 是正方形，AC 是對角線。E、F 在 BC 上。',105,
  '正方形的對角線使 ∠BAC 為 45°。扣除 ∠CAE 的 15°，∠BAE 為 30°。兩個小圈表示 AF 平分 ∠BAE，故 ∠BAF 為 15°。∠AFC 是三角形 ABF 在 F 的外角，X ＝ 90° ＋ 15° ＝ 105°。',()=>{
@@ -450,11 +467,11 @@ circleLevel(21,'','PA、PB 分別與圓相切於 A、B，小弧 AB 為 120°。'
  trace(a,outside,b);ang(outside,a,b,'X',27);
  namedPoint(a,'A',65);namedPoint(b,'B',295);namedPoint(outside,'P',0);
 });
-puzzle(22,'ABCD 是正方形。E 在 BC 上，O 是 △ABE 的外心。',55,
- '△ABE 在 B 處為直角，所以外心 O 是斜邊 AE 的中點。OA＝OB，故 ∠ABO＝∠BAO＝35°。由正方形的直角得 X＝90° − 35°＝55°。',()=>{
- const {a,b,c}=squareForPuzzle(),e=p(240,-240*Math.tan(35*rad)),o=midpoint(a,e);
- line(a,e);line(b,o);ang(a,b,e,35,30);ang(b,o,c,'X',30);
- namedPoint(e,'E',0);namedPoint(o,'O',95);
+puzzle(22,'凹五邊形的左上角被平分。求其中一半 X。',25,
+ '五邊形的內角和為 540°。左上角為 540° − 90° − 90° − 60° − 250°＝50°。兩個小圈表示等角，所以 X＝25°。',()=>{
+ const a=p(0,0),b=p(240,0),c=p(240,-180),d=p(100,-180+140*Math.tan(30*rad)),e=p(0,d[1]-100*Math.tan(40*rad)),g=move(e,-65,92);
+ concaveOutline([a,b,c,d,e]);line(e,g);ang(a,b,e,'□');ang(b,a,c,'□');ang(c,b,d,60,24);
+ reflexAngle(d,c,e,250,21);ang(e,a,g,'X',40);ang(e,a,g,'○',18);ang(e,g,d,'○',18);
 });
 puzzle(23,'ABCD 是正方形。P 在正方形內，I 是 △ABP 的內心。',30,
  '∠BAP＝90° − 35°＝55°。在 △ABP 中，∠APB＝180° − 55° − 65°＝60°。PI 平分 ∠APB，所以 X＝30°。',()=>{
