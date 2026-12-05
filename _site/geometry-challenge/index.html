@@ -126,6 +126,9 @@ header{background:linear-gradient(110deg,#d3edff,#e6f6ff);color:#275574;border-c
 .levelIcon{display:inline-block;pointer-events:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(12px,2.5vh,22px);line-height:1.12;animation:iconSway 2.8s ease-in-out infinite alternate}
 @keyframes iconSway{from{transform:translateX(-2px) rotate(-3deg)}to{transform:translateX(2px) rotate(3deg)}}
 @media(max-height:510px) and (orientation:landscape){#levels button{flex-direction:row;gap:3px}.levelIcon{font-size:12px}}
+@media (max-width:700px), (pointer:coarse) and (max-height:540px) and (max-width:1100px){
+ #levels .levelIcon{font-size:clamp(9px,1.6vh,14px)}
+}
 @media(prefers-reduced-motion:reduce){.levelIcon{animation:none}}
 #win .seal{background:transparent;color:#ffc72e;font-size:clamp(38px,7vh,62px);line-height:1;text-shadow:0 2px 0 #bd7908,0 0 12px #ffda59;animation:none}
 #win[open] .seal{animation:goldPulse 1.15s ease-in-out infinite}
@@ -398,6 +401,20 @@ function map(){
  $('count').textContent='已通過 '+done.size+' / 50 關';$('mapTitle').focus();
 }
 $('mapBtn').onclick=map;$('again').onclick=()=>{$('win').close();show(current)};$('next').onclick=()=>{$('win').close();if(current===49)map();else show(current+1)};const compact=matchMedia('(max-width:700px),(max-height:540px) and (max-width:1100px)');
+const desktopPointer=matchMedia('(pointer:fine)');
+let spaceHeld=false;
+document.addEventListener('keydown',event=>{
+ if(event.code!=='Space' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
+ if(spaceHeld){event.preventDefault();return}
+ if(event.repeat || !desktopPointer.matches || document.documentElement.dataset.screen!=='game' || $('win').open)return;
+ event.preventDefault();
+ spaceHeld=true;
+ answer(null);
+});
+document.addEventListener('keyup',event=>{
+ if(event.code==='Space' && spaceHeld){event.preventDefault();spaceHeld=false}
+});
+window.addEventListener('blur',()=>{spaceHeld=false});
 function syncInput(){const val=$('val');val.readOnly=compact.matches;val.inputMode=compact.matches?'none':'decimal'}
 compact.addEventListener('change',syncInput);syncInput();
 function setLoadPercent(value){
