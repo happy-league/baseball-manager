@@ -374,6 +374,40 @@ puzzle(47,'兩底角的外角平分線在底邊下方相交。',70,
  ang(cross,a,b,55,23);ang(c,a,b,'X',23);
 });
 
+function squareForPuzzle(){
+ const a=p(0,0), b=p(240,0), c=p(240,-240), d=p(0,-240);
+ trace(a,b,c,d,a);
+ for(const [v,label,bearing] of [[a,'A',215],[b,'B',325],[c,'C',35],[d,'D',145]])txt(move(v,bearing,16),label,ink);
+ return {a,b,c,d};
+}
+puzzle(32,'ABCD 是正方形。E、F 在 BC 上。',70,
+ '∠DAF 為 50°，所以 ∠BAF ＝ 90° − 50° ＝ 40°。兩個小圈表示 AE 平分 ∠BAF，故 ∠BAE 為 20°。在直角三角形 ABE 中，X ＝ 90° − 20° ＝ 70°。',()=>{
+ const {a,b,c,d}=squareForPuzzle();
+ const e=p(240,-240*Math.tan(20*rad)),f=p(240,-240*Math.tan(40*rad));
+ line(a,e);line(a,f);ang(a,d,f,50,25);ang(a,b,e,'○',39);ang(a,e,f,'○',39);
+ ang(b,a,c,'□');ang(e,a,b,'X',22);txt(move(e,0,16),'E',ink);txt(move(f,0,16),'F',ink);
+});
+puzzle(33,'ABCD 是正方形，P 在正方形內。',110,
+ '∠DAP 為 55°，因此 ∠PAB ＝ 90° − 55° ＝ 35°。∠PBA 與 ∠PAB 有相同的小圈，也是 35°。由三角形 APB 的內角和可得 X ＝ 180° − 35° − 35° ＝ 110°。',()=>{
+ const {a,b,d}=squareForPuzzle(),inside=p(120,-120*Math.tan(35*rad));
+ trace(a,inside,b);ang(a,d,inside,55,25);ang(a,inside,b,'○',27);ang(b,a,inside,'○',27);
+ ang(inside,a,b,'X',22);txt(move(inside,90,15),'P',ink);
+});
+puzzle(36,'ABCD 是正方形，AC 是對角線。E、F 在 BC 上。',105,
+ '正方形的對角線使 ∠BAC 為 45°。扣除 ∠CAE 的 15°，∠BAE 為 30°。兩個小圈表示 AF 平分 ∠BAE，故 ∠BAF 為 15°。∠AFC 是三角形 ABF 在 F 的外角，X ＝ 90° ＋ 15° ＝ 105°。',()=>{
+ const {a,b,c}=squareForPuzzle();
+ const e=p(240,-240*Math.tan(30*rad)),f=p(240,-240*Math.tan(15*rad));
+ line(a,c);line(a,e);line(a,f);ang(a,c,e,15,58);ang(a,e,f,'○',38);ang(a,f,b,'○',38);
+ ang(b,a,f,'□');ang(f,a,c,'X',21);txt(move(e,0,16),'E',ink);txt(move(f,0,16),'F',ink);
+});
+puzzle(37,'ABCD 是正方形，P 在正方形內。求 ∠ADP。',70,
+ '∠ABP＝65°，與它有相同小圈的 ∠BPA 也是 65°，所以 ∠BAP＝50°，而 AP＝AB。正方形的 AB＝AD，因此 AP＝AD，且 ∠DAP＝90° − 50°＝40°。三角形 ADP 的兩底角相等，X＝（180° − 40°）÷ 2＝70°。',()=>{
+ const {a,b,d}=squareForPuzzle(),inside=move(a,50,240);
+ trace(d,inside,b);line(a,inside);
+ ang(b,a,inside,'○',29);ang(inside,b,a,'○',29);
+ txt(move(b,147.5,49),'65°',blue);ang(d,a,inside,'X',24);txt(move(inside,68,16),'P',ink);
+});
+
 let current=0,done=new Set(),key='angleAtlas50.v1';
 try{let data=JSON.parse(localStorage.getItem(key));if(data){current=Number.isInteger(data.current)&&data.current>=0&&data.current<50?data.current:0;done=new Set(data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<50&&(data.edition===2||!Q[n].condition)))}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify({edition:2,current,done:[...done]}))}catch{}}
