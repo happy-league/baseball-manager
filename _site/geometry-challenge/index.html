@@ -303,10 +303,14 @@ function ringAt(o,r){
  points.push(p(o[0]-r,o[1]-r),p(o[0]+r,o[1]+r));
  parts.push('<circle cx="'+o[0]+'" cy="'+o[1]+'" r="'+r+'" fill="none" stroke="'+ink+'" stroke-width="2.7"/>');
 }
-circleLevel(48,'','PT 為切線；P、A、M、B 依序共線。\nPA＝2，PB＝8，PM＝4',65,'切線與割線的圓外冪給出 PT² ＝ PA × PB ＝ 16，所以 PT ＝ 4 ＝ PM。等腰三角形 PMT 的底角 X ＝（180° − 50°）÷ 2 ＝ 65°。',()=>{
- const P=center,a=p(44,0),m=p(88,0),b=p(176,0),t=move(P,50,88),o=p(110,-(88-110*Math.cos(50*rad))/Math.sin(50*rad));
- ringAt(o,Math.hypot(o[0]-a[0],o[1]));line(P,b);trace(P,t,m);ang(P,t,b,50,22);ang(m,P,t,'X',19);
- for(const [v,k,aim] of [[P,'P',180],[a,'A',245],[m,'M',270],[b,'B',0],[t,'T',100]])txt(move(v,aim,13),k,ink);
+circleLevel(48,'','PT 在 T 點與圓相切。割線上依序為 P、A、M、B。遠弧 TB 比近弧 TA 多 80°。\nPA＝4，PB＝9，PM＝6。求 ∠PMT。',70,
+ '由切線與割線的圓外角定理，∠TPM＝80° ÷ 2＝40°。由圓外冪得 PT²＝PA × PB＝36，因此 PT＝6＝PM。△PMT 的兩底角相等，X＝（180° − 40°）÷ 2＝70°。',()=>{
+ const unit=25,outside=center,a=p(4*unit,0),m=p(6*unit,0),b=p(9*unit,0);
+ const tangentLength=6*unit,t=move(outside,40,tangentLength),ox=(a[0]+b[0])/2;
+ const o=p(ox,(ox*Math.cos(40*rad)-tangentLength)/Math.sin(40*rad));
+ ringAt(o,Math.hypot(o[0]-a[0],o[1]));line(outside,b);trace(outside,t,m);
+ ang(m,outside,t,'X',24);
+ for(const [v,label,bearing] of [[outside,'P',180],[a,'A',250],[m,'M',270],[b,'B',0],[t,'T',105]])namedPoint(v,label,bearing);
 });
 
 puzzle(35,'左底角與右側外角各被平分。帶箭頭的兩條斜線平行。',35,
@@ -325,15 +329,14 @@ puzzle(35,'左底角與右側外角各被平分。帶箭頭的兩條斜線平行
  ang(right,extension,tip,'☆',24);ang(right,tip,top,'☆',24);
  ang(top,left,right,70,21);ang(tip,start,right,'X',28);
 });
-puzzle(41,'底邊兩端各畫一條角平分線。',70,
- '兩條角平分線與底邊圍成的小三角形，兩底角合計 180° − 125° ＝ 55°。原三角形的兩底角合計 110°，所以 X ＝ 180° − 110° ＝ 70°。',()=>{
- const [left,right,top]=tri(50,60);
- const distance=250*Math.sin(30*rad)/Math.sin(125*rad);
- const meeting=move(left,25,distance);
- trace(left,meeting,right);
- ang(left,right,meeting,'○',38);ang(left,meeting,top,'○',38);
- ang(right,top,meeting,'☆',30);ang(right,meeting,left,'☆',30);
- ang(meeting,left,right,125,17);ang(top,left,right,'X',25);
+circleLevel(41,'','PT 在 T 點與圓相切；割線從 P 依序通過 N、F。求 ∠TFN。',30,
+ '圓周角 ∠TKF＝65°，所對的遠弧 TF 為 130°。圓外角 ∠TPN＝35°，所以遠弧比近弧多 70°。近弧 TN 為 130° − 70°＝60°，同弧所對的 X＝30°。',()=>{
+ circleOutline(false);
+ const t=rim(0),n=rim(60),f=rim(230),k=rim(130);
+ const outside=p(t[0],n[1]+(t[0]-n[0])*(f[1]-n[1])/(f[0]-n[0]));
+ trace(t,outside,f,t);trace(t,k,f);
+ ang(outside,t,n,35,24);ang(k,t,f,65,23);ang(f,t,n,'X',28);
+ for(const [v,label,bearing] of [[outside,'P',70],[t,'T',0],[n,'N',70],[f,'F',225],[k,'K',130]])namedPoint(v,label,bearing);
 });
 circleLevel(42,'','兩條切線相交於圓外。X 的頂點在兩切點之間的小弧上。',125,
  '連接圓心與兩切點。兩條半徑分別垂直於切線，所以兩切點間的小弧為 180° − 70° ＝ 110°。X 對應的大弧為 360° − 110° ＝ 250°，因此 X ＝ 125°。',()=>{
@@ -440,10 +443,12 @@ puzzle(12,'ABCD 是正方形。O 是 △ABP 的外心。',110,
  trace(a,vertex,b);trace(a,o,b);ang(a,b,o,35,24);ang(o,a,b,'X',23);
  namedPoint(vertex,'P',100);namedPoint(o,'O',85);
 });
-puzzle(21,'ABCD 是正方形。G 是 △ABC 的重心。',45,
- '從 B 經過重心 G 的直線是中線，通過 AC 的中點。正方形的兩條對角線互相平分，所以這條中線落在 BD 上。BD 平分直角 ABC，故 X＝45°。',()=>{
- const {a,b,c}=squareForPuzzle(),g=centroid(a,b,c);
- line(a,c);line(b,g);ang(b,a,g,'X',30);namedPoint(g,'G',75);
+circleLevel(21,'','PA、PB 分別與圓相切於 A、B，小弧 AB 為 120°。',60,
+ '兩個切點間的大弧是 360° − 120°＝240°。兩切線所夾的圓外角等於所截兩弧度數差的一半，X＝（240° − 120°）÷ 2＝60°。',()=>{
+ circleOutline(false);
+ const a=rim(60),b=rim(-60),outside=p(2*radius,0);
+ trace(a,outside,b);ang(outside,a,b,'X',27);
+ namedPoint(a,'A',65);namedPoint(b,'B',295);namedPoint(outside,'P',0);
 });
 puzzle(22,'ABCD 是正方形。E 在 BC 上，O 是 △ABE 的外心。',55,
  '△ABE 在 B 處為直角，所以外心 O 是斜邊 AE 的中點。OA＝OB，故 ∠ABO＝∠BAO＝35°。由正方形的直角得 X＝90° − 35°＝55°。',()=>{
