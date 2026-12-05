@@ -289,8 +289,15 @@ puzzle(40,'ABCD 是正方形。求 X ＝ ?。',65,
  ang(a,e,f,45,37);ang(f,b,a,70,24);ang(e,a,f,'X',27);
  for(const [v,label,aim] of [[a,'A',150],[b,'B',40],[c,'C',-40],[d,'D',-140],[e,'E',-90],[f,'F',0]])txt(move(v,aim,16),label,ink);
 });
-puzzle(18,'圖形是正六邊形，內部線段連接兩個頂點。',90,'正六邊形的內角是 120°。相鄰兩邊與對角線圍成等腰三角形，底角為 30°。X ＝ 120° − 30° ＝ 90°。',()=>{
- const v=drawRegularPolygon(6);line(v[0],v[2]);ang(v[0],v[2],v[5],'X',25);
+puzzle(18,'ABCDEF 是正六邊形，AG 平分 ∠CAF。求 ∠CAG。',45,
+ '每個內角都是 120°。在 △ABC 中，AB＝BC，頂角 B 為 120°，所以 ∠BAC＝30°。從內角 ∠BAF 扣掉 30°，得到 ∠CAF＝90°。AG 平分此角，故 X＝45°。',()=>{
+ const v=drawRegularPolygon(6),[a,b,c,,,f]=v;
+ const bearing=dir(a,c)+((dir(a,f)-dir(a,c)+540)%360-180)/2;
+ const g=move(a,bearing,104);
+ line(a,c);line(a,g);
+ ang(a,c,g,'X',41);ang(a,c,g,'○',19);ang(a,g,f,'○',19);
+ v.forEach((vertex,i)=>txt(move(vertex,90+i*60,14),'ABCDEF'[i],ink));
+ namedPoint(g,'G',0);
 });
 function ringAt(o,r){
  points.push(p(o[0]-r,o[1]-r),p(o[0]+r,o[1]+r));
@@ -480,11 +487,10 @@ puzzle(8,'ABCD 是正方形。AP＝AQ，BP＝DQ。',25,
  trace(b,v,a,w,d);mark(a,v);mark(a,w);doubleTick(b,v);doubleTick(d,w);
  ang(a,b,v,25,32);ang(a,d,w,'X',32);namedPoint(v,'P',0);namedPoint(w,'Q',90);
 });
-puzzle(11,'ABCD 是正方形。BP＝DQ；小圈表示等角。',10,
- '正方形給出 AB＝AD。配合 BP＝DQ 和夾角 ∠ABP＝∠ADQ，依 SAS 得 △ABP≅△ADQ。因此 ∠DAQ＝35°。對角線 AC 與 AD 夾 45°，所以 X＝45° − 35°＝10°。',()=>{
- const {a,b,c,d}=squareForPuzzle(),v=move(a,35,149),w=p(-v[1],-v[0]);
- trace(b,v,a,w,d);line(a,c);mark(b,v);mark(d,w);ang(b,a,v,'○',25);ang(d,a,w,'○',25);
- ang(a,b,v,35,28);ang(a,c,w,'X',58);namedPoint(v,'P',0);namedPoint(w,'Q',90);
+puzzle(11,'圖形是正六邊形。求標示的內角 X。',120,
+ '六邊形的內角和為（6 − 2）× 180°＝720°。正六邊形的六個內角相等，所以 X＝720° ÷ 6＝120°。',()=>{
+ const v=drawRegularPolygon(6);
+ ang(v[1],v[0],v[2],'X',25);
 });
 puzzle(15,'ABCD 是正方形。P 在 BC 上，Q 在 CD 上，AP＝BQ。',60,
  '△ABP、△BCQ 都是直角三角形。斜邊 AP＝BQ，直角邊 AB＝BC，故兩者依 RHS 全等。∠CBQ＝∠BAP＝30°，因此 X＝90° − 30°＝60°。',()=>{
