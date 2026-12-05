@@ -408,6 +408,66 @@ puzzle(37,'ABCD 是正方形，P 在正方形內。求 ∠ADP。',70,
  txt(move(b,147.5,49),'65°',blue);ang(d,a,inside,'X',24);txt(move(inside,68,16),'P',ink);
 });
 
+function midpoint(u,v){return p((u[0]+v[0])/2,(u[1]+v[1])/2)}
+function centroid(u,v,w){return p((u[0]+v[0]+w[0])/3,(u[1]+v[1]+w[1])/3)}
+function incenter(u,v,w){
+ const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const a=length(v,w),b=length(w,u),c=length(u,v),total=a+b+c;
+ return p((a*u[0]+b*v[0]+c*w[0])/total,(a*u[1]+b*v[1]+c*w[1])/total);
+}
+function namedPoint(v,name,bearing){
+ parts.push('<circle cx="'+v[0]+'" cy="'+v[1]+'" r="2.5" fill="'+ink+'"/>');
+ txt(move(v,bearing,13),name,ink);
+}
+puzzle(9,'ABCD 是正方形。E 在 BC 上，I 是 △ABE 的內心。',20,
+ '內心在三個內角的平分線上，所以 AI 平分 40° 的 ∠BAE。X ＝ 40° ÷ 2 ＝ 20°。',()=>{
+ const {a,b}=squareForPuzzle(),e=p(240,-240*Math.tan(40*rad)),i=incenter(a,b,e);
+ line(a,e);line(a,i);ang(a,b,e,40,64);ang(a,b,i,'X',22);
+ namedPoint(e,'E',0);namedPoint(i,'I',70);
+});
+puzzle(12,'ABCD 是正方形。O 是 △ABP 的外心。',110,
+ '外心到各頂點等距，所以 OA＝OB。△AOB 的兩底角都是 35°，因此 X＝180° − 35° − 35°＝110°。',()=>{
+ const {a,b}=squareForPuzzle(),o=p(120,-120*Math.tan(35*rad)),vertex=move(o,105,Math.hypot(...o));
+ trace(a,vertex,b);trace(a,o,b);ang(a,b,o,35,24);ang(o,a,b,'X',23);
+ namedPoint(vertex,'P',100);namedPoint(o,'O',85);
+});
+puzzle(21,'ABCD 是正方形。G 是 △ABC 的重心。',45,
+ '從 B 經過重心 G 的直線是中線，通過 AC 的中點。正方形的兩條對角線互相平分，所以這條中線落在 BD 上。BD 平分直角 ABC，故 X＝45°。',()=>{
+ const {a,b,c}=squareForPuzzle(),g=centroid(a,b,c);
+ line(a,c);line(b,g);ang(b,a,g,'X',30);namedPoint(g,'G',75);
+});
+puzzle(22,'ABCD 是正方形。E 在 BC 上，O 是 △ABE 的外心。',55,
+ '△ABE 在 B 處為直角，所以外心 O 是斜邊 AE 的中點。OA＝OB，故 ∠ABO＝∠BAO＝35°。由正方形的直角得 X＝90° − 35°＝55°。',()=>{
+ const {a,b,c}=squareForPuzzle(),e=p(240,-240*Math.tan(35*rad)),o=midpoint(a,e);
+ line(a,e);line(b,o);ang(a,b,e,35,30);ang(b,o,c,'X',30);
+ namedPoint(e,'E',0);namedPoint(o,'O',95);
+});
+puzzle(23,'ABCD 是正方形。P 在正方形內，I 是 △ABP 的內心。',30,
+ '∠BAP＝90° − 35°＝55°。在 △ABP 中，∠APB＝180° − 55° − 65°＝60°。PI 平分 ∠APB，所以 X＝30°。',()=>{
+ const {a,b,d}=squareForPuzzle(),vertex=move(a,55,240*Math.sin(65*rad)/Math.sin(60*rad)),i=incenter(a,b,vertex);
+ trace(a,vertex,b);line(vertex,i);ang(a,d,vertex,35,30);ang(b,a,vertex,65,28);ang(vertex,a,i,'X',24);
+ namedPoint(vertex,'P',90);namedPoint(i,'I',0);
+});
+puzzle(26,'ABCD 是正方形。G 是 △ABP 的重心；射線 AG 交 BP 於 M，F 在 AB 上。\nAG＝4，AF＝6',75,
+ '重心將中線 AM 按 AG：GM＝2：1 分割。AG＝4，所以 AM＝6＝AF。正方形的直角給出 ∠MAF＝90° − 60°＝30°。△AMF 的兩底角相等，X＝75°。',()=>{
+ const {a,b,d}=squareForPuzzle(),m=move(a,30,168),vertex=p(2*m[0]-b[0],2*m[1]-b[1]),g=centroid(a,b,vertex),f=p(168,0);
+ trace(a,vertex,b);trace(a,m,f);ang(a,d,m,60,24);ang(m,a,f,'X',19);
+ for(const [v,label,angle] of [[vertex,'P',95],[g,'G',100],[m,'M',30],[f,'F',270]])namedPoint(v,label,angle);
+});
+puzzle(46,'ABCD 是正方形，E 在 BC 上。O、I 分別是 △ABE 的外心與內心。',10,
+ '∠BAE＝90° − 55°＝35°。在直角三角形 ABE 中，外心 O 位於斜邊 AE 上，且 OA＝OB，所以 ∠ABO＝35°。內心 I 使 BI 平分直角，∠ABI＝45°。兩線之間的 X＝45° − 35°＝10°。',()=>{
+ const {a,b,d}=squareForPuzzle(),e=p(240,-240*Math.tan(35*rad)),o=midpoint(a,e),i=incenter(a,b,e);
+ line(a,e);line(b,o);line(b,i);ang(a,d,e,55,24);ang(b,o,i,'X',46);
+ namedPoint(e,'E',0);namedPoint(o,'O',110);namedPoint(i,'I',60);
+});
+puzzle(50,'ABCD 是正方形，E 在 BC 上。O、G 分別是 △ABE 的外心與重心；F 在 AB 上，I 是 △BGF 的內心。\nAE＝18，BF＝6',35,
+ '△ABE 在 B 處為直角，O 是斜邊 AE 的中點，所以 BO＝AO＝9。∠ABO＝∠BAO＝40°。重心 G 在中線 BO 上，BG＝9 × 2/3＝6＝BF。故 △BGF 的底角 ∠BFG＝（180° − 40°）÷ 2＝70°。FI 平分此角，X＝35°。',()=>{
+ const {a,b}=squareForPuzzle(),e=p(240,-240*Math.tan(40*rad)),o=midpoint(a,e),g=centroid(a,b,e);
+ const f=move(b,180,Math.hypot(b[0]-g[0],b[1]-g[1])),i=incenter(b,g,f);
+ line(a,e);line(b,o);line(f,g);line(f,i);ang(a,b,e,40,26);ang(f,g,i,'X',14);
+ for(const [v,label,angle] of [[e,'E',0],[o,'O',110],[g,'G',55],[f,'F',270],[i,'I',0]])namedPoint(v,label,angle);
+});
+
 let current=0,done=new Set(),key='angleAtlas50.v1';
 try{let data=JSON.parse(localStorage.getItem(key));if(data){current=Number.isInteger(data.current)&&data.current>=0&&data.current<50?data.current:0;done=new Set(data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<50&&(data.edition===2||!Q[n].condition)))}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify({edition:2,current,done:[...done]}))}catch{}}
