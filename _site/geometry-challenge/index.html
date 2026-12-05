@@ -274,9 +274,11 @@ circleLevel(18,'','四點在同一圓上。',55,'兩個圓周角都對著同一�
 circleLevel(30,'','O 是圓心；圓外一點向圓作兩條切線。',110,'兩個切點的半徑都垂直於切線。四邊形四角合計 360°，X ＝ 360° − 90° − 90° − 70° ＝ 110°。',()=>{
  circleOutline();const a=rim(55),b=rim(-55),v=p(radius/Math.cos(55*rad),0);trace(center,a,v,b,center);ang(v,a,b,70,24);ang(center,a,b,'X',23);
 });
-circleLevel(38,'','AB 是直徑，頂點 C 在圓上；C 處兩個小圈表示等角。',75,'直徑所對的圓周角為 90°，平分後為 45°。X 是左側小三角形的外角，因此 X ＝ 30° ＋ 45° ＝ 75°。',()=>{
- circleOutline(false);const a=rim(180),b=rim(0),c=rim(60),ac=Math.hypot(a[0]-c[0],a[1]-c[1]),bc=Math.hypot(b[0]-c[0],b[1]-c[1]),d=p(-radius+2*radius*ac/(ac+bc),0);
- trace(a,b,c,a);line(c,d);ang(c,a,d,'○',21);ang(c,d,b,'○',21);ang(a,b,c,30,24);ang(d,c,b,'X',21);txt(move(a,190,15),'A',ink);txt(move(b,-10,15),'B',ink);txt(move(c,75,15),'C',ink);
+circleLevel(38,'','AB 是直徑，C、K 在圓上。CD 平分 ∠ACB，D 在 AB 上。',75,
+ '∠BKC 與 ∠BAC 對著同一段弧 BC，所以 ∠BAC＝30°。直徑 AB 所對的 ∠ACB＝90°；CD 將它平分，∠ACD＝45°。X 是 △ACD 在 D 的外角，故 X＝30° ＋ 45°＝75°。',()=>{
+ circleOutline(false);const a=rim(180),b=rim(0),c=rim(60),k=rim(235),ac=Math.hypot(a[0]-c[0],a[1]-c[1]),bc=Math.hypot(b[0]-c[0],b[1]-c[1]),d=p(-radius+2*radius*ac/(ac+bc),0);
+ trace(a,b,c,a);line(c,d);trace(b,k,c);ang(c,a,d,'○',25);ang(c,d,b,'○',25);ang(k,b,c,30,19);ang(d,c,b,'X',17);
+ for(const [v,label,h] of [[a,'A',180],[b,'B',0],[c,'C',65],[d,'D',265],[k,'K',240]])namedPoint(v,label,h);
 });
 puzzle(40,'ABCD 是正方形。求 X ＝ ?。',65,
  '由直角三角形 ABF 得 ∠BAF＝20°，所以 ∠BAE＝65°。將 F 繞 A 順時針旋轉 90° 到 G，B 轉到 D，G 落在 ED 向左的延長線上。AE 平分 ∠FAG，且 AF＝AG，因此 △AEF 與 △AEG 依邊角邊全等。由 AB ∥ EG 得 ∠AEG＝65°，故 X＝65°。',()=>{
@@ -287,7 +289,7 @@ puzzle(40,'ABCD 是正方形。求 X ＝ ?。',65,
  ang(a,e,f,45,37);ang(f,b,a,70,24);ang(e,a,f,'X',27);
  for(const [v,label,aim] of [[a,'A',150],[b,'B',40],[c,'C',-40],[d,'D',-140],[e,'E',-90],[f,'F',0]])txt(move(v,aim,16),label,ink);
 });
-puzzle(24,'圖形是正六邊形，內部線段連接兩個頂點。',90,'正六邊形的內角是 120°。相鄰兩邊與對角線圍成等腰三角形，底角為 30°。X ＝ 120° − 30° ＝ 90°。',()=>{
+puzzle(18,'圖形是正六邊形，內部線段連接兩個頂點。',90,'正六邊形的內角是 120°。相鄰兩邊與對角線圍成等腰三角形，底角為 30°。X ＝ 120° − 30° ＝ 90°。',()=>{
  const v=drawRegularPolygon(6);line(v[0],v[2]);ang(v[0],v[2],v[5],'X',25);
 });
 function ringAt(o,r){
@@ -466,6 +468,85 @@ puzzle(50,'ABCD 是正方形，E 在 BC 上。O、G 分別是 △ABE 的外心�
  const f=move(b,180,Math.hypot(b[0]-g[0],b[1]-g[1])),i=incenter(b,g,f);
  line(a,e);line(b,o);line(f,g);line(f,i);ang(a,b,e,40,26);ang(f,g,i,'X',14);
  for(const [v,label,angle] of [[e,'E',0],[o,'O',110],[g,'G',55],[f,'F',270],[i,'I',0]])namedPoint(v,label,angle);
+});
+
+// All points in one marked family have matching ticks.
+function doubleTick(a,b){
+ mark(a,b,false,.48);mark(a,b,false,.52);
+}
+puzzle(8,'ABCD 是正方形。AP＝AQ，BP＝DQ。',25,
+ 'AB＝AD，加上 AP＝AQ、BP＝DQ，△ABP 與 △ADQ 依 SSS 全等。A 處的對應角相等，所以 X＝25°。',()=>{
+ const {a,b,d}=squareForPuzzle(),v=move(a,25,158),w=p(-v[1],-v[0]);
+ trace(b,v,a,w,d);mark(a,v);mark(a,w);doubleTick(b,v);doubleTick(d,w);
+ ang(a,b,v,25,32);ang(a,d,w,'X',32);namedPoint(v,'P',0);namedPoint(w,'Q',90);
+});
+puzzle(11,'ABCD 是正方形。BP＝DQ；小圈表示等角。',10,
+ '正方形給出 AB＝AD。配合 BP＝DQ 和夾角 ∠ABP＝∠ADQ，依 SAS 得 △ABP≅△ADQ。因此 ∠DAQ＝35°。對角線 AC 與 AD 夾 45°，所以 X＝45° − 35°＝10°。',()=>{
+ const {a,b,c,d}=squareForPuzzle(),v=move(a,35,149),w=p(-v[1],-v[0]);
+ trace(b,v,a,w,d);line(a,c);mark(b,v);mark(d,w);ang(b,a,v,'○',25);ang(d,a,w,'○',25);
+ ang(a,b,v,35,28);ang(a,c,w,'X',58);namedPoint(v,'P',0);namedPoint(w,'Q',90);
+});
+puzzle(15,'ABCD 是正方形。P 在 BC 上，Q 在 CD 上，AP＝BQ。',60,
+ '△ABP、△BCQ 都是直角三角形。斜邊 AP＝BQ，直角邊 AB＝BC，故兩者依 RHS 全等。∠CBQ＝∠BAP＝30°，因此 X＝90° − 30°＝60°。',()=>{
+ const {a,b,c}=squareForPuzzle(),v=p(240,-240*Math.tan(30*rad)),w=p(240+v[1],-240);
+ line(a,v);line(b,w);mark(a,v);mark(b,w);ang(c,b,w,'□');
+ ang(a,b,v,30,30);ang(b,a,w,'X',26);namedPoint(v,'P',0);namedPoint(w,'Q',90);
+});
+puzzle(25,'ABCD 是正方形。P 在 BC 上，Q 在 CD 上。',65,
+ '兩個小圈表示 ∠BAP＝∠DAQ＝20°。AB＝AD，且 B、D 處皆為直角，依 ASA 得 △ABP≅△ADQ，故 AP＝AQ。∠PAQ＝90° − 2 × 20°＝50°，△APQ 的兩底角均為 65°。',()=>{
+ const {a,b,d}=squareForPuzzle(),v=p(240,-240*Math.tan(20*rad)),w=p(-v[1],-240);
+ trace(a,v,w,a);ang(a,b,v,'○',42);ang(a,d,w,'○',42);txt(move(a,10,65),'20°',blue);
+ ang(v,a,w,'X',27);namedPoint(v,'P',0);namedPoint(w,'Q',90);
+});
+puzzle(34,'ABCD 是正方形。BP＝DQ，AQ 延長至 E。',105,
+ '△ABP 與 △ADQ 在 P、Q 處都是直角。斜邊 AB＝AD，又有 BP＝DQ，故依 RHS 全等。∠BAP＝∠DAQ＝30°，且 AP＝AQ。因此 ∠PAQ＝30°，∠AQP＝75°，其外角 X＝105°。',()=>{
+ const {a,b,d}=squareForPuzzle(),v=move(a,30,240*Math.cos(30*rad)),w=p(-v[1],-v[0]),e=move(w,60,76);
+ trace(b,v,a,w,d);trace(v,w,e);mark(b,v);mark(d,w);ang(v,a,b,'□');ang(w,a,d,'□');
+ ang(b,a,v,60,24);ang(w,v,e,'X',19);namedPoint(v,'P',0);namedPoint(w,'Q',150);namedPoint(e,'E',80);
+});
+puzzle(43,'ABCD 是正方形。BP＝BQ，∠PBQ 是直角。',80,
+ '△ABP 給出 ∠BAP＝180° − 105° − 40°＝35°。∠ABC 與 ∠PBQ 都是直角，扣除共同的 ∠PBC，可得 ∠ABP＝∠CBQ。由 AB＝BC、BP＝BQ 及夾角相等，兩三角形依 SAS 全等，∠BCQ＝35°。對角線使 ∠ACB＝45°，所以 X＝80°。',()=>{
+ const {a,b,c}=squareForPuzzle(),v=move(a,35,240*Math.sin(40*rad)/Math.sin(105*rad)),w=p(b[0]-v[1],v[0]-b[0]);
+ trace(a,v,b,w,c);line(a,c);mark(b,v);mark(b,w);ang(b,v,w,'□');ang(b,a,v,40,25);ang(v,a,b,105,19);ang(c,a,w,'X',25);
+ namedPoint(v,'P',90);namedPoint(w,'Q',0);
+});
+puzzle(49,'ABCD 是正方形。P 在 BC 上，Q 在 CD 上，QR 平分 ∠AQP，R 在 AP 上。',105,
+ '將 P 繞 A 逆時針旋轉 90° 到 G，B 同時轉到 D，所以 G 落在 CD 經 D 的延長線上，且 AP＝AG。∠PAQ＝∠QAG＝45°，AQ 共用，故 △AQP≅△AQG（SAS）。∠AQP＝∠AQG＝60°，因 AQ 與 AB 夾 15°＋45°＝60°，而 QG 與 AB 平行。QR 平分此角，∠AQR＝30°，因此 X＝180° − 45° − 30°＝105°。',()=>{
+ const {a,b}=squareForPuzzle(),v=p(240,-240*Math.tan(15*rad)),w=p(240/Math.tan(60*rad),-240);
+ const qw=Math.hypot(...w),qp=Math.hypot(w[0]-v[0],w[1]-v[1]),fraction=qw/(qw+qp),r=p(v[0]*fraction,v[1]*fraction);
+ trace(a,v,w,a);line(w,r);ang(a,b,v,15,48);ang(a,v,w,45,27);
+ ang(w,a,r,'○',30);ang(w,r,v,'○',30);ang(r,a,w,'X',23);
+ namedPoint(v,'P',0);namedPoint(w,'Q',90);namedPoint(r,'R',270);
+});
+circleLevel(24,'','A、B、C、D 在同一圓上，弦 AB＝BC。',35,
+ '∠ADC＝70° 所對的弧 ABC 為 140°。相等的弦所對的小弧相等，所以弧 AB 為 70°。對著弧 AB 的圓周角 X＝35°。',()=>{
+ circleOutline(false);const a=rim(20),b=rim(90),c=rim(160),d=rim(260);
+ trace(a,b,c,d,a);line(c,a);mark(a,b);mark(b,c);ang(d,a,c,70,21);ang(c,a,b,'X',23);
+ for(const [v,k,h] of [[a,'A',10],[b,'B',90],[c,'C',155],[d,'D',260]])namedPoint(v,k,h);
+});
+circleLevel(28,'','四邊形 ABCD 的四個頂點都在圓上。AC 是對角線。',45,
+ '∠ABC＝105°，因此它所對的大弧 ADC 為 210°。剩餘的弧 ABC 為 150°，故 ∠ADC＝75°。在 △ADC 內扣除 ∠DAC＝60° 與 ∠ADC＝75°，可得 X＝45°。',()=>{
+ circleOutline(false);const a=rim(0),b=rim(75),c=rim(150),d=rim(270);
+ trace(a,b,c,d,a);line(a,c);ang(b,a,c,105,20);ang(a,d,c,60,23);ang(c,a,d,'X',23);
+ for(const [v,k,h] of [[a,'A',0],[b,'B',75],[c,'C',150],[d,'D',270]])namedPoint(v,k,h);
+});
+function crossingChords(pa,pb,pc,pd,angle,scale){
+ const pivot=p(0,0),a=p(-pa*scale,0),b=p(pb*scale,0),c=move(pivot,angle+180,pc*scale),d=move(pivot,angle,pd*scale);
+ const ox=(pb-pa)*scale/2,oy=(ox*Math.cos(angle*rad)-(pd-pc)*scale/2)/Math.sin(angle*rad),o=p(ox,oy);
+ ringAt(o,Math.hypot(ox-a[0],oy));line(a,b);line(c,d);
+ for(const [v,k,h] of [[a,'A',180],[b,'B',0],[c,'C',angle+180],[d,'D',angle],[pivot,'P',140]])namedPoint(v,k,h);
+ return {pivot,a,b,c,d,o};
+}
+circleLevel(31,'','O 是圓心。弦 AB、CD 交於 P。\nPA＝2，PB＝8，PC＝4',90,
+ '由圓內冪，PA × PB＝PC × PD，所以 PD＝2 × 8 ÷ 4＝4。P 是弦 CD 的中點。圓心與弦中點的連線垂直於弦，故 X＝90°。',()=>{
+ const {pivot,d,o}=crossingChords(2,8,4,4,65,21);
+ line(pivot,o);namedPoint(o,'O',320);ang(pivot,o,d,'X',19);
+});
+circleLevel(32,'','弦 AB、CD 交於 P。E 在 PB 上，EF 平分 ∠DEB。\nPA＝4，PB＝10，PC＝5，PE＝8',65,
+ '圓內冪給出 PD＝4 × 10 ÷ 5＝8，所以 PD＝PE。∠DPE＝80°，△PDE 的兩底角均為 50°。外角 ∠DEB＝180° − 50°＝130°，由 EF 平分，X＝65°。',()=>{
+ const {pivot,b,d}=crossingChords(4,10,5,8,80,20),e=p(160,0),f=move(e,65,95);
+ trace(d,e,f);ang(pivot,b,d,80,25);ang(e,b,f,'○',23);ang(e,f,d,'○',23);
+ txt(move(e,32.5,40),'X',pink);namedPoint(e,'E',270);namedPoint(f,'F',75);
 });
 
 let current=0,done=new Set(),key='angleAtlas50.v1';
