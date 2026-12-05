@@ -492,10 +492,16 @@ puzzle(8,'ABCD 是正方形。AP＝AQ，BP＝DQ。',25,
  trace(b,v,a,w,d);mark(a,v);mark(a,w);doubleTick(b,v);doubleTick(d,w);
  ang(a,b,v,25,32);ang(a,d,w,'X',32);namedPoint(v,'P',0);namedPoint(w,'Q',90);
 });
-puzzle(11,'圖形是正六邊形。求標示的內角 X。',120,
+puzzle(6,'圖形是正六邊形。求標示的內角 X。',120,
  '六邊形的內角和為（6 − 2）× 180°＝720°。正六邊形的六個內角相等，所以 X＝720° ÷ 6＝120°。',()=>{
  const v=drawRegularPolygon(6);
  ang(v[1],v[0],v[2],'X',25);
+});
+puzzle(11,'圖形是正五邊形。求標示的外角 X。',72,
+ '沿正五邊形走一圈，五次轉向合計 360°。五個外角都相等，所以 X＝360° ÷ 5＝72°。',()=>{
+ const [previous,vertex,next]=drawRegularPolygon(5);
+ const extension=move(vertex,dir(previous,vertex),80);
+ line(vertex,extension);ang(vertex,extension,next,'X',25);
 });
 puzzle(15,'ABCD 是正方形。P 在 BC 上，Q 在 CD 上，AP＝BQ。',60,
  '△ABP、△BCQ 都是直角三角形。斜邊 AP＝BQ，直角邊 AB＝BC，故兩者依 RHS 全等。∠CBQ＝∠BAP＝30°，因此 X＝90° − 30°＝60°。',()=>{
