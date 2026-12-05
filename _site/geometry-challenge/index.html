@@ -1,0 +1,424 @@
+<!doctype html><html lang="zh-Hant" data-screen="loading"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>幾何大考驗｜50 關幾何挑戰</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f2;color:#183b42;font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif}header{background:#123d43;color:white}header>div,main{max-width:960px;margin:auto;padding:18px 24px}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:900;letter-spacing:.12em}.logo i{display:inline-grid;place-items:center;background:#b6eee0;color:#174b4b;border-radius:9px;font-size:23px;width:36px;margin-right:8px}header button{background:transparent;border:1px solid #92b9b9;color:white;padding:7px 14px}button{font:inherit;font-weight:750;border:0;cursor:pointer;border-radius:10px}button:focus-visible,input:focus-visible{outline:3px solid #e0a024;outline-offset:3px}main{padding-top:32px}.chapter{color:#36746e;font-size:.85rem;letter-spacing:.12em;font-weight:800}h1{font-size:clamp(24px,5vw,39px);line-height:1.25;margin:8px 0 16px}.counter{font:700 22px monospace}.counter small{color:#697f7e;font-size:14px}.track{height:5px;background:#cfddda;border-radius:5px;margin-bottom:20px}.track i{display:block;background:#25877d;height:100%;border-radius:5px}.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.card{background:#fff;border:1px solid #ccdcd8;border-radius:18px;overflow:hidden}.board{background-color:#fbfdfb;background-image:radial-gradient(#cfddda 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;justify-content:space-between}.bar{padding:14px 20px;font:700 12px monospace;letter-spacing:.12em;color:#527776}.board svg{display:block;width:100%;height:clamp(220px,35vw,340px)}.foot{padding:12px 18px;font-size:12px;color:#57706e;background:#f4f8f5}.answer{padding:24px}label{font-weight:850}.input{margin:12px 0;display:flex;align-items:center;padding:8px 14px;background:#f4f8f6;border:1px solid #a1bdb8;border-radius:10px;font:bold 24px monospace}.input input{min-width:0;width:100%;background:none;border:0;text-align:center;font:inherit;color:#19494b}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.keys button{background:#edf4f1;color:#264f50;min-height:43px;font-size:19px}.primary,.secondary{padding:11px 12px;width:100%;margin-top:9px}.primary{background:#17675f;color:white}.secondary{background:white;color:#315a59;border:1px solid #b9cfca}.msg{color:#93401f;min-height:1.5em;font-size:14px;margin:7px 0 0}.legend{margin-top:15px;font-size:13px;color:#4e6c6b;line-height:2}.legend b{color:#307eb0}.legend span{white-space:nowrap;margin-right:14px}dialog{border:1px solid #bed6ce;border-radius:20px;text-align:center;color:inherit;max-width:min(440px,90vw);padding:28px;background:#fcfefc}dialog::backdrop{background:#0f3439a8}dialog h2{margin:12px 0}.seal{margin:auto;background:#d4f0e3;color:#166157;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font-size:32px;animation:pulse 1.3s ease-out infinite}@keyframes pulse{50%{transform:scale(1.09);box-shadow:0 0 0 13px #b5e5cc55}}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px auto}.grid button{padding:6px;color:#28504f}.grid .done{background:#baead6}.grid .here{outline:2px solid #17675f}@media(max-width:680px){header>div,main{padding:12px}.layout{grid-template-columns:1fr;gap:10px}.board svg{height:190px}.bar,.foot{padding:6px 14px}.answer{padding:12px 15px}.actions{display:grid;grid-template-columns:1fr 1.55fr;gap:7px}.track{margin-bottom:12px}.input{margin:5px 0 8px}.keys button{min-height:44px}.legend{margin-top:8px}}@media(prefers-reduced-motion:reduce){.seal{animation:none}}
+@media(max-width:700px),(max-height:540px) and (max-width:1100px){
+ html,body{height:100%;margin:0}
+ body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ header>div{padding:5px 12px}.logo i{font-size:18px;width:29px}header button{padding:4px 12px;font-size:14px}
+ main{margin:0 auto;width:100%;min-width:0;min-height:0;padding:6px 9px;display:grid;grid-template-rows:auto 3px minmax(0,1fr) auto;gap:5px}
+ .row{min-width:0;gap:5px}.row>div:first-child{min-width:0}.counter{white-space:nowrap;font-size:17px}.chapter{font-size:11px;letter-spacing:.05em}
+ h1{font-size:clamp(16px,4.6vw,22px);margin:0}.track{height:3px;margin:0}
+ .layout{min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}
+ .board{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}.bar{display:none}.board svg{min-height:0;height:100%;width:100%}
+ .foot{font-size:12px;padding:3px 9px}.answer{min-width:0;padding:7px 9px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px 10px}
+ .answer label{font-size:15px}.input{font-size:20px;padding:1px 9px;margin:0}
+ .keys,.actions,.msg{grid-column:1/-1}.keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .keys button{padding:0;min-height:0;height:clamp(30px,6vh,49px);font-size:20px}
+ .actions{display:grid;grid-template-columns:1fr 1.7fr;gap:5px}.actions button{margin:0;padding:6px 2px;font-size:clamp(13px,3.8vw,16px);min-height:34px}
+ .msg{margin:0;font-size:12px;min-height:0}.msg:empty{display:none}
+ .legend{display:flex;justify-content:space-around;flex-wrap:wrap;gap:0 5px;line-height:1.3;margin:0;font-size:11px}.legend span{margin:0}
+ dialog{padding:15px;max-height:95vh;max-height:95dvh}dialog h2{font-size:20px;margin:3px auto}dialog p{margin:6px 0}.seal{height:38px;width:38px;font-size:23px}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1100px){
+ .layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.answer{align-content:center}.keys button{height:clamp(25px,9vh,44px)}
+ .chapter{display:none}.actions button{min-height:28px;padding:3px}.row h1{font-size:17px}.legend{font-size:10px}
+}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.pager button{padding:5px 12px}.pager button:disabled{opacity:.4}
+
+html:not([data-screen="game"]) header,html:not([data-screen="game"]) main,
+html:not([data-screen="loading"]) #loader{display:none}
+html:not([data-screen="game"]) body{background:radial-gradient(ellipse at top,#e0f1ec,#f7faf8)}
+#loader{position:fixed;inset:0;display:grid;place-items:center;padding:18px}
+.loadCard{width:min(330px,100%);text-align:center;color:#164b49}
+.loadCard h1{font-size:30px;margin:12px 0 24px}
+.loadIcon{display:inline-grid;place-items:center;width:62px;height:62px;background:#c5eadd;border-radius:18px;font:700 40px/1 system-ui}
+.loadInfo{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-size:15px;font-weight:700}
+#loadValue{font-variant-numeric:tabular-nums}
+#loadBar{display:block;width:100%;height:9px;border:0;border-radius:8px;overflow:hidden;background:#cddfd9;color:#278879;appearance:none}
+#loadBar::-webkit-progress-bar{background:#cddfd9}
+#loadBar::-webkit-progress-value{background:#278879}
+#loadBar::-moz-progress-bar{background:#278879}
+
+body,html:not([data-screen="game"]) body{background-color:#fff6e5;background-image:radial-gradient(#eadac3 1px,transparent 1px);background-size:17px 17px;color:#523e3b}
+header{background:#d3ebd4;color:#374f43;border-bottom:2px solid #a5c7a6}header button{color:#375744;background:#fffcf1;border-color:#84a98b}
+button{border-radius:14px}.card,dialog{border:2px solid #dcc9b2;border-radius:23px;box-shadow:0 3px 0 #e2d2bc}
+.board{background-color:#fffef9}.foot,.keys button{background:#edf5e8}.primary{background:#487b61}.secondary{border-color:#c99b94;background:#fff0ef;color:#694844}
+.chapter{color:#966047}.track i{background:#e5a25e}.mascot{width:clamp(80px,13vh,139px);height:auto;display:block;margin:auto}
+.logo{display:flex;align-items:center;gap:5px}.logo .mascot{width:43px}.loadCard h1,#mapTitle{color:#6d493c}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px}
+.actions button{box-sizing:border-box;min-width:0;width:100%;margin:0;line-height:1.2;padding:6px 3px;height:100%}.actions{margin-top:6px;min-height:44px}
+#map{display:none}html[data-screen="select"] body{display:block}
+html[data-screen="select"] #map{display:grid;place-items:center;width:100%;height:100vh;height:100dvh;padding:10px;overflow:auto;background:radial-gradient(ellipse 58% 20% at 10% 106%,#cbe5bb 99%,transparent 100%),radial-gradient(ellipse 75% 25% at 88% 112%,#b6d9a8 99%,transparent 100%),linear-gradient(#dfefe7,#fff7e6 74%)}
+.mapInner{width:min(730px,100%);text-align:center}#mapTitle{margin:0}#mapTitle:focus{outline:none}#count{margin:3px 0 12px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.7vw,16px);margin:10px 0 16px}.grid button{color:#704b42;background:#fff8e8;border:2px solid #d9b697;box-shadow:0 4px 0 #cfad8e;font-size:clamp(18px,3.4vw,29px);height:clamp(45px,12vh,96px)}
+.grid button:nth-child(3n+2){background:#fff0ea}.grid button:nth-child(3n){background:#eaf2e4}.grid button.done{background:#c9e8ca;border-color:#8bb28c}.grid button.here{outline:2px dashed #a56944;outline-offset:2px}
+.pager{max-width:400px;margin:auto}.pager button{background:#fffaf0;color:#684a40;border:1px solid #c6ab94;padding:6px 16px}
+@media(max-width:700px),(max-height:540px) and (max-width:1100px){.actions{min-height:36px;margin-top:0}.actions button{font-size:clamp(12px,3.45vw,15px)}}
+@media(max-height:440px){.mapInner>.mascot{width:55px}.grid{margin:5px 0 10px}.grid button{height:38px}#count{margin:0}.mapInner h1{font-size:22px}}
+
+html[data-screen="select"] #map{padding:clamp(6px,1.5vh,14px);overflow:visible}
+.mapInner{width:min(900px,100%);height:100%;max-height:730px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);align-content:center}
+.mapInner>.mascot{width:clamp(48px,8vh,90px)}
+#mapTitle{font-size:clamp(19px,4vh,34px)}#count{font-size:clamp(12px,2vh,16px);margin:1px 0 6px}
+#levels{width:100%;height:100%;margin:0;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(4px,1vh,9px)}
+#levels button{position:relative;height:auto;min-width:0;min-height:0;padding:0;border:1px solid #79604e55;border-radius:clamp(7px,1.8vh,15px);box-shadow:inset 0 -3px 0 #7257441c;font-size:clamp(12px,2.2vw,21px);font-weight:800;font-variant-numeric:tabular-nums}
+#levels .done::after{content:'✓';position:absolute;right:3px;top:0;color:#305a47;font-size:10px}
+@media(orientation:portrait){#levels{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr))}#levels button{font-size:clamp(13px,4vw,20px)}}
+@media(max-height:420px){.mapInner>.mascot{display:none}.mapInner{grid-template-rows:auto auto minmax(0,1fr)}}
+.board{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);align-content:stretch;justify-content:stretch}
+.board .givens{grid-row:1;padding:9px 13px 0;color:#365e70;font-weight:650;font-size:15px;line-height:1.35;text-align:center;white-space:pre-line}
+.board .givens:empty{display:none}.board #drawing{grid-row:2;align-self:center}
+@media(max-width:700px),(max-height:540px) and (max-width:1100px){.board .givens{font-size:13px;padding:5px 8px 0}}
+
+.dogTrack{--dog:clamp(58px,12vh,94px);position:relative;width:100%;height:calc(var(--dog)*.67);overflow:hidden;pointer-events:none}
+.dogRunner{position:absolute;top:0;left:0;width:var(--dog);animation:dogTravel 4s ease-in-out infinite alternate}
+.dogFacing{animation:dogTurn 8s step-end infinite}
+.dogTrack svg{width:100%;display:block;animation:dogBounce .32s ease-in-out infinite alternate}
+.dogLeg{transform-box:fill-box;transform-origin:center top;animation:dogStride .32s ease-in-out infinite alternate}
+.dogLeg.back{animation-direction:alternate-reverse}
+.mapInner .dogTrack{--dog:clamp(44px,8vh,78px)}
+.mapInner .dogRunner{animation-duration:5s}.mapInner .dogFacing{animation-duration:10s}
+@keyframes dogTravel{from{left:0}to{left:calc(100% - var(--dog))}}
+@keyframes dogTurn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes dogStride{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
+@keyframes dogBounce{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+.keys button:nth-last-child(2){grid-column:span 2}
+@media(max-height:420px){.mapInner{grid-template-rows:auto auto auto minmax(0,1fr)}.mapInner .dogTrack{--dog:36px}}
+@media(prefers-reduced-motion:reduce){.dogRunner{left:calc(50% - var(--dog)/2)}.dogRunner,.dogFacing,.dogTrack svg,.dogLeg{animation:none}}
+:root{--sky-text:#214c6c;--sky-edge:#a6d4ef;--sky-base:linear-gradient(165deg,#c8eaff 0%,#e6f6ff 55%,#eff5ff 100%)}
+body,html:not([data-screen="game"]) body{background:var(--sky-base) fixed;color:var(--sky-text)}
+html[data-screen="select"] #map{background:transparent}
+.skyScene{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+body{isolation:isolate}
+.skyScene i{position:absolute;left:var(--x);top:var(--y);width:clamp(65px,9vw,150px);aspect-ratio:3/1;border-radius:100px;background:#ffffffc9;animation:skyFloat 9s ease-in-out infinite alternate;animation-delay:var(--delay)}
+.skyScene i:before,.skyScene i:after{content:"";position:absolute;background:inherit;border-radius:50%;width:42%;aspect-ratio:1;bottom:10%;left:13%}.skyScene i:after{width:34%;left:47%;bottom:6%}
+.skyScene{background:radial-gradient(circle at 91% 11%,#fff3b6 0 2.4vmin,#fff9de99 2.6vmin 3.2vmin,transparent 3.4vmin)}
+@keyframes skyFloat{to{transform:translate(24px,-6px)}}
+.loadCard{background:#ffffffcf;border:2px solid var(--sky-edge);box-shadow:0 8px 0 #abd8ef66;border-radius:30px;padding:20px 24px;color:var(--sky-text)}
+.loadCard h1,#mapTitle{color:#23557d}.loadCard .dogTrack,.mapInner .dogTrack{border-bottom:2px dashed #9dcde3}
+#loadBar{background:#deefff;color:#66b8ed}#loadBar::-webkit-progress-bar{background:#deefff}#loadBar::-webkit-progress-value{background:#66b8ed}#loadBar::-moz-progress-bar{background:#66b8ed}
+header{background:linear-gradient(110deg,#d3edff,#e6f6ff);color:#275574;border-color:#a7cfe8}header button,.secondary{background:#eff8ff;color:#235476;border:1px solid #9ac8e5}
+.card,dialog{border-color:var(--sky-edge);box-shadow:0 3px 0 #a7cfe75c}
+.board{background-color:#fcfeff;background-image:radial-gradient(#cddfed 1px,transparent 1px)}.answer{background:linear-gradient(#fff,#f4faff)}
+.keys button{background:linear-gradient(#e1f4ff,#c4e7ff);color:#214e71;box-shadow:inset 0 -2px 0 #92c2df;transition:transform .12s,background .12s}
+.keys button:active,#levels button:active{transform:translateY(2px)}.primary{background:#467fae;color:#fff}
+.input{background:#f0f8ff;border-color:#9fc7e2}.input input,.legend,.board .givens{color:#355875}
+.track{background:#d2e5f4}.track i{background:#62b0e2}.seal{background:#d9efff;color:#36749c}
+@media(hover:hover){.keys button:hover{background:#b7e2ff}#levels button:hover{filter:brightness(1.04);transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.skyScene i{animation:none}}
+@media(min-width:701px){
+ html[data-screen="game"] body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+ header>div{padding:clamp(3px,1.2vh,12px) 18px}
+ main{width:min(100%,1080px);max-width:none;min-height:0;display:grid;grid-template-rows:auto 4px minmax(0,1fr) auto;gap:clamp(4px,1vh,10px);padding:clamp(5px,2vh,18px) 16px;margin:0 auto}
+ main h1{margin:0;font-size:clamp(20px,4.6vh,38px)}.track{margin:0;height:4px}
+ .layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+ .board{min-height:0}.board #drawing{min-height:0;height:100%;max-height:100%;width:100%}
+ .answer{min-height:0;padding:clamp(6px,2vh,20px);display:grid;align-content:center;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,auto) auto auto;gap:clamp(2px,.8vh,8px)}
+ .answer label,.answer .input,.answer .keys,.answer .actions,.answer .msg{grid-column:1}.input,.msg,.actions,.legend{margin:0}.input{padding:clamp(1px,.7vh,7px) 10px}
+ .keys{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2px,.8vh,7px)}.keys button{min-height:0;height:clamp(23px,6.6vh,54px);padding:0}
+ .actions{min-height:clamp(26px,5.8vh,46px)}.actions button{padding:3px}.msg:empty{display:none}
+ .legend{line-height:1.4}
+}
+@media(min-width:701px) and (max-height:470px){
+ .answer{grid-template-columns:auto minmax(0,1fr);gap:3px 6px}.answer .input{grid-column:2}.answer .keys,.answer .actions,.answer .msg{grid-column:1/-1}
+ .keys{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#levels button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.08}
+.levelIcon{display:inline-block;pointer-events:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(12px,2.5vh,22px);line-height:1.12;animation:iconSway 2.8s ease-in-out infinite alternate}
+@keyframes iconSway{from{transform:translateX(-2px) rotate(-3deg)}to{transform:translateX(2px) rotate(3deg)}}
+@media(max-height:510px) and (orientation:landscape){#levels button{flex-direction:row;gap:3px}.levelIcon{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.levelIcon{animation:none}}
+#win .seal{background:transparent;color:#ffc72e;font-size:clamp(38px,7vh,62px);line-height:1;text-shadow:0 2px 0 #bd7908,0 0 12px #ffda59;animation:none}
+#win[open] .seal{animation:goldPulse 1.15s ease-in-out infinite}
+@keyframes goldPulse{0%,100%{transform:scale(.91);filter:drop-shadow(0 0 2px #ffe79c)}50%{transform:scale(1.16);filter:drop-shadow(0 0 9px #ffc229)}}
+@media(prefers-reduced-motion:reduce){#win[open] .seal{animation:none}}
+</style>
+<div class="skyScene" aria-hidden="true"><i style="--x:2%;--y:18%;--delay:-2s"></i><i style="--x:80%;--y:23%;--delay:-5s"></i><i style="--x:9%;--y:75%;--delay:-7s"></i><i style="--x:88%;--y:81%;--delay:-1s"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="capy" viewBox="0 0 120 90"><ellipse cx="61" cy="81" rx="43" ry="5" fill="#abc9a3"/><g stroke="#73503d" stroke-width="3" stroke-linejoin="round"><path d="M20 70Q13 57 20 43Q22 30 34 28Q51 17 76 27Q89 29 92 44Q108 47 109 60Q109 77 90 78H36Q23 78 20 70Z" fill="#d8a575"/><path d="M30 35Q20 21 29 20Q39 17 42 30" fill="#bb845e"/><path d="M60 28Q59 15 67 17Q75 19 71 29" fill="#bb845e"/><path d="M74 54Q79 58 83 53" fill="none" stroke-linecap="round"/><path d="M98 55q6 -3 6 2q-2 5 -6 3Z" fill="#73503d"/></g><ellipse cx="73" cy="62" rx="6" ry="3" fill="#f2aa93"/><circle cx="52" cy="21" r="11" fill="#ffa54f" stroke="#ab6e3d" stroke-width="2"/><path d="M52 11q0 -9 13 -8q-3 9 -13 8" fill="#6ca06e"/></symbol></defs></svg><section id="loader" aria-label="遊戲讀取畫面"><div class="loadCard"><div class="dogTrack" role="img" aria-label="來回跑動的貴賓犬"><div class="dogRunner"><div class="dogFacing"><svg viewBox="0 0 130 86" aria-hidden="true"><ellipse cx="64" cy="79" rx="38" ry="3" fill="#94755c" opacity=".17"/><g stroke="#6a4735" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<g class="dogLeg back"><path d="M45 51l-7 18 2 6h8l-2-7 9-14" fill="#b37d5d"/><ellipse cx="40" cy="70" rx="6" ry="5" fill="#c99066"/></g>
+<g class="dogLeg front"><path d="M72 53l8 17-2 5h-8l2-6-10-14" fill="#b37d5d"/><ellipse cx="77" cy="70" rx="6" ry="5" fill="#c99066"/></g>
+<g class="dogLeg front"><path d="M39 52l4 17-2 6h9l1-6-4-17" fill="#e4b28a"/><ellipse cx="47" cy="70" rx="7" ry="5" fill="#edc69c"/></g>
+<g class="dogLeg back"><path d="M70 50l-6 19 2 6h9l-3-6 8-18" fill="#e4b28a"/><ellipse cx="68" cy="70" rx="7" ry="5" fill="#edc69c"/></g>
+<path d="M34 47Q22 43 23 29" fill="none" stroke-width="5"/><path d="M14 29q-4-7 3-10 0-7 7-5 8-1 8 6 6 5 0 10-8 7-18-1Z" fill="#ebbd91"/>
+<path d="M27 49q-1-11 11-13 8-6 17 0l23-1 8-11 9 11-10 21q-6 9-18 4l-15-3q-12 8-21 1-5-3-4-9Z" fill="#dfac81"/>
+<path d="M65 47q-4-6 1-11-1-7 7-9 3-7 10-4 8-1 10 6l-1 13q3 8-5 10-6 8-13 2-7 2-9-7Z" fill="#efd0a8"/>
+<path d="M82 27q0-15 16-15 13 0 16 14l10 4q3 8-7 11-17 6-29-2Z" fill="#edc49b"/>
+<path d="M82 25q-7-4-3-10-1-7 7-8 3-7 10-4 7-4 12 2 8-1 10 7 3 7-5 11-5-2-9 1-9-5-15 1Z" fill="#f5d7b0"/>
+<path d="M89 21q-6-4-11 3-6 7-4 17 2 10 10 8 7 0 7-9 5-10-2-19Z" fill="#c7926e"/>
+<path d="M81 30q-3 4-2 8m7-4q-2 3-2 6" fill="none" stroke="#ad7956"/><circle cx="106" cy="26" r="2" fill="#49332b"/><ellipse cx="121" cy="30" rx="3.8" ry="2.6" fill="#49332b"/><path d="M111 36q3 2 6 0" fill="none"/>
+</g></svg></div></div></div><h1>幾何大考驗</h1><div class="loadInfo"><label for="loadBar">讀取中</label><span id="loadValue">0%</span></div><progress id="loadBar" max="100" value="0"></progress></div></section><header><div><div class="logo"><svg class="mascot" aria-hidden="true" viewBox="0 0 120 90"><use href="#capy"/></svg>幾何大考驗</div><button id="mapBtn">關卡地圖</button></div></header><main><div class="row"><h1 id="title"></h1></div><div class="track"><i id="progress"></i></div><div class="layout"><section class="card board"><div id="condition" class="givens"></div><svg id="drawing" role="img" aria-label="幾何題圖"></svg></section><section class="card answer"><label for="val">角 X 是幾度？</label><div class="input">X = <input id="val" type="text" inputmode="decimal" autocomplete="off" placeholder="？"><span>°</span></div><div class="keys" id="keys"></div><div class="actions"><button class="primary" id="submit">送出</button><button class="secondary" id="unknown">條件不足，無法判斷</button></div><p class="msg" role="status" id="msg"></p></section></div><div class="legend"><span><b>›</b>　同款箭頭＝平行</span><span><b>╱</b>　同款刻痕＝等長</span><span><b>□</b>　方框＝直角</span><span><b>○</b>　同款小圈＝等角</span></div></main>
+<dialog id="win"><div class="seal" aria-hidden="true">★</div><h2 id="winTitle">恭喜過關</h2><p id="why"></p><button class="primary" id="next"></button><button class="secondary" id="again">再玩一次</button></dialog><section id="map" aria-labelledby="mapTitle"><div class="mapInner"><div class="dogTrack" role="img" aria-label="來回跑動的貴賓犬"><div class="dogRunner"><div class="dogFacing"><svg viewBox="0 0 130 86" aria-hidden="true"><ellipse cx="64" cy="79" rx="38" ry="3" fill="#94755c" opacity=".17"/><g stroke="#6a4735" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<g class="dogLeg back"><path d="M45 51l-7 18 2 6h8l-2-7 9-14" fill="#b37d5d"/><ellipse cx="40" cy="70" rx="6" ry="5" fill="#c99066"/></g>
+<g class="dogLeg front"><path d="M72 53l8 17-2 5h-8l2-6-10-14" fill="#b37d5d"/><ellipse cx="77" cy="70" rx="6" ry="5" fill="#c99066"/></g>
+<g class="dogLeg front"><path d="M39 52l4 17-2 6h9l1-6-4-17" fill="#e4b28a"/><ellipse cx="47" cy="70" rx="7" ry="5" fill="#edc69c"/></g>
+<g class="dogLeg back"><path d="M70 50l-6 19 2 6h9l-3-6 8-18" fill="#e4b28a"/><ellipse cx="68" cy="70" rx="7" ry="5" fill="#edc69c"/></g>
+<path d="M34 47Q22 43 23 29" fill="none" stroke-width="5"/><path d="M14 29q-4-7 3-10 0-7 7-5 8-1 8 6 6 5 0 10-8 7-18-1Z" fill="#ebbd91"/>
+<path d="M27 49q-1-11 11-13 8-6 17 0l23-1 8-11 9 11-10 21q-6 9-18 4l-15-3q-12 8-21 1-5-3-4-9Z" fill="#dfac81"/>
+<path d="M65 47q-4-6 1-11-1-7 7-9 3-7 10-4 8-1 10 6l-1 13q3 8-5 10-6 8-13 2-7 2-9-7Z" fill="#efd0a8"/>
+<path d="M82 27q0-15 16-15 13 0 16 14l10 4q3 8-7 11-17 6-29-2Z" fill="#edc49b"/>
+<path d="M82 25q-7-4-3-10-1-7 7-8 3-7 10-4 7-4 12 2 8-1 10 7 3 7-5 11-5-2-9 1-9-5-15 1Z" fill="#f5d7b0"/>
+<path d="M89 21q-6-4-11 3-6 7-4 17 2 10 10 8 7 0 7-9 5-10-2-19Z" fill="#c7926e"/>
+<path d="M81 30q-3 4-2 8m7-4q-2 3-2 6" fill="none" stroke="#ad7956"/><circle cx="106" cy="26" r="2" fill="#49332b"/><ellipse cx="121" cy="30" rx="3.8" ry="2.6" fill="#49332b"/><path d="M111 36q3 2 6 0" fill="none"/>
+</g></svg></div></div></div><h1 id="mapTitle" tabindex="-1">關卡地圖</h1><p id="count"></p><div class="grid" id="levels"></div></div></section>
+<script>
+const $=id=>document.getElementById(id),blue='#387fa9',pink='#b54772',ink='#000000',rad=Math.PI/180;
+const p=(x,y)=>[x,y],move=(v,a,r)=>p(v[0]+Math.cos(a*rad)*r,v[1]-Math.sin(a*rad)*r),dir=(a,b)=>Math.atan2(a[1]-b[1],b[0]-a[0])/rad;
+let parts=[],points=[];
+function line(a,b,color=ink,w=3){points.push(a,b);parts.push('<path d="M'+a+' L'+b+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>')}
+function txt(v,t,c){points.push(move(v,0,15),move(v,180,15),move(v,90,12),move(v,-90,12));parts.push('<text x="'+v[0]+'" y="'+v[1]+'" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="17" font-weight="750" fill="'+c+'" stroke="#fbfdfb" stroke-width="3" paint-order="stroke">'+t+'</text>')}
+function ang(v,a,b,t,r=29){let s=dir(v,a),d=((dir(v,b)-s+540)%360)-180,m=s+d/2;const col=t==='X'?pink:blue;
+if(t==='□'){let q=move(v,s,14),z=move(v,s+d,14),u=move(q,s+d,14);line(q,u,blue,2);line(u,z,blue,2);return}
+const q=move(v,s,r),e=move(v,s+d,r);parts.push('<path d="M'+v+' L'+q+' A'+r+' '+r+' 0 0 '+(d<0?1:0)+' '+e+' Z" fill="'+(t==='X'?'#fad9e4':'#daeff9')+'" fill-opacity=".8"/><path d="M'+q+' A'+r+' '+r+' 0 0 '+(d<0?1:0)+' '+e+'" stroke="'+col+'" fill="none" stroke-width="2"/>');if(t==='○'){const h=move(v,m,r*.65);parts.push('<circle cx="'+h[0]+'" cy="'+h[1]+'" r="3" fill="white" stroke="'+blue+'" stroke-width="1.8"/>')}else txt(move(v,m,r+17),typeof t==='number'?t+'°':t,col)}
+function mark(a,b,parallel=false,f=.5){const m=p(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f),s=dir(a,b);if(parallel){line(move(m,s+145,10),m,blue);line(move(m,s-145,10),m,blue)}else line(move(m,s+68,7),move(m,s-112,7),blue)}
+function tri(a,b){const A=p(0,0),B=p(250,0),C=move(A,a,250*Math.sin(b*rad)/Math.sin((a+b)*rad));line(A,B);line(A,C);line(B,C);return [A,B,C]}
+const Q=[];function add(title,ans,why,draw){Q.push({title,ans,why,draw})}
+function fan(total,k,mode){add(total===90?'直角的兩部分':'直線上的兩個角',total-k,total+'° − '+k+'° ＝ '+(total-k)+'°。',()=>{let O=p(0,0),a=move(O,0,125),b=move(O,total,125),c=move(O,k,115);[a,b,c].forEach(z=>line(O,z));if(total===90)ang(O,a,b,'□');ang(O,a,c,k,39);ang(O,c,b,'X',50)})}
+add('認識直角',90,'方框代表直角，所以 X ＝ 90°。',()=>{let O=p(0,0),A=p(145,0),B=p(0,-120);line(O,A);line(O,B);ang(O,A,B,'X',37);ang(O,A,B,'□')});
+add('三條等長的邊',60,'三邊等長，三個內角相等。180° ÷ 3 ＝ 60°。',()=>{let [a,b,c]=tri(60,60);mark(a,b);mark(b,c);mark(c,a);ang(a,b,c,'X')});
+function triangle(a,b,mode){let x=180-a-b;add(mode==='missing'?'三角形的線索':mode==='right'?'直角三角形':'三角形的第三個角',mode==='missing'?null:x,mode==='missing'?'只知道一個內角，另外兩角的和固定，各自的角度仍可改變。':'三角形內角和為 180°，因此 X ＝ 180° − '+a+'° − '+b+'° ＝ '+x+'°。',()=>{let [A,B,C]=tri(a,b);ang(A,B,C,a===90?'□':a);if(mode!=='missing')ang(B,A,C,b);ang(C,A,B,'X')})}
+function cross(k){add('交點另一側的角',k,'對頂角相等，所以 X ＝ '+k+'°。',()=>{let O=p(0,0),r=[0,k,180,k+180].map(t=>move(O,t,135));line(r[0],r[2]);line(r[1],r[3]);ang(O,r[0],r[1],k);ang(O,r[2],r[3],'X')})}
+fan(90,35);fan(180,65);cross(55);triangle(90,30,'right');triangle(55,70);triangle(50,60,'missing');fan(180,110);triangle(75,45);
+function iso(b,top){const a=180-2*b;add(top?'從底角找頂角':'從頂角找底角',top?a:b,top?'兩個底角相等。180° − 2 × '+b+'° ＝ '+a+'°。':'兩腰等長，兩底角相等。(180° − '+a+'°) ÷ 2 ＝ '+b+'°。',()=>{let [A,B,C]=tri(b,b);mark(A,C);mark(B,C);ang(C,A,B,top?'X':a);ang(A,B,C,top?b:'X')})}
+function ext(a,b,reverse=false){let e=a+b;add(reverse?'從外角回推內角':'三角形的外角',reverse?b:e,reverse?'外角等於兩個不相鄰內角的和。'+e+'° − '+a+'° ＝ '+b+'°。':'外角等於兩個不相鄰內角的和。'+a+'° ＋ '+b+'° ＝ '+e+'°。',()=>{let[A,B,C]=tri(a,180-e),E=move(B,0,88);line(B,E);ang(A,B,C,a);ang(C,A,B,reverse?'X':b);ang(B,E,C,reverse?e:'X')})}
+function parallel(k,supp=false,missing=false){add(missing?'截線與兩條直線':supp?'同側的兩個內角':'平行線上的同位角',missing?null:supp?180-k:k,missing?'兩條線沒有平行標記。改變下方直線的傾斜角，X 就會改變。':supp?'同側內角互補。180° − '+k+'° ＝ '+(180-k)+'°。':'兩條平行線被截線所截，同位角相等。',()=>{let O=p(0,0),T=move(O,k,95),U=move(T,k,85),D=move(O,k+180,72);line(U,D);for(const [v,s] of [[T,0],[O,missing?-9:0]]){let a=move(v,s+180,115),b=move(v,s,115);line(a,b);if(!missing)mark(a,b,true,.84)}ang(T,move(T,0,100),supp?D:U,supp?180-k:k);ang(O,move(O,missing?-9:0,100),U,'X')})}
+// In same-side problems the marked upper angle is obtuse, the lower angle is acute.
+iso(55,true);iso(65,false);ext(45,55);parallel(60);ext(60,45,true);iso(40,true);parallel(65,false,true);iso(70,false);ext(35,80,true);parallel(70);
+function bis(a,b,which){let apex=180-a-b,h=apex/2,atD=180-a-h;let answer=which==='half'?h:which==='reverse'?a:atD;add(which==='half'?'頂角對半分':which==='reverse'?'從分角反推底角':'角平分線與底邊',answer,which==='half'?'頂角為 '+apex+'°，平分後 X ＝ '+h+'°。':which==='reverse'?'底邊中間的標示角是右側小三角形的外角。頂角的一半為 '+atD+'° − '+b+'° ＝ '+h+'°。整個頂角為 '+apex+'°，由大三角形內角和可得 X ＝ '+a+'°。':'大三角形的頂角為 '+apex+'°，一半為 '+h+'°。左側小三角形的第三角為 '+atD+'°。',()=>{let[A,B,C]=tri(a,b),ac=Math.hypot(...C),bc=Math.hypot(C[0]-250,C[1]),D=p(250*ac/(ac+bc),0);line(C,D);ang(C,A,D,'○',32);ang(C,D,B,'○',32);ang(A,B,C,which==='reverse'?'X':a);ang(B,A,C,b);if(which==='half'){let s=dir(C,A),d=(dir(C,D)-s+540)%360-180;txt(move(C,s+d/2,58),'X',pink)}else ang(D,A,C,which==='reverse'?atD:'X',24)})}
+function same(k){add('平行線間的同側內角',k,'同側內角互補。180° − '+(180-k)+'° ＝ '+k+'°。',()=>{let O=p(0,0),T=move(O,k,115),U=move(T,k,50),D=move(O,k+180,50);line(U,D);for(let v of [T,O]){let a=move(v,180,115),b=move(v,0,115);line(a,b);mark(a,b,true,.86)}ang(T,move(T,0,110),O,180-k);ang(O,move(O,0,110),T,'X')})}
+function altitude(a,b,mode){let x=mode==='missing'?null:90-a;add(mode==='missing'?'垂線提供了多少線索？':'垂線分出的頂角',x,mode==='missing'?'右邊的底角和垂足只能確定右側小三角形的角度，左側底角仍可改變。':'左側小三角形有一個直角。X ＝ 90° − '+a+'° ＝ '+x+'°。',()=>{let[A,B,C]=tri(a,b),D=p(C[0],0);line(C,D);ang(D,C,B,'□');if(mode!=='missing')ang(A,B,C,a);ang(B,A,C,b);ang(C,A,D,'X',34)})}
+same(60);bis(50,70,'half');altitude(55,45);ext(70,50,true);bis(65,45,'half');altitude(50,60,'missing');same(75);bis(50,70,'foot');iso(55,false);bis(60,50,'foot');
+function cut(a,b,mode){let apex=180-a-b;add(mode==='missing'?'三角形中的截線':mode==='apex'?'平行截線與頂角':'截線下方的角',mode==='missing'?null:mode==='apex'?apex:180-b,mode==='missing'?'兩段線沒有平行標記。移動截線端點會改變 X，而底角仍維持原值。':mode==='apex'?'利用平行線的同位角，小三角形的兩底角為 '+a+'° 和 '+b+'°，所以 X ＝ '+apex+'°。':'同位角為 '+b+'°，它與 X 合成平角，因此 X ＝ '+(180-b)+'°。',()=>{let[A,B,C]=tri(a,b),mid=(u,v,f)=>p(u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f),L=mid(C,A,.53),R=mid(C,B,mode==='missing'?.64:.53);line(L,R);if(mode!=='missing'){mark(A,B,true,.5);mark(L,R,true,.5)}ang(B,A,C,b);if(mode==='apex'){ang(L,R,C,a,16);ang(C,A,B,'X')}else ang(R,L,B,'X',20)})}
+cut(55,70,'apex');bis(60,50,'foot');cut(65,55,'out');altitude(60,50);cut(60,65,'missing');bis(50,70,'reverse');cut(55,70,'apex');bis(65,45,'reverse');cut(60,65,'out');bis(45,55,'reverse');
+function nested(a,b,mode){let x=180-2*a-b;let res=mode==='reverse'?a:mode==='missing'?null:x;add(mode==='reverse'?'從右側反推等腰底角':mode==='missing'?'等腰線索夠用嗎？':'藏在三角形裡的等腰三角形',res,mode==='missing'?'等長標記能確定左側兩角相等，但右端底角未知，所以 X 仍可改變。':mode==='reverse'?'右側小三角形在底邊中間的角為 '+(2*a)+'°。它是左側等腰三角形的外角，因此 X ＝ '+(2*a)+'° ÷ 2 ＝ '+a+'°。':'左側等腰三角形的兩底角都是 '+a+'°，其外角為 '+2*a+'°。右側小三角形給出 X ＝ 180° − '+2*a+'° − '+b+'° ＝ '+x+'°。',()=>{let[A,B,C]=tri(a,b),D=p((C[0]**2+C[1]**2)/(2*C[0]),0);line(C,D);mark(A,D);mark(C,D);ang(A,B,C,mode==='reverse'?'X':a);if(mode!=='missing')ang(B,A,C,b);ang(C,D,B,mode==='reverse'?x:'X',32)})}
+nested(40,55);bis(50,60,'reverse');nested(40,45,'reverse');cut(45,75,'apex');nested(35,55,'missing');nested(40,50);bis(55,55,'reverse');nested(45,40,'reverse');nested(35,65,'reverse');add('最後一題：等腰與角平分線',20,'左側等腰三角形的兩底角均為 45°，所以中間的外角為 90°。右側頂角是 180° − 90° − 50° ＝ 40°，平分後 X ＝ 20°。',()=>{let[A,B,C]=tri(45,50),D=p((C[0]**2+C[1]**2)/(2*C[0]),0),cd=Math.hypot(C[0]-D[0],C[1]),cb=Math.hypot(C[0]-B[0],C[1]),E=p(D[0]+(B[0]-D[0])*cd/(cd+cb),0);line(C,D);line(C,E);mark(A,D);mark(C,D);ang(A,B,C,45);ang(B,A,C,50);ang(C,D,E,'○',37);ang(C,E,B,'○',37);txt(move(C,(dir(C,D)+dir(C,E))/2,62),'X',pink)});
+const center=p(0,0), radius=110;
+const rim=degrees=>move(center,degrees,radius);
+function circleOutline(showCenter=true){
+ points.push(p(-radius,-radius),p(radius,radius));
+ parts.push('<circle cx="0" cy="0" r="110" fill="none" stroke="'+ink+'" stroke-width="2.7"/>');
+ if(showCenter){
+  parts.push('<circle cx="0" cy="0" r="3.4" fill="'+ink+'"/>');
+  txt(p(-12,14),'O',ink);
+ }
+}
+function trace(...vertices){for(let i=1;i<vertices.length;i++)line(vertices[i-1],vertices[i])}
+function circleLevel(level,title,condition,ans,why,draw){Q[level-1]={title,condition,ans,why,draw}}
+circleLevel(11,'兩條半徑之間','O 是圓心。',50,'兩條半徑等長，兩底角相等。X ＝（180° − 80°）÷ 2 ＝ 50°。',()=>{
+ circleOutline();const a=rim(50),b=rim(130);trace(a,center,b,a);mark(a,center);mark(b,center);ang(center,a,b,80,22);ang(a,center,b,'X',20);
+});
+circleLevel(16,'半圓上的三角形','橫線經過圓心 O，兩端都在圓上。',90,'橫線是直徑。直徑所對的圓周角是直角，所以 X ＝ 90°。',()=>{
+ circleOutline();const a=rim(180),b=rim(0),c=rim(72);trace(a,b,c,a);ang(c,a,b,'X',24);
+});
+circleLevel(29,'','水平線在 A 點與圓相切。CD 平分 ∠ACB，D 在弦 AB 上。',25,
+ '切線與弦 AB 夾 50°。依弦切角定理，同弧 AB 所對的圓周角 ∠ACB 也是 50°。CD 將此角平分，所以 X ＝ 50° ÷ 2 ＝ 25°。',()=>{
+ circleOutline(false);
+ const a=rim(270),b=rim(10),c=rim(145),right=move(a,0,145);
+ const ca=Math.hypot(c[0]-a[0],c[1]-a[1]),cb=Math.hypot(c[0]-b[0],c[1]-b[1]);
+ const fraction=ca/(ca+cb),d=p(a[0]+fraction*(b[0]-a[0]),a[1]+fraction*(b[1]-a[1]));
+ line(move(a,180,80),right);trace(a,b,c,a);line(c,d);
+ ang(a,right,b,50,27);ang(c,a,d,'○',30);ang(c,d,b,'○',30);
+ txt(move(c,dir(c,a)+12.5,56),'X',pink);
+ for(const [v,label,aim] of [[a,'A',260],[b,'B',10],[c,'C',135],[d,'D',0]])txt(move(v,aim,15),label,ink);
+});
+function arcPair(level,central,reverse){
+ const half=central/2;
+ circleLevel(level,reverse?'從圓周回到圓心':'同一段弧的兩個角','O 是圓心。',reverse?central:half,
+ reverse?'同弧所對的圓心角是圓周角的兩倍。X ＝ '+half+'° × 2 ＝ '+central+'°。':'同弧所對的圓周角是圓心角的一半。X ＝ '+central+'° ÷ 2 ＝ '+half+'°。',()=>{
+ circleOutline();const a=rim(90-half),b=rim(90+half),v=rim(255);
+ trace(a,center,b);trace(a,v,b);ang(center,a,b,reverse?'X':central,24);ang(v,a,b,reverse?half:'X',27);
+ });
+}
+arcPair(20,130,true);
+circleLevel(34,'圓內接四邊形','四個頂點都在同一個圓上。',105,'圓內接四邊形的對角互補。X ＝ 180° − 75° ＝ 105°。',()=>{
+ circleOutline(false);const a=rim(80),b=rim(165),c=rim(259),d=rim(315);trace(a,b,c,d,a);ang(a,b,d,75,25);ang(c,b,d,'X',24);
+});
+circleLevel(39,'','O 是圓心，水平線在 T 點與圓相切。',55,
+ '圓心角 ∠TOA 為 110°，同弧 TA 所對的圓周角 ∠TBA 為 55°。依弦切角定理，切線與弦 TA 所夾的 X 等於 ∠TBA，因此 X ＝ 55°。',()=>{
+ circleOutline();const t=rim(270),a=rim(20),b=rim(140),right=move(t,0,129);
+ line(move(t,180,105),right);trace(t,center,a,t);trace(t,b,a);
+ ang(center,t,a,110,22);ang(t,right,a,'X',28);
+ for(const [v,label,aim] of [[t,'T',270],[a,'A',15],[b,'B',145]])txt(move(v,aim,14),label,ink);
+});
+circleLevel(49,'從底角追到對側圓周角','O 是圓心；X 的頂點位於兩半徑所夾的小弧上。',115,'兩條半徑等長，圓心角為 180° − 25° × 2 ＝ 130°。X 對應大弧，因此 X ＝（360° − 130°）÷ 2 ＝ 115°。',()=>{
+ circleOutline();const a=rim(25),b=rim(155),c=rim(95);trace(a,center,b,a,c,b);mark(center,a);mark(center,b);ang(a,center,b,25,30);ang(c,a,b,'X',18);
+});
+
+// Additional constructions. A condition describes only the givens used by the player.
+function puzzle(level,condition,ans,why,draw){Q[level-1]={condition,ans,why,draw}}
+function drawRegularPolygon(n,rotation=90){
+ const vertices=Array.from({length:n},(_,i)=>move(center,rotation+i*360/n,110));
+ trace(...vertices,vertices[0]);
+ return vertices;
+}
+puzzle(9,'兩條直線交於一點。',125,'相鄰的兩角組成平角，X ＝ 180° − 55° ＝ 125°。',()=>{
+ const rays=[0,55,180,235].map(a=>move(center,a,110));line(rays[0],rays[2]);line(rays[1],rays[3]);ang(center,rays[0],rays[1],55);ang(center,rays[1],rays[2],'X');
+});
+puzzle(10,'圖中四邊形有三個角已標出。',100,'四邊形內角和為 360°。X ＝ 360° − 90° − 90° − 80° ＝ 100°。',()=>{
+ const a=p(0,0),b=p(180,0),c=p(180,-80),d=p(0,-80-180*Math.tan(10*rad));trace(a,b,c,d,a);ang(a,b,d,'□');ang(b,a,c,'□');ang(d,a,c,80);ang(c,d,b,'X');
+});
+puzzle(19,'圖形是正九邊形，一邊向外延長。',40,'正九邊形的九個外角相等。360° ÷ 9 ＝ 40°。',()=>{
+ const v=drawRegularPolygon(9,70),e=move(v[1],dir(v[0],v[1]),80);line(v[1],e);ang(v[1],e,v[2],'X',20);
+});
+puzzle(25,'虛線是對稱軸；一條射線沿對稱軸翻折後與另一條射線重合。',65,'鏡射保持角度，兩條射線與對稱軸的夾角都是 65°。',()=>{
+ const o=p(0,0),l=move(o,155,125),r=move(o,25,125),u=move(o,90,115);
+ trace(l,o);line(o,r);line(o,u);parts[parts.length-1]=parts.at(-1).replace('<path ','<path stroke-dasharray="5 5" ');ang(o,u,l,65);ang(o,u,r,'X');
+});
+puzzle(27,'三條射線共用同一個端點。',100,'繞一點一周是 360°。X ＝ 360° − 120° − 140° ＝ 100°。',()=>{
+ const [a,b,c]=[0,120,260].map(d=>move(center,d,110));[a,b,c].forEach(v=>line(center,v));ang(center,a,b,120);ang(center,b,c,140);ang(center,c,a,'X');
+});
+circleLevel(18,'','四點在同一圓上。',55,'兩個圓周角都對著同一段弧，因此 X ＝ 55°。',()=>{
+ circleOutline(false);const a=rim(35),b=rim(145),c=rim(205),d=rim(310);trace(a,c,b);trace(a,d,b);ang(c,a,b,55,22);ang(d,a,b,'X',22);
+});
+circleLevel(30,'','O 是圓心；圓外一點向圓作兩條切線。',110,'兩個切點的半徑都垂直於切線。四邊形四角合計 360°，X ＝ 360° − 90° − 90° − 70° ＝ 110°。',()=>{
+ circleOutline();const a=rim(55),b=rim(-55),v=p(radius/Math.cos(55*rad),0);trace(center,a,v,b,center);ang(v,a,b,70,24);ang(center,a,b,'X',23);
+});
+circleLevel(38,'','AB 是直徑，頂點 C 在圓上；C 處兩個小圈表示等角。',75,'直徑所對的圓周角為 90°，平分後為 45°。X 是左側小三角形的外角，因此 X ＝ 30° ＋ 45° ＝ 75°。',()=>{
+ circleOutline(false);const a=rim(180),b=rim(0),c=rim(60),ac=Math.hypot(a[0]-c[0],a[1]-c[1]),bc=Math.hypot(b[0]-c[0],b[1]-c[1]),d=p(-radius+2*radius*ac/(ac+bc),0);
+ trace(a,b,c,a);line(c,d);ang(c,a,d,'○',21);ang(c,d,b,'○',21);ang(a,b,c,30,24);ang(d,c,b,'X',21);txt(move(a,190,15),'A',ink);txt(move(b,-10,15),'B',ink);txt(move(c,75,15),'C',ink);
+});
+puzzle(40,'ABCD 是正方形。求 X ＝ ?。',65,
+ '由直角三角形 ABF 得 ∠BAF＝20°，所以 ∠BAE＝65°。將 F 繞 A 順時針旋轉 90° 到 G，B 轉到 D，G 落在 ED 向左的延長線上。AE 平分 ∠FAG，且 AF＝AG，因此 △AEF 與 △AEG 依邊角邊全等。由 AB ∥ EG 得 ∠AEG＝65°，故 X＝65°。',()=>{
+ const side=240,a=p(0,0),b=p(side,0),c=p(side,side),d=p(0,side);
+ const f=p(side,side*Math.tan(20*rad)),e=p(side/Math.tan(65*rad),side);
+ trace(a,b,c,d,a);trace(a,e,f,a);
+ ang(b,a,c,'□');ang(d,a,c,'□');ang(c,b,d,'□');
+ ang(a,e,f,45,37);ang(f,b,a,70,24);ang(e,a,f,'X',27);
+ for(const [v,label,aim] of [[a,'A',150],[b,'B',40],[c,'C',-40],[d,'D',-140],[e,'E',-90],[f,'F',0]])txt(move(v,aim,16),label,ink);
+});
+puzzle(24,'圖形是正六邊形，內部線段連接兩個頂點。',90,'正六邊形的內角是 120°。相鄰兩邊與對角線圍成等腰三角形，底角為 30°。X ＝ 120° − 30° ＝ 90°。',()=>{
+ const v=drawRegularPolygon(6);line(v[0],v[2]);ang(v[0],v[2],v[5],'X',25);
+});
+function ringAt(o,r){
+ points.push(p(o[0]-r,o[1]-r),p(o[0]+r,o[1]+r));
+ parts.push('<circle cx="'+o[0]+'" cy="'+o[1]+'" r="'+r+'" fill="none" stroke="'+ink+'" stroke-width="2.7"/>');
+}
+circleLevel(48,'','PT 為切線；P、A、M、B 依序共線。\nPA＝2，PB＝8，PM＝4',65,'切線與割線的圓外冪給出 PT² ＝ PA × PB ＝ 16，所以 PT ＝ 4 ＝ PM。等腰三角形 PMT 的底角 X ＝（180° − 50°）÷ 2 ＝ 65°。',()=>{
+ const P=center,a=p(44,0),m=p(88,0),b=p(176,0),t=move(P,50,88),o=p(110,-(88-110*Math.cos(50*rad))/Math.sin(50*rad));
+ ringAt(o,Math.hypot(o[0]-a[0],o[1]));line(P,b);trace(P,t,m);ang(P,t,b,50,22);ang(m,P,t,'X',19);
+ for(const [v,k,aim] of [[P,'P',180],[a,'A',245],[m,'M',270],[b,'B',0],[t,'T',100]])txt(move(v,aim,13),k,ink);
+});
+
+puzzle(35,'左底角與右側外角各被平分。帶箭頭的兩條斜線平行。',35,
+ '設左底角的一半為 a。右側外角等於兩個不相鄰內角的和，即 2a ＋ 70°。右側外角平分線與底邊的夾角便是 a ＋ 35°。另一條帶箭頭的斜線與底邊夾 a，因此 X ＝（a ＋ 35°）− a ＝ 35°。',()=>{
+ const [left,right,top]=tri(40,70);
+ const length=Math.hypot(top[0]-left[0],top[1]-left[1]);
+ const fraction=250/(250+length);
+ const split=p(right[0]+fraction*(top[0]-right[0]),right[1]+fraction*(top[1]-right[1]));
+ const start=p((top[0]*3+right[0])/4,(top[1]*3+right[1])/4);
+ const slope=Math.tan(20*rad),outsideSlope=Math.tan(55*rad);
+ const run=((right[0]-start[0])*slope-start[1])/(outsideSlope-slope);
+ const tip=p(right[0]+run,-run*outsideSlope),extension=move(right,0,run+25);
+ line(left,split);line(start,tip);line(right,tip);line(right,extension);
+ mark(left,split,true,.57);mark(start,tip,true,.42);
+ ang(left,right,split,'○',35);ang(left,split,top,'○',35);
+ ang(right,extension,tip,'☆',24);ang(right,tip,top,'☆',24);
+ ang(top,left,right,70,21);ang(tip,start,right,'X',28);
+});
+puzzle(41,'底邊兩端各畫一條角平分線。',70,
+ '兩條角平分線與底邊圍成的小三角形，兩底角合計 180° − 125° ＝ 55°。原三角形的兩底角合計 110°，所以 X ＝ 180° − 110° ＝ 70°。',()=>{
+ const [left,right,top]=tri(50,60);
+ const distance=250*Math.sin(30*rad)/Math.sin(125*rad);
+ const meeting=move(left,25,distance);
+ trace(left,meeting,right);
+ ang(left,right,meeting,'○',38);ang(left,meeting,top,'○',38);
+ ang(right,top,meeting,'☆',30);ang(right,meeting,left,'☆',30);
+ ang(meeting,left,right,125,17);ang(top,left,right,'X',25);
+});
+circleLevel(42,'','兩條切線相交於圓外。X 的頂點在兩切點之間的小弧上。',125,
+ '連接圓心與兩切點。兩條半徑分別垂直於切線，所以兩切點間的小弧為 180° − 70° ＝ 110°。X 對應的大弧為 360° − 110° ＝ 250°，因此 X ＝ 125°。',()=>{
+ circleOutline(false);
+ const upper=rim(125),lower=rim(235),vertex=rim(174);
+ const outside=p(-radius/Math.cos(55*rad),0);
+ trace(upper,outside,lower);trace(upper,vertex,lower);
+ ang(outside,upper,lower,70,21);ang(vertex,upper,lower,'X',19);
+});
+
+puzzle(43,'右側的外角由射線平分；帶箭頭的兩段平行。',30,
+ '右側外角為 180° − 50° ＝ 130°，平分後為 65°。依平行線的同位角，頂點的斜線與水平底邊夾 65°。另一條邊與底邊夾 35°，所以 X ＝ 65° − 35° ＝ 30°。',()=>{
+ const [a,b,c]=tri(35,50),ext=move(b,0,110),bisector=move(b,65,104),parallel=move(c,245,85);
+ line(b,ext);line(b,bisector);line(parallel,c);mark(b,bisector,true,.77);mark(parallel,c,true,.19);
+ ang(a,b,c,35,28);ang(b,c,a,50,29);ang(b,ext,bisector,'○',23);ang(b,bisector,c,'○',23);
+ ang(c,a,parallel,'X',27);
+});
+circleLevel(44,'','水平線段是直徑，右側直線是切線。',55,
+ '依弦切角定理，與 35° 弦切角同弧的圓周角也是 35°，這條弦所對的小弧為 70°。上半圓剩下的弧為 180° − 70° ＝ 110°。X 對著這段弧，所以 X ＝ 55°。',()=>{
+ circleOutline(false);
+ const left=rim(180),right=rim(0),upper=rim(70),lower=rim(285),tangent=move(right,90,108);
+ line(left,right);line(right,upper);trace(left,lower,upper);line(move(right,270,40),tangent);
+ ang(right,tangent,upper,35,25);ang(lower,left,upper,'X',25);
+});
+circleLevel(45,'','弦 AB、CD 交於 P，E 在 PB 上。\nPA＝3，PB＝8，PC＝4，PE＝6',55,
+ '由圓內冪，PC × PD ＝ PA × PB ＝ 24，故 PD ＝ 6。PD 與 PE 等長，所以三角形 PDE 的兩底角相等，X ＝（180° − 70°）÷ 2 ＝ 55°。',()=>{
+ const unit=22,P=p(0,0),a=p(-3*unit,0),b=p(8*unit,0),c=move(P,250,4*unit),d=move(P,70,6*unit),e=p(6*unit,0);
+ const ox=(a[0]+b[0])/2,oy=(ox*Math.cos(70*rad)-unit)/Math.sin(70*rad),o=p(ox,oy);
+ ringAt(o,Math.hypot(ox-a[0],oy));line(a,b);trace(c,d,e);
+ ang(P,e,d,70,23);ang(e,P,d,'X',23);
+ for(const [v,label,aim] of [[a,'A',175],[b,'B',0],[P,'P',145],[c,'C',250],[d,'D',80],[e,'E',270]])txt(move(v,aim,13),label,ink);
+});
+puzzle(46,'從頂點向底邊畫出高與角平分線，求兩線之間的 X。',15,
+ '頂角為 180° − 35° − 65° ＝ 80°，角平分線將它分成兩個 40°。高與左腰的夾角為 90° − 35° ＝ 55°，因此 X ＝ 55° − 40° ＝ 15°。',()=>{
+ const [a,b,c]=tri(35,65),foot=p(c[0],0);
+ const ray=dir(c,a)+40,split=move(c,ray,c[1]/Math.sin(ray*rad));
+ line(c,split);line(c,foot);ang(foot,c,b,'□');ang(a,b,c,35);ang(b,a,c,65);
+ ang(c,a,split,'○',24);ang(c,split,b,'○',24);ang(c,split,foot,'X',55);
+});
+puzzle(47,'兩底角的外角平分線在底邊下方相交。',70,
+ '下方三角形的兩底角合計 180° − 55° ＝ 125°。兩個完整外角合計 250°，因此上方三角形的兩底角合計 360° − 250° ＝ 110°，X ＝ 70°。',()=>{
+ const [a,b,c]=tri(40,70),leftExt=move(a,220,67),rightExt=move(b,290,67);
+ const cross=move(a,-70,250);
+ line(a,leftExt);line(b,rightExt);trace(a,cross,b);
+ ang(a,b,cross,'○',28);ang(a,cross,leftExt,'○',28);
+ ang(b,a,cross,'☆',23);ang(b,cross,rightExt,'☆',23);
+ ang(cross,a,b,55,23);ang(c,a,b,'X',23);
+});
+
+let current=0,done=new Set(),key='angleAtlas50.v1';
+try{let data=JSON.parse(localStorage.getItem(key));if(data){current=Number.isInteger(data.current)&&data.current>=0&&data.current<50?data.current:0;done=new Set(data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<50&&(data.edition===2||!Q[n].condition)))}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify({edition:2,current,done:[...done]}))}catch{}}
+function levelLabel(index){return 'LV'+String(index+1).padStart(2,'0')}
+function show(i){document.documentElement.dataset.screen='game';current=i;save();const q=Q[i];$('condition').textContent=q.condition||'';$('title').textContent=levelLabel(i);$('progress').style.width=(done.size*2)+'%';$('val').value='';$('msg').textContent='';parts=[];points=[];q.draw();let xs=points.map(v=>v[0]),ys=points.map(v=>v[1]),x=Math.min(...xs)-24,y=Math.min(...ys)-24;$('drawing').setAttribute('viewBox',[x,y,Math.max(...xs)-x+24,Math.max(...ys)-y+24].join(' '));$('drawing').innerHTML=parts.join('')}
+function answer(value){if($('win').open||document.documentElement.dataset.screen!=='game')return;let q=Q[current];if(value!==q.ans){$('msg').textContent='再試一次，留意圖上的角與標記。';return}done.add(current);save();$('progress').style.width=(done.size*2)+'%';$('why').textContent=q.why;$('next').textContent=current===49?'返回關卡地圖':'前進下一關 →';$('win').showModal()}
+function submit(){let v=$('val').value.trim().normalize('NFKC').replace(/°$/,'');if(!/^\d+(\.\d+)?$/.test(v)){$('msg').textContent='請先輸入角度。';return}answer(Number(v))}
+$('submit').onclick=submit;$('unknown').onclick=()=>answer(null);$('val').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}else if(e.target.readOnly&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(/^[0-9.]$/.test(e.key)){e.preventDefault();e.target.value+=e.key}else if(e.key==='Backspace'){e.preventDefault();e.target.value=e.target.value.slice(0,-1)}}};for(const k of ['1','2','3','4','5','6','7','8','9','0','⌫']){let b=document.createElement('button');b.textContent=k;if(k==='⌫')b.setAttribute('aria-label','刪除最後一位');b.onclick=()=>{let i=$('val');i.value=k==='⌫'?i.value.slice(0,-1):i.value+k;$('msg').textContent=''};$('keys').append(b)}
+const rainbow=['#ffd4d8','#ffddb8','#fff1ac','#cbeabf','#c4e8fc','#d1d5fb','#ead3f7'];
+const levelIcons='🌱 💧 🐞 🐶 🐱 🐹 ☁️ ☀️ 🌙 🌷 🍀 🐰 🦋 🐝 🐥 ⭐ 🌸 🐸 🐼 🍓 🐳 🐢 🍄 🐻 🌻 🐨 🐧 🐬 🍒 🌈 🐣 🦔 🐿️ 🐾 🦊 🍑 🪴 🐟 🌼 🦉 🍋 🐠 🌵 🦦 🪷 🐌 🍎 🐙 🌽 🐩'.split(' ');
+function map(){
+ document.documentElement.dataset.screen='select';
+ const grid=$('levels');grid.replaceChildren();
+ Q.forEach((q,i)=>{
+  const btn=document.createElement('button');
+  btn.textContent=levelLabel(i);btn.style.backgroundColor=rainbow[i%7];
+  btn.className=(done.has(i)?'done ':'')+(i===current?'here':'');
+  btn.setAttribute('aria-label',btn.textContent+(done.has(i)?'，已通過':''));
+  const icon=document.createElement('span');
+  icon.className='levelIcon';icon.setAttribute('aria-hidden','true');
+  icon.textContent=levelIcons[i];icon.style.animationDelay=(-i*.37)+'s';
+  btn.prepend(icon);
+  btn.onclick=()=>show(i);grid.append(btn);
+ });
+ $('count').textContent='已通過 '+done.size+' / 50 關';$('mapTitle').focus();
+}
+$('mapBtn').onclick=map;$('again').onclick=()=>{$('win').close();show(current)};$('next').onclick=()=>{$('win').close();if(current===49)map();else show(current+1)};const compact=matchMedia('(max-width:700px),(max-height:540px) and (max-width:1100px)');
+function syncInput(){const val=$('val');val.readOnly=compact.matches;val.inputMode=compact.matches?'none':'decimal'}
+compact.addEventListener('change',syncInput);syncInput();
+function setLoadPercent(value){
+ $('loadValue').textContent=value+'%';
+ $('loadBar').value=value;
+}
+function startLoading(start){
+ function advance(now){
+  const value=Math.min(99,Math.floor((now-start)*99/1400));
+  setLoadPercent(value);
+  if(value<99){requestAnimationFrame(advance);return}
+  // Begin the hold after the frame showing 99% has reached the screen.
+  requestAnimationFrame(()=>setTimeout(()=>{
+   setLoadPercent(100);
+   requestAnimationFrame(()=>setTimeout(()=>{
+    document.documentElement.dataset.screen='select';
+    map();
+   },350));
+  },5000));
+ }
+ advance(start);
+}
+requestAnimationFrame(startLoading);
+</script></html>
