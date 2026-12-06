@@ -479,7 +479,7 @@ circleLevel(21,'','PA、PB 分別與圓相切於 A、B，小弧 AB 為 120°。'
  namedPoint(a,'A',65);namedPoint(b,'B',295);namedPoint(outside,'P',0);
 });
 puzzle(22,'D 在 BC 上，AB＝CD。求 ∠ABC。',20,
- '在 △ADC 中，∠DAC＝110°。由正弦定理，AC/CD＝sin 30°/sin 110°。在 △ABC 中，sin X＝AC × sin 40°/AB。因 AB＝CD，代入得 sin X＝sin 40°/(2 cos 20°)＝sin 20°。D 處的 30° 是 △ABD 的外角，故 X 小於 30°，所以 X＝20°。',()=>{
+ '取 △ACD 的外心 O。∠ADC＝30°，所以 ∠AOC＝60°。又 OA＝OC，故 △AOC 是正三角形，AC＝OC＝OD。將 BC 越過 C 延長到 E，使 CE＝CA。∠ACE＝180°－40°＝140°。又 ∠CAD＝110°，所對的弧 CD 為 220°，所以較小的圓心角 ∠COD＝140°。比較 △ACE 與 △COD：AC＝CO、CE＝OD，且夾角 ∠ACE＝∠COD。因此兩三角形全等（SAS），得到 AE＝CD＝AB。在等腰 △ACE 中，∠AEC＝(180°－140°)÷2＝20°。從 E 看，B、C 在同一方向，所以 ∠AEB 也是 20°。又 AB＝AE，兩底角相等，故 X＝∠ABE＝20°。',()=>{
  const d=p(0,0),c=p(230,0);
  const ax=c[0]*Math.tan(40*rad)/(Math.tan(30*rad)+Math.tan(40*rad));
  const a=p(ax,-ax*Math.tan(30*rad)),b=p(ax-Math.sqrt(c[0]**2-a[1]**2),0);
