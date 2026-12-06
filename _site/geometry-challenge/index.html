@@ -156,7 +156,7 @@ header{background:linear-gradient(110deg,#d3edff,#e6f6ff);color:#275574;border-c
 <path d="M82 25q-7-4-3-10-1-7 7-8 3-7 10-4 7-4 12 2 8-1 10 7 3 7-5 11-5-2-9 1-9-5-15 1Z" fill="#f5d7b0"/>
 <path d="M89 21q-6-4-11 3-6 7-4 17 2 10 10 8 7 0 7-9 5-10-2-19Z" fill="#c7926e"/>
 <path d="M81 30q-3 4-2 8m7-4q-2 3-2 6" fill="none" stroke="#ad7956"/><circle cx="106" cy="26" r="2" fill="#49332b"/><ellipse cx="121" cy="30" rx="3.8" ry="2.6" fill="#49332b"/><path d="M111 36q3 2 6 0" fill="none"/>
-</g></svg></div></div></div><h1>幾何大考驗</h1><div class="loadInfo"><label for="loadBar">讀取中</label><span id="loadValue">0%</span></div><progress id="loadBar" max="100" value="0"></progress></div></section><header><div><div class="logo"><svg class="mascot" aria-hidden="true" viewBox="0 0 120 90"><use href="#capy"/></svg>幾何大考驗</div><button id="mapBtn">關卡地圖</button></div></header><main><div class="row"><h1 id="title"></h1></div><div class="track"><i id="progress"></i></div><div class="layout"><section class="card board"><div id="condition" class="givens"></div><svg id="drawing" role="img" aria-label="幾何題圖"></svg></section><section class="card answer"><label for="val">角 X 是幾度？</label><div class="input">X = <input id="val" type="text" inputmode="decimal" autocomplete="off" placeholder="？"><span>°</span></div><div class="keys" id="keys"></div><div class="actions"><button class="primary" id="submit">送出</button><button class="secondary" id="unknown">條件不足，無法判斷</button></div><p class="msg" role="status" id="msg"></p></section></div><div class="legend"><span><b>›</b>　同款箭頭＝平行</span><span><b>╱</b>　同款刻痕＝等長</span><span><b>□</b>　方框＝直角</span><span><b>○</b>　同款小圈＝等角</span></div></main>
+</g></svg></div></div></div><h1>幾何大考驗</h1><div class="loadInfo"><label for="loadBar">讀取中</label><span id="loadValue">0%</span></div><progress id="loadBar" max="100" value="0"></progress></div></section><header><div><div class="logo"><svg class="mascot" aria-hidden="true" viewBox="0 0 120 90"><use href="#capy"/></svg>幾何大考驗</div><button id="mapBtn">關卡地圖</button></div></header><main><div class="row"><h1 id="title"></h1></div><div class="track"><i id="progress"></i></div><div class="layout"><section class="card board"><div id="condition" class="givens"></div><svg id="drawing" role="img" aria-label="幾何題圖"></svg></section><section class="card answer"><label for="val">角 X 是幾度？</label><div class="input">X = <input id="val" type="text" inputmode="decimal" autocomplete="off" placeholder="？"><span>°</span></div><div class="keys" id="keys"></div><div class="actions"><button class="primary" id="submit">送出</button><button class="secondary" id="unknown">條件不足，無法判斷</button></div><p class="msg" role="status" id="msg"></p></section></div><div class="legend"><span><b>›</b>　同組箭頭＝平行</span><span><b>╱</b>　同組刻痕＝等長</span><span><b>□</b>　方框＝直角</span><span><b>○</b>　同組小圈＝等角</span></div></main>
 <dialog id="win"><div class="seal" aria-hidden="true">★</div><h2 id="winTitle">恭喜過關</h2><p id="why"></p><button class="primary" id="next"></button><button class="secondary" id="again">再玩一次</button></dialog><section id="map" aria-labelledby="mapTitle"><div class="mapInner"><div class="dogTrack" role="img" aria-label="來回跑動的貴賓犬"><div class="dogRunner"><div class="dogFacing"><svg viewBox="0 0 130 86" aria-hidden="true"><ellipse cx="64" cy="79" rx="38" ry="3" fill="#94755c" opacity=".17"/><g stroke="#6a4735" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
 <g class="dogLeg back"><path d="M45 51l-7 18 2 6h8l-2-7 9-14" fill="#b37d5d"/><ellipse cx="40" cy="70" rx="6" ry="5" fill="#c99066"/></g>
 <g class="dogLeg front"><path d="M72 53l8 17-2 5h-8l2-6-10-14" fill="#b37d5d"/><ellipse cx="77" cy="70" rx="6" ry="5" fill="#c99066"/></g>
@@ -249,7 +249,7 @@ circleLevel(39,'','O 是圓心，水平線在 T 點與圓相切。',55,
  ang(center,t,a,110,22);ang(t,right,a,'X',28);
  for(const [v,label,aim] of [[t,'T',270],[a,'A',15],[b,'B',145]])txt(move(v,aim,14),label,ink);
 });
-circleLevel(49,'從底角追到對側圓周角','O 是圓心；X 的頂點位於兩半徑所夾的小弧上。',115,'兩條半徑等長，圓心角為 180° − 25° × 2 ＝ 130°。X 對應大弧，因此 X ＝（360° − 130°）÷ 2 ＝ 115°。',()=>{
+circleLevel(49,'從底角追到對側圓周角','O 是圓心；X 的頂點位於兩半徑所夾的劣弧上。',115,'兩條半徑等長，圓心角為 180° − 25° × 2 ＝ 130°。X 對應大弧，因此 X ＝（360° − 130°）÷ 2 ＝ 115°。',()=>{
  circleOutline();const a=rim(25),b=rim(155),c=rim(95);trace(a,center,b,a,c,b);mark(center,a);mark(center,b);ang(a,center,b,25,30);ang(c,a,b,'X',18);
 });
 
@@ -358,7 +358,7 @@ circleLevel(41,'','PT 在 T 點與圓相切；割線從 P 依序通過 N、F。�
  ang(outside,t,n,35,24);ang(k,t,f,65,23);ang(f,t,n,'X',28);
  for(const [v,label,bearing] of [[outside,'P',70],[t,'T',0],[n,'N',70],[f,'F',225],[k,'K',130]])namedPoint(v,label,bearing);
 });
-circleLevel(42,'','兩條切線相交於圓外。X 的頂點在兩切點之間的小弧上。',125,
+circleLevel(42,'','兩條切線相交於圓外。X 的頂點在兩切點之間的劣弧上。',125,
  '連接圓心與兩切點。兩條半徑分別垂直於切線，所以兩切點間的小弧為 180° − 70° ＝ 110°。X 對應的大弧為 360° − 110° ＝ 250°，因此 X ＝ 125°。',()=>{
  circleOutline(false);
  const upper=rim(125),lower=rim(235),vertex=rim(174);
@@ -471,7 +471,7 @@ puzzle(12,'ABCD 是正方形。O 是 △ABP 的外心。',110,
  trace(a,vertex,b);trace(a,o,b);ang(a,b,o,35,24);ang(o,a,b,'X',23);
  namedPoint(vertex,'P',100);namedPoint(o,'O',85);
 });
-circleLevel(21,'','PA、PB 分別與圓相切於 A、B，小弧 AB 為 120°。',60,
+circleLevel(21,'','PA、PB 分別與圓相切於 A、B，劣弧 AB 為 120°。',60,
  '兩個切點間的大弧是 360° − 120°＝240°。兩切線所夾的圓外角等於所截兩弧度數差的一半，X＝（240° − 120°）÷ 2＝60°。',()=>{
  circleOutline(false);
  const a=rim(60),b=rim(-60),outside=p(2*radius,0);
