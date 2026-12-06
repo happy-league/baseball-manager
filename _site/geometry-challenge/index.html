@@ -142,6 +142,12 @@ header{background:linear-gradient(110deg,#d3edff,#e6f6ff);color:#275574;border-c
  .keys button{height:clamp(32px,11dvh,55px)}
  .answer{gap:2px 6px;padding:4px 8px}
 }
+@media (max-width:700px), (pointer:coarse) and (max-width:1100px) and (max-height:540px){
+ html[data-screen="game"] main{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:3px 4px;gap:3px 8px}
+ main>.row{grid-column:1;grid-row:1}
+ main>.track{grid-column:2;grid-row:1;align-self:center}
+ main>.layout,main>.legend{grid-column:1/-1}
+}
 </style>
 <div class="skyScene" aria-hidden="true"><i style="--x:2%;--y:18%;--delay:-2s"></i><i style="--x:80%;--y:23%;--delay:-5s"></i><i style="--x:9%;--y:75%;--delay:-7s"></i><i style="--x:88%;--y:81%;--delay:-1s"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="capy" viewBox="0 0 120 90"><ellipse cx="61" cy="81" rx="43" ry="5" fill="#abc9a3"/><g stroke="#73503d" stroke-width="3" stroke-linejoin="round"><path d="M20 70Q13 57 20 43Q22 30 34 28Q51 17 76 27Q89 29 92 44Q108 47 109 60Q109 77 90 78H36Q23 78 20 70Z" fill="#d8a575"/><path d="M30 35Q20 21 29 20Q39 17 42 30" fill="#bb845e"/><path d="M60 28Q59 15 67 17Q75 19 71 29" fill="#bb845e"/><path d="M74 54Q79 58 83 53" fill="none" stroke-linecap="round"/><path d="M98 55q6 -3 6 2q-2 5 -6 3Z" fill="#73503d"/></g><ellipse cx="73" cy="62" rx="6" ry="3" fill="#f2aa93"/><circle cx="52" cy="21" r="11" fill="#ffa54f" stroke="#ab6e3d" stroke-width="2"/><path d="M52 11q0 -9 13 -8q-3 9 -13 8" fill="#6ca06e"/></symbol></defs></svg><section id="loader" aria-label="遊戲讀取畫面"><div class="loadCard"><div class="dogTrack" role="img" aria-label="來回跑動的貴賓犬"><div class="dogRunner"><div class="dogFacing"><svg viewBox="0 0 130 86" aria-hidden="true"><ellipse cx="64" cy="79" rx="38" ry="3" fill="#94755c" opacity=".17"/><g stroke="#6a4735" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -601,7 +607,21 @@ let current=0,done=new Set(),key='angleAtlas50.v1';
 try{let data=JSON.parse(localStorage.getItem(key));if(data){current=Number.isInteger(data.current)&&data.current>=0&&data.current<50?data.current:0;done=new Set(data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<50&&(data.edition===2||!Q[n].condition)))}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify({edition:2,current,done:[...done]}))}catch{}}
 function levelLabel(index){return 'LV'+String(index+1).padStart(2,'0')}
-function show(i){document.documentElement.dataset.screen='game';current=i;save();const q=Q[i];$('condition').textContent=q.condition||'';$('title').textContent=levelLabel(i);$('progress').style.width=(done.size*2)+'%';$('val').value='';$('msg').textContent='';parts=[];points=[];q.draw();let xs=points.map(v=>v[0]),ys=points.map(v=>v[1]),x=Math.min(...xs)-24,y=Math.min(...ys)-24;$('drawing').setAttribute('viewBox',[x,y,Math.max(...xs)-x+24,Math.max(...ys)-y+24].join(' '));$('drawing').innerHTML=parts.join('')}
+const mobileDiagram=matchMedia("(max-width:700px), (pointer:coarse) and (max-width:1100px) and (max-height:540px)");
+function fitDiagram(){
+ const drawing=$('drawing');
+ if(mobileDiagram.matches){
+  const box=drawing.getBBox(),padding=5;
+  drawing.setAttribute('viewBox',[box.x-padding,box.y-padding,box.width+2*padding,box.height+2*padding].join(' '));
+ }else{
+  const xs=points.map(v=>v[0]),ys=points.map(v=>v[1]),x=Math.min(...xs)-24,y=Math.min(...ys)-24;
+  drawing.setAttribute('viewBox',[x,y,Math.max(...xs)-x+24,Math.max(...ys)-y+24].join(' '));
+ }
+}
+mobileDiagram.addEventListener('change',()=>{
+ if(document.documentElement.dataset.screen==='game')fitDiagram();
+});
+function show(i){document.documentElement.dataset.screen='game';current=i;save();const q=Q[i];$('condition').textContent=q.condition||'';$('title').textContent=levelLabel(i);$('progress').style.width=(done.size*2)+'%';$('val').value='';$('msg').textContent='';parts=[];points=[];q.draw();$('drawing').innerHTML=parts.join('');fitDiagram()}
 function answer(value){if($('win').open||document.documentElement.dataset.screen!=='game')return;let q=Q[current];if(value!==q.ans){$('msg').textContent='再試一次，留意圖上的角與標記。';return}done.add(current);save();$('progress').style.width=(done.size*2)+'%';$('why').textContent=q.why;$('next').textContent=current===49?'返回關卡地圖':'前進下一關 →';$('win').showModal()}
 function submit(){let v=$('val').value.trim().normalize('NFKC').replace(/°$/,'');if(!/^\d+(\.\d+)?$/.test(v)){$('msg').textContent='請先輸入角度。';return}answer(Number(v))}
 $('submit').onclick=submit;$('unknown').onclick=()=>answer(null);$('val').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}else if(e.target.readOnly&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(/^[0-9.]$/.test(e.key)){e.preventDefault();e.target.value+=e.key}else if(e.key==='Backspace'){e.preventDefault();e.target.value=e.target.value.slice(0,-1)}}};for(const k of ['1','2','3','4','5','6','7','8','9','0','⌫']){let b=document.createElement('button');b.textContent=k;if(k==='⌫')b.setAttribute('aria-label','刪除最後一位');b.onclick=()=>{let i=$('val');i.value=k==='⌫'?i.value.slice(0,-1):i.value+k;$('msg').textContent=''};$('keys').append(b)}
