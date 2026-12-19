@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>高雄市各行政區飲食穿著教育文化分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#030d18;--panel:rgba(10,32,52,.72);--panel2:rgba(13,42,66,.85);--line:rgba(56,224,255,.35);--cyan:#38e0ff;--blue:#2f7bff;--pink:#ff5da2;--amber:#ffc857;--green:#3dffb0;--violet:#b78bff;--text:#eaf7ff;--muted:#a9c6d8}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(47,123,255,.35),transparent 60%),radial-gradient(900px 700px at -10% 30%,rgba(56,224,255,.16),transparent 55%),var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(56,224,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,224,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(255,255,255,.012) 3px 4px)}
+.wrap{position:relative;max-width:1280px;margin:0 auto;padding:18px 16px 64px}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;padding:10px 2px 16px}
+.kicker{font-family:Orbitron,monospace;letter-spacing:.28em;font-size:11px;color:var(--cyan)}
+h1{margin:6px 0 8px;font-size:clamp(28px,5.4vw,52px);line-height:1.12;font-weight:900;text-shadow:0 0 26px rgba(56,224,255,.45)}
+h1 .hl{color:var(--cyan)}
+.lede{max-width:720px;color:var(--muted);line-height:1.75;margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:104px;backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(56,224,255,.12) inset}
+.stat b{display:block;font-family:Orbitron,monospace;font-size:24px;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(3,13,24,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:14px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:rgba(56,224,255,.07);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);min-height:42px}
+.search input::placeholder{color:#7fa3b8}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(56,224,255,.06);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:700}
+.chip[aria-pressed="true"]{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#02131f;box-shadow:0 0 18px rgba(56,224,255,.55)}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(56,224,255,.05) inset;overflow:hidden}
+.maphead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(56,224,255,.18)}
+.maphead h2{margin:0;font-size:17px}
+.maphead .hint{font-size:12px;color:var(--muted)}
+.viewbtns{display:flex;gap:6px;flex-wrap:wrap}
+.vbtn{border:1px solid var(--line);background:rgba(56,224,255,.07);color:var(--text);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.vbtn[aria-pressed="true"]{background:var(--cyan);color:#02131f}
+.mapbox{position:relative;height:min(78vh,820px);min-height:480px;overflow:hidden;background:radial-gradient(600px 500px at 50% 40%,rgba(47,123,255,.22),transparent 70%),linear-gradient(180deg,#04182b,#020a14)}
+.mapbox canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.mapbox canvas:active{cursor:grabbing}
+.mapbox canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--cyan)}
+.dlabel3d{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:none;color:#dff6ff;font-size:12.5px;font-weight:700;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 8px rgba(2,16,28,.9);z-index:3}
+.dlabel3d.sel{color:#ffe9b0;font-size:14px;font-weight:900;text-shadow:0 1px 5px #000,0 0 12px rgba(255,200,87,.95);z-index:4}
+.mapfallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);line-height:1.8}
+.compass{position:absolute;right:10px;top:10px;width:30px;padding:2px 0;z-index:4;pointer-events:none;font-family:Orbitron,monospace;font-size:11px;color:var(--cyan);text-align:center;line-height:1.25;text-shadow:0 0 8px rgba(56,224,255,.8)}
+.compass .arrow{display:block;font-size:18px;transition:transform .1s linear}
+.tooltip{position:absolute;pointer-events:none;background:rgba(2,20,36,.94);border:1px solid var(--cyan);border-radius:10px;padding:6px 12px;font-weight:900;box-shadow:0 0 18px rgba(56,224,255,.5);opacity:0;transition:opacity .12s;z-index:5;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid rgba(56,224,255,.18)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;box-shadow:0 0 8px currentColor}
+.detail{position:sticky;top:76px}
+.detail .photo{margin:16px 0 0;position:relative;border:1px solid rgba(56,224,255,.22);border-radius:14px;overflow:hidden}
+.detail .photo img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
+.detail .photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 9px;background:linear-gradient(transparent,rgba(2,12,22,.94));font-size:11.5px;line-height:1.55;color:#cfeaf8}
+.detail .photo figcaption a{color:#8be9ff}
+.photolabel{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--cyan);margin:18px 0 0}
+.dbody{padding:16px 18px 18px}
+.dgroup{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.22em;color:var(--cyan)}
+.dname{font-size:34px;font-weight:900;margin:4px 0 2px}
+.dkey{color:var(--amber);font-weight:700;margin:0 0 14px}
+.tabhint{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.tab{--tc:var(--cyan);border:1.5px solid var(--line);background:rgba(56,224,255,.06);color:var(--muted);border-radius:12px;padding:10px 4px;font-weight:900;font-size:16px;transition:background .15s,color .15s,box-shadow .15s,border-color .15s}
+.tab[data-aspect="food"]{--tc:#ffc857}.tab[data-aspect="wear"]{--tc:#b78bff}.tab[data-aspect="edu"]{--tc:#38e0ff}.tab[data-aspect="culture"]{--tc:#ff5da2}
+.tab:hover,.tab:focus-visible{color:var(--text);border-color:var(--tc);outline:none}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,var(--tc),rgba(10,32,52,.25));color:#02131f;border-color:var(--tc);box-shadow:0 0 20px var(--tc);text-shadow:none}
+.aspect{border:1px solid rgba(56,224,255,.25);border-radius:16px;padding:14px;background:rgba(4,24,42,.55);line-height:1.85;animation:aspectIn .28s ease}
+@keyframes aspectIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.aspect h3{margin:2px 2px 6px;font-size:18px}
+.aspect p{margin:0 2px;color:#d9edf8}
+.illus{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#04182b;border:1px solid rgba(56,224,255,.3)}
+.illus svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.illus figcaption{padding:9px 14px;font-size:13px;line-height:1.6;color:#cfeaf8;background:rgba(2,16,30,.85);border-top:1px solid rgba(56,224,255,.22)}
+section.block{margin-top:34px}
+section.block>h2{font-size:clamp(22px,3.6vw,32px);margin:0 0 6px}
+section.block>.sub{color:var(--muted);line-height:1.75;margin:0 0 16px;max-width:860px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;backdrop-filter:blur(10px)}
+.gcard img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.gcard .gbody{padding:14px 16px}
+.gcard h3{margin:0 0 6px;font-size:18px}
+.gcard p{margin:0 0 8px;color:var(--muted);line-height:1.7;font-size:14px}
+.gcard .row{font-size:13.5px;line-height:1.75}
+.gcard .row b{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{text-align:left;background:var(--panel);border:1px solid rgba(56,224,255,.25);color:var(--text);border-radius:16px;padding:14px 16px;overflow:hidden;backdrop-filter:blur(8px);transition:border-color .15s,box-shadow .15s}
+.card .thumb{margin:-14px -16px 12px;pointer-events:none}
+.card .thumb svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.card:hover,.card:focus-visible{border-color:var(--cyan);box-shadow:0 0 18px rgba(56,224,255,.35);outline:none}
+.card.sel{border-color:var(--amber);box-shadow:0 0 18px rgba(255,200,87,.4)}
+.card .cg{font-size:11px;letter-spacing:.14em;color:var(--cyan);font-weight:700}
+.card h3{margin:4px 0 2px;font-size:20px}
+.card .ck{color:var(--amber);font-size:13px;font-weight:700;margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card .ca{color:var(--cyan);font-weight:900;font-size:12px;margin-bottom:4px}
+.count{color:var(--muted);font-size:13px;margin:0 0 12px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;line-height:1.85;color:#d9edf8;backdrop-filter:blur(10px)}
+.note h3{margin:14px 0 4px;color:var(--cyan);font-size:16px}
+.note h3:first-child{margin-top:0}
+.note p,.note li{color:var(--muted)}
+.note ul{margin:4px 0;padding-left:20px}
+.note a{color:var(--cyan);overflow-wrap:anywhere}
+footer{margin-top:36px;color:#7fa3b8;font-size:12.5px;line-height:1.8;text-align:center}
+@media(max-width:900px){
+ .stage{grid-template-columns:1fr}
+ .detail{position:static}
+ .mapbox{height:66vh;min-height:440px}
+ .toolbar{top:0}
+ .tabs{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:480px){
+ .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
+ .stat{min-width:0;padding:8px 6px}
+ .stat b{font-size:17px}
+ .stat span{font-size:10px;line-height:1.4;display:block}
+ .lede{font-size:14px}
+ .wrap{padding:12px 10px 48px}
+ .grid{grid-template-columns:1fr 1fr}
+ .card{padding:12px}
+ .card h3{font-size:17px}
+ .dname{font-size:28px}
+ .stat{min-width:88px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<style>.portrait{display:block;width:100%;background:#fffdf6;color:#192433;border:0;border-radius:15px;overflow:hidden;padding:0;text-align:left;font:inherit;box-shadow:0 4px 16px #0002}
+.portrait .headband{display:flex;align-items:center;justify-content:space-between;background:#ffda60;padding:7px 12px;font-size:13px;letter-spacing:.04em;font-weight:900;color:#182436}
+.headband small{font:bold 12px monospace}
+.portrait .split{display:flex;align-items:center;gap:12px;padding:12px}
+.portrait .face{flex:none;display:block;width:39%;aspect-ratio:1;background-repeat:no-repeat;mix-blend-mode:multiply}
+.portrait strong{display:block;font-weight:900;font-size:clamp(16px,1.4vw,20px);line-height:1.35;margin-bottom:6px}
+.portrait .quip{display:block;font-size:15px;line-height:1.55;font-weight:500}
+.portrait .footnote{display:flex;justify-content:space-between;font-size:12px;border-top:1px dashed #cfccbf;padding:6px 12px;color:#58626d}
+.portrait .footnote b{color:#006976}
+button.portrait:hover{box-shadow:0 0 0 3px #ffda60}
+#reader{padding:0;background:#101f31;color:white;margin:auto;width:min(94vw,450px);max-height:94dvh;border:1px solid #546478;border-radius:18px;overscroll-behavior:contain}
+#reader::backdrop{background:#030d1beb}
+#reader .split{flex-direction:column;text-align:center;padding:14px 20px}
+#reader .face{width:min(94%,43dvh)}
+#reader strong{font-size:22px}
+#reader .quip{font-size:18px}
+#reader nav{display:flex;gap:8px;padding:10px}
+#reader button{flex:1;min-height:44px;color:white;background:#203953;border:1px solid #45627e;border-radius:10px;font:inherit}
+#reader button:hover{background:#335b77}
+@media(max-width:450px){.portrait .split{gap:9px;padding:10px}.portrait .quip{font-size:14px}}
+.face.f0{background-size:contain;background-image:url(2e41f1384e0b02.webp)}.face.f1{background-size:contain;background-image:url(945d05565a586e.webp)}.face.f2{background-size:contain;background-image:url(d0b312eb73c22b.webp)}.face.f3{background-size:contain;background-image:url(ed70685878d589.webp)}.face.f4{background-size:contain;background-image:url(47db4d7e384c7b.webp)}.face.f5{background-size:contain;background-image:url(ac5591da7e6ec9.webp)}.face.f6{background-size:contain;background-image:url(9c4a743083a377.webp)}.face.f7{background-size:contain;background-image:url(82a618e3bd7882.webp)}.face.f8{background-size:contain;background-image:url(758e886c070ac9.webp)}.face.f9{background-size:contain;background-image:url(f26ec402a18699.webp)}.face.f10{background-size:contain;background-image:url(2c3f376161cc71.webp)}.face.f11{background-size:contain;background-image:url(c0b52eca2de40d.webp)}.face.f12{background-size:contain;background-image:url(25ddf55716d1f8.webp)}.face.f13{background-size:contain;background-image:url(b7afd160516524.webp)}.face.f14{background-size:contain;background-image:url(8e1f670530058e.webp)}.face.f15{background-size:contain;background-image:url(603899b33225c7.webp)}.face.f16{background-size:contain;background-image:url(4a8e528d9879c9.webp)}.face.f17{background-size:contain;background-image:url(b4537e2f1fef0f.webp)}.face.f18{background-size:contain;background-image:url(aed00effc22fb4.webp)}.face.f19{background-size:contain;background-image:url(ad189039d05cbc.webp)}.face.f20{background-size:contain;background-image:url(e4ac102b19a714.webp)}.face.f21{background-size:contain;background-image:url(e58b4e614ee6df.webp)}.face.f22{background-size:contain;background-image:url(32dbc26580416a.webp)}.face.f23{background-size:contain;background-image:url(362c2e5fedc311.webp)}.face.f24{background-size:contain;background-image:url(c59c300e9ad525.webp)}.face.f25{background-size:contain;background-image:url(90f02006fb8e01.webp)}.face.f26{background-size:contain;background-image:url(e39a915593c70a.webp)}.face.f27{background-size:contain;background-image:url(61abf776356aec.webp)}.face.f28{background-size:contain;background-image:url(ededa5e4ec9eab.webp)}.face.f29{background-size:contain;background-image:url(8615fb816a9dce.webp)}.face.f30{background-size:contain;background-image:url(6cc8cb7689c179.webp)}.face.f31{background-size:contain;background-image:url(14c62878f06303.webp)}.face.f32{background-size:contain;background-image:url(f5a3780ea7dcfd.webp)}.face.f33{background-size:contain;background-image:url(39a028b0d76eda.webp)}.face.f34{background-size:contain;background-image:url(58ca3d2b41d134.webp)}.face.f35{background-size:contain;background-image:url(3b382d1b9a870b.webp)}.face.f36{background-size:contain;background-image:url(b4cf121ec1cf20.webp)}.face.f37{background-size:contain;background-image:url(f4e985f2582497.webp)}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div>
+  <div class="kicker">KAOHSIUNG · 38 DISTRICTS · LIFE ATLAS</div>
+  <h1>高雄市<span class="hl">生活地圖</span><br>38 區飲食・穿著・教育・文化</h1>
+  <p class="lede">從旗津的海風到桃源的雲霧，高雄是一座同時擁有港口、平原、客庄與原民山城的直轄市。點選地圖上任一行政區，看它吃什麼、穿什麼、在哪裡學習、靠什麼記住自己。</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>38</b><span>行政區（含 3 原民區）</span></div>
+  <div class="stat"><b>2,952</b><span>平方公里，面積全國最大直轄市</span></div>
+  <div class="stat"><b>4</b><span>生活圈分組</span></div>
+  <div class="stat"><b>152</b><span>四面向分析與專屬插圖</span></div>
+ </div>
+</header>
+
+<div class="toolbar" role="search">
+ <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜尋區名或關鍵字，如：鹽埕、客家、漁港、大學…" aria-label="搜尋行政區"></label>
+ <div class="chips" id="aspectChips" aria-label="依面向篩選"></div>
+</div>
+
+<main class="stage">
+ <section class="panel" aria-label="高雄市行政區互動地圖">
+  <div class="maphead">
+   <div><h2>高雄市 3D 立體行政區圖</h2><div class="hint">拖曳旋轉、雙指或滾輪縮放、雙指拖移平移；輕點任一立體板塊查看詳情。市區小區請用「市區放大」。</div></div>
+   <div class="viewbtns" id="viewBtns">
+    <button class="vbtn" data-view="all" aria-pressed="true">全市</button>
+    <button class="vbtn" data-view="urban" aria-pressed="false">市區放大</button>
+    <button class="vbtn" data-view="north" aria-pressed="false">北高雄</button>
+    <button class="vbtn" data-view="mountain" aria-pressed="false">山城</button>
+    <button class="vbtn" id="angleBtn" aria-pressed="false">俯視</button>
+    <button class="vbtn" id="resetBtn">重置視角</button>
+    <button class="vbtn" id="zoomIn" aria-label="放大地圖">＋</button>
+    <button class="vbtn" id="zoomOut" aria-label="縮小地圖">－</button>
+   </div>
+  </div>
+  <div class="mapbox" id="mapbox">
+   <div class="compass" aria-hidden="true"><span class="arrow" id="compassArrow">▲</span>N</div>
+   <div class="tooltip" id="tooltip"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+ </section>
+
+ <aside class="panel detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<section class="block">
+ <h2>四大生活圈，一次看懂</h2>
+ <p class="sub">行政區的差異不是「誰比較好」，而是地理與產業長出來的生活方式：靠海的吃海、靠山的吃山、靠工廠的跟著班表吃飯、靠學校的跟著學期呼吸。</p>
+ <div class="groups" id="groups"></div>
+</section>
+
+<section class="block" id="allDistricts">
+ <h2>38 區總覽</h2>
+ <p class="sub">點任一卡片，地圖與詳情面板會同步定位。用上方搜尋或面向篩選，可快速找到「有夜市的區」「有大學的區」「客家與原民文化濃厚的區」。</p>
+ <p class="count" id="count"></p>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty" hidden>找不到符合的行政區，換個關鍵字試試，例如「漁港」「客家」「夜市」「大學」。</div>
+</section>
+
+<section class="block">
+ <h2>方法、限制與資料來源</h2>
+ <div class="note">
+  <h3>怎麼分析</h3>
+  <p>每一區以「地理位置＋產業結構＋族群歷史」為骨架，交叉檢視飲食、穿著、教育、文化四面向。飲食看代表食物、市場夜市與農漁產及其形成原因；教育看代表學校、大學、圖書館與技職特色；文化看歷史、族群、廟宇節慶與產業記憶。</p>
+  <h3>穿著的判讀原則</h3>
+  <p>都會區之間沒有「制服式」的穿著區別，差異主要出現在場景：漁港與農作的防曬機能衣、工業區的工作服與安全鞋、商圈與校園的休閒與制服、節慶時才出現的族群服飾。本頁不宣稱「某區的人都穿什麼」，也不做未經調查的量化描述。</p>
+  <h3>教育的判讀原則</h3>
+  <p>只列具代表性的學校與學習資源，不捏造排名、升學率或分數。資源落差以「大學與大型圖書館的分布、通勤距離、技職與產業的連結」等可觀察面向描述。</p>
+  <h3>地圖與圖片</h3>
+  <p>區界資料衍生自內政部國土測繪中心經政府資料開放平臺發布的行政區域界線（政府資料開放授權條款第 1 版），經 pdmaptw 專案整理後簡化，並以 3D 立體擠出方式呈現（板塊厚度為視覺層次，非地形海拔）；旗津區所轄東沙島因距離過遠未納入主圖範圍。每一區的飲食、穿著、教育、文化各有一幅依該區該面向內容設計的原創場景插圖（共 152 幅，圖說標示母題），點選面向時只顯示該項插圖與介紹。各區詳情另附 Wikimedia Commons 上可合法使用的實景照片（32 區），逐圖標示作者、授權與來源連結；其餘 6 區暫無合適授權照片，顯示所屬生活圈的原創示意插圖並明確標示非實景。四大生活圈主圖同為原創示意插圖。</p>
+  <h3>資料來源</h3>
+  <ul>
+   <li>行政區劃與人口面積：<a href="https://zh.wikipedia.org/wiki/%E9%AB%98%E9%9B%84%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83" target="_blank" rel="noopener">高雄市行政區劃（維基百科，彙整民政局統計）</a></li>
+   <li>大專校院分布：<a href="https://udb.moe.edu.tw/udata/Area/%E9%AB%98%E9%9B%84%E5%B8%82/S4" target="_blank" rel="noopener">教育部大專校院校務資訊公開平臺—高雄市</a></li>
+   <li>區界圖資：<a href="https://github.com/plotdb/pdmaptw" target="_blank" rel="noopener">pdmaptw（衍生自內政部國土測繪中心開放資料）</a></li>
+  </ul>
+ </div>
+</section>
+<footer>高雄市各行政區飲食・穿著・教育・文化分析｜內容為生活文化觀察，店家與學校資訊請以現況為準</footer>
+</div>
+<script src="9ff3d7a095dfd4.js"></script>
+<script>
+var GROUPS={
+ core:{name:"港都核心",sub:"原高雄市區・港灣與商圈",color:"#38e0ff",fill:"rgba(56,224,255,.34)",img:"1d5a69cad50c27.webp",cap:"港都核心示意插圖：港口、貨櫃、駁二倉庫與夜市燈火（原創插圖，非實景）",desc:"港灣、百貨、夜市與老市區疊在一起，是高雄人口與消費最密集的心臟。",food:"海鮮、老字號小吃、夜市與百貨美食街並存",wear:"商圈休閒、辦公與校園場景為主，防曬與透氣是共同課題",edu:"大學、醫學中心、補教與大型圖書館最密集",culture:"港口記憶、眷村、廟宇與文創園區交織"},
+ north:{name:"北高雄",sub:"海線漁村・科技與工業廊帶",color:"#3dffb0",fill:"rgba(61,255,176,.30)",img:"59b8968b5ee505.webp",cap:"北高雄示意插圖：蓮池潭、眷村巷弄與科技廠房（原創插圖，非實景）",desc:"從茄萣漁港到楠梓科技園區，海線的鹹味與半導體的無塵室在同一條走廊上。",food:"漁港海產、虱目魚、羊肉與工廠周邊的便當小吃",wear:"漁港防曬衣、廠區制服與安全鞋、校園休閒並存",edu:"科技大學與半導體人才培育是主軸",culture:"漁村廟會、糖廠與眷村記憶、惡地地景"},
+ east:{name:"東高雄平原",sub:"鳳山生活圈・農產與宗教重鎮",color:"#ffc857",fill:"rgba(255,200,87,.32)",img:"ca97fa8a98f566.webp",cap:"東高雄平原示意插圖：鳳山古城、衛武營與鳳梨田（原創插圖，非實景）",desc:"鳳山是全市人口最多的區，周邊平原種鳳梨荔枝，也供養著佛光山與澄清湖。",food:"鳳梨、荔枝、眷村麵食、市場小吃與素食",wear:"市場與農作的機能衣、軍校與校園制服、宗教活動的素色衣著",edu:"軍校、科技大學與大型社區圖書館分布",culture:"清代鳳山縣城、黃埔眷村、佛教與藝文場館"},
+ mountain:{name:"旗美山城",sub:"客庄・原民區・中央山脈門戶",color:"#b78bff",fill:"rgba(183,139,255,.34)",img:"676b5967885662.webp",cap:"旗美山城示意插圖：美濃紙傘、菸樓、梅子與紫斑蝶（原創插圖，非實景）",desc:"面積占全市大半，人口卻最稀疏；客家、布農、魯凱、卡那卡那富與拉阿魯哇的文化在山谷裡保存得最完整。",food:"客家粄條、梅子、香蕉、山產與原民風味餐",wear:"農作防曬與登山機能衣，節慶時族群服飾成為主角",edu:"學校規模小、通勤距離長，民族教育與文化傳承是特色",culture:"客家夥房、原民祭典、溫泉與紫斑蝶生態"}
+};
+var ASPECTS=[["food","飲食"],["wear","穿著"],["edu","教育"],["culture","文化"]];
+var D=[
+["鹽埕區","core","老港都的味蕾檔案館","鴨肉珍、阿婆冰、奶茶街與鹽埕第一公有市場，靠著舊港區與市府舊址的人潮養出老字號密度；逛駁二的人潮讓小吃攤一路開到晚上。","老市區步行與騎樓生活為主，輕便透氣的日常衣著加上逛展覽的文青休閒風；海風大，薄外套是實用品。","鹽埕國中、忠孝國小等老校與市立圖書館鹽埕分館，鄰近駁二的展覽與工作坊是課外學習資源。","高雄最早的市中心之一，鹽埕埔、舊市政府、駁二藝術特區與大港開唱，把港口倉庫變成文化地標。"],
+["鼓山區","core","山海之間的富人與漁村","哈瑪星的海產與西子灣咖啡、美術館特區的餐廳、內惟市場的庶民小吃並存；靠海吃海，也靠高收入住宅區養出精緻餐飲。","美術館與豪宅區的都會休閒、柴山登山客的機能衣、哈瑪星漁港的防曬衣，三種場景在同一區。","國立中山大學坐落西子灣，另有高雄市立美術館與內惟藝術中心，學術與藝術資源全市頂尖。","打狗英國領事館、武德殿、哈瑪星鐵道園區與柴山獼猴，殖民港口史與生態並存。"],
+["左營區","core","眷村味與蓮池潭的廟塔","果貿社區的眷村燒餅、餛飩與酸菜白肉鍋，源自海軍眷村的外省飲食；高鐵站與巨蛋周邊則是連鎖餐廳與百貨美食。","眷村長輩的樸素日常、巨蛋演唱會的年輕潮流、海軍官校的軍裝，場景分明。","海軍軍官學校、左營高中與多所國中小，高鐵與捷運讓補教與通勤學習方便。","蓮池潭龍虎塔、春秋閣、舊城牆與見城館，是清代鳳山縣舊城與眷村文化的雙核心。"],
+["楠梓區","core","半導體與大學城的新日常","楠梓加工出口區與台積電設廠帶來大量上班族，德賢路、後勁一帶便當、鍋物與手搖飲密集；後勁老街保留在地小吃。","廠區制服與識別證、工程師的休閒商務風、大學生裝扮，是科技廊帶的典型三景。","國立高雄大學、高雄科技大學楠梓校區與多所高中職，產學合作與半導體人才培育重鎮。","後勁聖雲宮與反五輕運動記憶、右昌與援中港濕地，工業與社區共生的歷史現場。"],
+["三民區","core","全市最熱鬧的市場心臟","三鳳中街的年貨、建國路的電子街小吃、熱河街與吉林夜市、高醫周邊的學生餐；人口稠密讓市場與夜市密度全市最高之一。","市場與商圈的日常機能衣、學生與醫護人員的制服身影，是最典型的都會穿著。","高雄醫學大學、文藻外語大學、高雄科技大學建工校區與育英醫專，醫療與外語教育集中。","三鳳宮、義民廟與客家聚落、科工館（國立科學工藝博物館）讓廟會與科普教育同區共存。"],
+["新興區","core","六合夜市的不夜城","六合夜市的木瓜牛奶、海產粥與烤肉是觀光客的入門課；美麗島站周邊的咖啡與餐酒館服務夜生活人潮。面積小、密度全市最高，餐飲全靠外來客。","夜市與商圈的休閒潮流、辦公大樓的商務衣著，夜晚與白天是兩個衣櫃。","新興高中與補教、語言中心林立，捷運交會點讓它成為通勤型學習據點。","美麗島站光之穹頂、逍遙園與老戲院記憶，是高雄捷運美學與日治時期別墅的代表。"],
+["前金區","core","金融街裡的玫瑰聖母堂","漢來飯店與金融商圈的高檔餐廳、成功路一帶的老字號麵店；上班族午餐與宴客需求主導飲食版圖。","金融與商務辦公的正裝比例全市最高，午休時間西裝與套裝是街景。","前金國中、建國國小等市中心學校，鄰近市立圖書館總館與補教資源。","玫瑰聖母聖殿主教座堂、舊三塊厝與愛河畔，是天主教傳入台灣的重要據點。"],
+["苓雅區","core","市政府與夜市的雙面生活","自強夜市、苓雅市場與三多商圈的百貨美食；市府與文化中心的上班族、看表演的人潮，養出從小吃到餐酒館的完整光譜。","公務與辦公衣著、文化中心觀眾的藝文休閒、夜市的輕便裝扮並存。","國立高雄師範大學、苓雅國中與文化中心圖書館分館，師資培育與藝文教育重鎮。","高雄市文化中心、衛武營都會公園邊緣、阮劇團等藝文能量，另有苓雅寮的廟宇聚落。"],
+["前鎮區","core","漁港、加工區與夢時代","前鎮漁港是全台最大遠洋漁港，海鮮批發與餐廳圍繞漁市場；夢時代與草衙一帶則是百貨與觀光工廠的餐飲。","漁港的雨鞋與防曬衣、加工區制服、百貨商圈的潮流裝扮，三種勞動與消費場景並列。","前鎮高中、瑞祥高中與勞工教育資源，鄰近高雄展覽館的會展學習機會。","前鎮漁港的遠洋漁業記憶、原住民故事館、台鋁與MLD的工業遺址再利用。"],
+["旗津區","core","一條街吃遍海鮮的島","旗津老街的海鮮熱炒、烤小卷、蕃薯椪與冰品，靠渡輪觀光客與漁港漁獲；吃海鮮幾乎是全島的共同產業。","海灘與老街的度假裝扮、漁民的防曬機能衣、假日遊客的輕便穿著，海風決定衣著。","旗津國中與高雄科技大學旗津校區（海事），海洋教育與造船人才培育是特色。","旗后砲台、燈塔、天后宮與星空隧道，另轄東沙島；是高雄開港史的起點。"],
+["小港區","core","機場、鋼鐵與餐旅學校","高雄國際機場與臨海工業區的龐大通勤人口，養出漢民路、桂林一帶的便當與小吃；大坪頂的鳳梨是農業名片。","工廠制服與安全鞋、機場地勤制服、學生裝扮，勞動場景主導街景。","國立高雄餐旅大學、市立空中大學與小港高中，餐旅與終身學習是招牌。","鳳鼻頭遺址、紅毛港遷村記憶與大林蒲的工業聚落，是產業與社區拉扯的縮影。"],
+["岡山區","north","羊肉爐與螺絲王國","岡山羊肉爐聞名全台，源自眷村與空軍基地的飲食融合；豆瓣醬、蜂蜜與螺絲產業工人的便當小吃構成日常。","空軍官校的軍裝、螺絲工廠的工作服、老街的日常衣著，軍工混合。","中華民國空軍軍官學校、岡山高中與農工，航空與技職教育並重。","岡山老街、壽天宮、皮影戲館與航空教育展示館，眷村「醒村」保存完整。"],
+["橋頭區","north","糖廠的甜與新市鎮的年輕家庭","橋頭糖廠的枝仔冰與酵母冰、老街的肉包與小吃；新市鎮重劃區帶來年輕家庭，連鎖餐飲快速進駐。","新市鎮家庭的休閒日常、糖廠園區的觀光裝扮、科學園區上班族衣著。","橋頭國中與新市鎮學校，鄰近高雄大學與科學園區，教育需求隨人口成長。","台灣第一座現代化糖廠橋仔頭糖廠、十鼓文創園區與白樹林，糖業文化核心。"],
+["燕巢區","north","芭樂、泥火山與三所大學","燕巢芭樂、棗子與西施柚是農業招牌，大學城周邊的學生餐與夜市小吃服務三校學生。","大學生裝扮與農作防曬衣並存，校園場景占比高。","樹德科技大學、高雄科技大學燕巢校區、義守大學醫學院區，大學密度在非都會區罕見。","烏山頂泥火山、雞冠山惡地與援剿人文協會的社區營造，地景與教育結合。"],
+["田寮區","north","月世界惡地裡的土雞城","月世界周邊的土雞城、羊肉與惡地農產（龍眼、番石榴）；地形破碎、人口稀疏，餐飲以觀光客與在地聚落為主。","農作與登山的防曬機能衣為主，觀光客的輕便裝扮點綴假日。","田寮國中與小規模國小，學生多通勤至岡山、阿蓮就讀高中，資源相對薄弱。","月世界泥岩惡地、田寮石頭廟與大崗山信仰圈，特殊地景是文化資產。"],
+["阿蓮區","north","大崗山的龍眼與蜂蜜","大崗山龍眼、蜂蜜與芭樂是名產，超峰寺周邊的素食與土雞料理服務香客與登山客。","農作防曬衣與登山機能衣，廟會時傳統服飾與陣頭裝扮登場。","阿蓮國中與在地國小，高中階段多往岡山、路竹移動。","大崗山超峰寺、龍湖庵與二仁溪流域聚落，宗教與農業文化交織。"],
+["路竹區","north","科學園區旁的番茄小鎮","路竹番茄、雞蛋與養殖漁產，南科高雄園區的工程師帶來連鎖餐廳與便當市場。","園區上班族的休閒商務風與農漁業機能衣並存。","台鋼科技大學、樹人醫護管理專科學校與路竹高中，技職與醫護教育集中。","路竹老街、鴨寮與科學園區的產業地景，新舊聚落對照鮮明。"],
+["湖內區","north","大湖的番茄與養殖魚塭","大湖番茄、養殖虱目魚與烏魚，台17線沿線的海產與小吃服務過境與在地人口。","農漁業防曬機能衣為主，通勤族往台南與市區移動的日常裝扮。","湖內國中與在地國小，升學多往路竹、岡山或台南。","明寧靖王墓、慈濟宮與二仁溪口的生態，歷史層次比外表深。"],
+["茄萣區","north","興達港的烏魚與濕地","興達港觀光魚市的烏魚子、海鮮與蚵仔，靠漁港與濕地觀光；烏魚季是全年飲食高峰。","漁港的防曬與防水衣著、賞鳥遊客的戶外裝扮，海風與鹽分決定衣料。","茄萣國中與在地國小，海洋教育與濕地生態課程是特色。","茄萣濕地黑面琵鷺、白砂崙萬福宮與興達港，漁村信仰與生態保育並行。"],
+["永安區","north","石斑魚的故鄉","永安是石斑魚養殖重鎮，鑽石水產的冷凍海鮮與在地海產餐廳；鹽田與濕地帶來觀光餐飲。","魚塭工作的防水與防曬衣著是日常，觀光客裝扮集中在假日。","永安國中與小規模學校，漁業與生態教育結合在地產業。","永安鹽田、鑽石沙灘與興達電廠，能源與漁業共存的海岸聚落。"],
+["彌陀區","north","虱目魚丸與海岸光廊","彌陀虱目魚、魚丸與海產，漯底山與海岸光廊的遊客帶動假日餐飲。","漁業機能衣與海岸遊憩的輕便裝扮為主。","彌陀國中與在地國小，升學往岡山移動。","漯底山自然公園、彌陀漁港與媽祖信仰，軍事管制區開放後的地景記憶。"],
+["梓官區","north","蚵仔寮的現撈海鮮","蚵仔寮漁港的現撈海鮮、赤崁的蚵仔與烏魚，魚市場直送餐桌是最大賣點。","漁港防曬衣、拍賣市場的工作裝扮、假日饕客的休閒穿著。","梓官國中與在地國小，海洋與漁業教育是課程特色。","蚵仔寮漁港、赤崁古厝與通安宮，漁村廟會與牽罟文化仍在傳承。"],
+["鳳山區","east","全市人口最多的生活大城","中華街夜市、鳳山市場、眷村麵食與大東一帶的餐廳；35萬人口的日常消費讓小吃密度與多樣性都居前列。","都會日常、軍校學生的軍裝、衛武營觀眾的藝文裝扮，場景多元。","陸軍軍官學校、鳳山高中、鳳新高中與市立圖書館鳳山分館，文武教育並重。","鳳儀書院、東便門、黃埔新村與衛武營國家藝術文化中心，古城與國家級場館同區。"],
+["林園區","east","石化工業與濕地公園","林園石化工業區的通勤人口養出便當與小吃，沿海的海產與洋蔥、稻米是農漁名片。","石化廠制服與安全裝備、農漁機能衣，是工業聚落的典型街景。","林園高中與在地國中小，技職與產業實習連結石化業。","林園海洋濕地公園、鳳芸宮媽祖海巡與清水巖，工業與信仰、生態並存。"],
+["大寮區","east","紅豆、工業區與眷村","大寮紅豆、鳳梨與稻米，工業區與眷村（忠義、果協）帶來麵食與便當市場。","工業區工作服、農作防曬衣、眷村長輩的樸素日常。","輔英科技大學、中山工商與大寮國中，醫護與技職教育是招牌。","大寮紅豆節、昭明與中庄聚落、舊鐵橋濕地，農業節慶與生態教育結合。"],
+["大樹區","east","鳳梨荔枝與佛光山","大樹鳳梨、荔枝（玉荷包）與苦瓜，佛光山與佛陀紀念館帶來龐大的素食與觀光餐飲需求。","農作機能衣、義工與信眾的素色衣著、觀光客裝扮，宗教場景鮮明。","義守大學校本部、普門中學與在地學校，國際化大學與宗教教育並存。","佛光山、佛陀紀念館、三和瓦窯與舊鐵橋，宗教與產業遺產是雙地標。"],
+["大社區","east","蜜棗與觀音山的土雞","大社蜜棗、芭樂與牛奶，觀音山周邊的土雞城與咖啡服務登山客；工業區上班族是平日客源。","登山機能衣、工業區制服與農作防曬衣並存。","大社國中與在地國小，升學往楠梓、仁武移動。","觀音山、大社青雲宮與神農信仰，山林與聚落文化緊密。"],
+["仁武區","east","工業區包圍的新興住宅區","仁武工業區與澄清湖周邊的住宅人口，便當、小吃與連鎖餐廳快速成長；烤鴨與在地老店是招牌。","工廠制服與新社區家庭的休閒日常並存。","仁武高中與多所國中小，人口成長帶動學校與圖書資源擴充。","仁武烤鴨的飲食記憶、觀音湖與曹公圳水系，舊聚落與新市鎮對照。"],
+["鳥松區","east","澄清湖畔的文教住宅區","澄清湖與長庚醫院周邊的餐廳、素食與咖啡，住宅區的家庭餐飲與市場小吃並存。","醫院制服、校園裝扮與湖畔運動的機能衣，文教區氣質明顯。","正修科技大學、鳥松國中與長庚醫療體系，技職與醫學教育連結。","澄清湖、曹公圳與鳥松濕地公園，是高雄的水源與生態教室。"],
+["旗山區","mountain","香蕉王國的老街","旗山香蕉、香蕉蛋糕與老街小吃（枝仔冰、紅糟肉），曾是台灣香蕉出口重鎮，飲食圍繞香蕉產業打轉。","老街觀光的輕便裝扮與農作防曬衣，假日與平日對比明顯。","旗山農工、旗美高中與圖書館旗山分館，農業技職與山城教育中心。","旗山老街巴洛克街屋、旗山車站、武德殿與孔廟，糖業與香蕉的歷史現場。"],
+["美濃區","mountain","客家粄條與紙傘的故鄉","美濃粄條、客家小炒、擂茶與白玉蘿蔔，客家飲食的鹹香源自農作勞動的熱量需求；菸葉產業留下飲食記憶。","農作防曬衣與客家藍衫在節慶與文化活動登場，日常則是樸素機能衣。","美濃國中、旗美高中學區與客家文物館，客語傳承與文化教育是核心。","美濃客家文物館、紙傘、菸樓、夥房與黃蝶翠谷，客家文化保存最完整的聚落之一。"],
+["六龜區","mountain","溫泉、梅子與黑鑽石蓮霧","六龜蓮霧、梅子、金煌芒果與山產，寶來溫泉的觀光餐飲是假日主力。","農作與溫泉觀光裝扮、登山機能衣，山區溫差讓薄外套成為必需。","六龜高中與在地國中小，偏鄉教育與觀光、農業課程結合。","寶來溫泉、十八羅漢山、諦願寺與荖濃溪泛舟記憶，莫拉克風災後的重建文化。"],
+["甲仙區","mountain","芋頭冰的山城小鎮","甲仙芋頭、芋冰與筍子，台20線南橫門戶的過境餐飲讓小鎮以芋頭聞名全台。","農作防曬衣與過境旅客的輕便裝扮為主。","甲仙國中與小規模國小，學生通勤至旗山就讀高中。","甲仙化石館、貓巷與南橫公路的記憶，山城與地質教育結合。"],
+["杉林區","mountain","葫蘆、瓜果與大愛園區","杉林瓜果、葫蘆與農產，大愛園區的素食與社區餐飲帶有慈濟人文色彩。","農作機能衣與志工的素色衣著，社區場景樸素。","杉林國中與民族大愛國小，災後重建與人文教育是特色。","大愛園區、葫蘆藝術與月眉聚落，莫拉克災後重建的社區文化。"],
+["內門區","mountain","總鋪師與宋江陣的故鄉","內門是台灣辦桌總鋪師的故鄉，羅漢門的辦桌菜與火鶴花、龍眼是名片；飲食即是產業。","農作衣著與廟會陣頭、宋江陣的表演服飾，節慶時全區換裝。","實踐大學高雄校區、內門國中，餐飲與設計教育連結在地辦桌文化。","內門紫竹寺、宋江陣與總鋪師文化，是台灣廟會與辦桌的源頭之一。"],
+["茂林區","mountain","紫斑蝶與魯凱族的山谷","魯凱族風味餐（吉拿富、烤肉）、小米與山產，紫斑蝶季與溫泉帶來觀光餐飲；人口全市最少，飲食以部落與遊客為主。","日常是山區機能衣，豐年祭與婚禮時魯凱族傳統服飾（百合花、琉璃珠）是主角。","茂林國中與多納國小，魯凱族語與文化傳承融入課程，通勤距離長。","茂林國家風景區、紫蝶幽谷、多納石板屋與魯凱族文化，生態與原民文化雙核心。"],
+["桃源區","mountain","面積最大、人口最稀的布農山城","布農族風味餐、水蜜桃、愛玉與山產，梅山口與南橫的登山客是觀光餐飲來源；面積928平方公里居全市之冠。","高山機能衣與農作防曬衣，布農族服飾在射耳祭等祭典登場；海拔高、溫差大。","桃源國中與部落國小，布農族語與民族教育是重點，升學通勤至旗山、六龜。","玉山國家公園南麓、梅山與拉芙蘭的布農文化、南橫公路的開通記憶。"],
+["那瑪夏區","mountain","水蜜桃與卡那卡那富的故鄉","那瑪夏水蜜桃、龍鬚菜與原民風味餐，螢火蟲季與賞桃季帶來觀光人潮。","山區機能衣與農作裝扮，卡那卡那富與拉阿魯哇族服飾在祭典時穿著。","那瑪夏國中與部落國小，族語復振與民族教育是全國焦點。","卡那卡那富族與拉阿魯哇族的米貢祭、聖貝祭，楠梓仙溪的生態與螢火蟲。"]
+];
+var PHOTOS={
+ "鹽埕區": {
+  "file": "315e15239b8b07.jpg",
+  "title": "Pier-2 Art Center.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pier-2_Art_Center.jpg",
+  "author": "Anav Rin from Gushan, Kaohsiung, Taipei",
+  "license": "CC BY 2.0"
+ },
+ "鼓山區": {
+  "file": "d9c8f1b461dd4c.jpg",
+  "title": "Shrine with golden dragon roof ornaments, Erwei Yuanshuai Temple, Sizihwan, Kaohsiung, Taiwan, 2026 03 27 1419.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shrine_with_golden_dragon_roof_ornaments,_Erwei_Yuanshuai_Temple,_Sizihwan,_Kaohsiung,_Taiwan,_2026_03_27_1419.jpg",
+  "author": "The Nature Box",
+  "license": "CC0"
+ },
+ "左營區": {
+  "file": "2dbaa2c4d818fd.jpg",
+  "title": "Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaohsiung_Taiwan_Dragon-and-Tiger-Pagodas-02.jpg",
+  "author": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0"
+ },
+ "楠梓區": {
+  "file": "3cb6ade21efec1.jpg",
+  "title": "Houjin River in Nanzih District, Kaohsiung.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Houjin_River_in_Nanzih_District,_Kaohsiung.jpg",
+  "author": "Water Resources Bureau, Kaohsiung City Government",
+  "license": "Attribution"
+ },
+ "新興區": {
+  "file": "f61fdc542e00a0.jpg",
+  "title": "R10 Formosa Boulevard Station 20240815.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:R10_Formosa_Boulevard_Station_20240815.jpg",
+  "author": "鐵路Railway",
+  "license": "CC BY-SA 4.0"
+ },
+ "前金區": {
+  "file": "176e722161f304.jpg",
+  "title": "Holy Rosary Cathedral, Kaohsiung 2012.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Holy_Rosary_Cathedral,_Kaohsiung_2012.JPG",
+  "author": "HANYU HSIEH",
+  "license": "CC BY-SA 3.0"
+ },
+ "小港區": {
+  "file": "ab556d1ba882a6.jpg",
+  "title": "R4 Kaohsiung International Airport Station 20240814.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:R4_Kaohsiung_International_Airport_Station_20240814.jpg",
+  "author": "鐵路Railway",
+  "license": "CC BY-SA 4.0"
+ },
+ "岡山區": {
+  "file": "aa18f58830270c.jpg",
+  "title": "岡山水塔.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%B2%A1%E5%B1%B1%E6%B0%B4%E5%A1%94.JPG",
+  "author": "Pbdragonwang",
+  "license": "CC BY-SA 3.0"
+ },
+ "橋頭區": {
+  "file": "27aad4532dc5cc.jpg",
+  "title": "R22A Ciaotou Sugar Refinery Station 20240817.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:R22A_Ciaotou_Sugar_Refinery_Station_20240817.jpg",
+  "author": "鐵路Railway",
+  "license": "CC BY-SA 4.0"
+ },
+ "燕巢區": {
+  "file": "883d7e27c8e9a7.jpg",
+  "title": "Mud Volcano in Yanchao.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mud_Volcano_in_Yanchao.jpg",
+  "author": "謝隆欽 (Lungchin at Chinese Wikipedia)",
+  "license": "Public domain"
+ },
+ "田寮區": {
+  "file": "3ee5bd0a2f7688.jpg",
+  "title": "Landscape of Kaohsiung 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Kaohsiung_03.jpg",
+  "author": "Dquai",
+  "license": "CC BY-SA 4.0"
+ },
+ "阿蓮區": {
+  "file": "76f34106db3ed5.jpg",
+  "title": "Alian Elementary School, Taiwan (Unsplash).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alian_Elementary_School,_Taiwan_(Unsplash).jpg",
+  "author": "Boris Smokrovic borisworkshop",
+  "license": "CC0"
+ },
+ "湖內區": {
+  "file": "68c45710e69d76.jpg",
+  "title": "Kaohsiung, Hunei District, Kaohsiung City, Taiwan - panoramio (13).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaohsiung,_Hunei_District,_Kaohsiung_City,_Taiwan_-_panoramio_(13).jpg",
+  "author": "小興",
+  "license": "CC BY-SA 3.0"
+ },
+ "茄萣區": {
+  "file": "c9645bd7b5f1c0.jpg",
+  "title": "Jiading Township.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Jiading_Township.JPG",
+  "author": "",
+  "license": "CC BY-SA 3.0"
+ },
+ "彌陀區": {
+  "file": "d031365d29a2a5.jpg",
+  "title": "Kaohsiung Public Library Mituo Park Branch.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaohsiung_Public_Library_Mituo_Park_Branch.jpg",
+  "author": "人人生來平等",
+  "license": "CC BY-SA 4.0"
+ },
+ "鳳山區": {
+  "file": "41a95a5d228f84.jpg",
+  "title": "O10 Weiwuying Station 20240818.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:O10_Weiwuying_Station_20240818.jpg",
+  "author": "鐵路Railway",
+  "license": "CC BY-SA 4.0"
+ },
+ "林園區": {
+  "file": "f6bb64dffa72b0.jpg",
+  "title": "Linyuan District, 林子邊, Kaohsiung, 832, Taiwan (CAPELLA C13 SS GEO HH 20241117020729 20241117020745).png",
+  "page": "https://commons.wikimedia.org/wiki/File:Linyuan_District,_%E6%9E%97%E5%AD%90%E9%82%8A,_Kaohsiung,_832,_Taiwan_(CAPELLA_C13_SS_GEO_HH_20241117020729_20241117020745).png",
+  "author": "Capella Space",
+  "license": "CC BY 4.0"
+ },
+ "大寮區": {
+  "file": "b828b443d41b1e.jpg",
+  "title": "Daliao Depot.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Daliao_Depot.jpg",
+  "author": "The original uploader was Hk2007 at Chinese Wikipedia.",
+  "license": "CC BY-SA 4.0"
+ },
+ "大樹區": {
+  "file": "1ae86bd1c17afc.jpg",
+  "title": "Fo Guang Shan Buddha Museum 佛光山佛陀紀念館 .jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fo_Guang_Shan_Buddha_Museum_%E4%BD%9B%E5%85%89%E5%B1%B1%E4%BD%9B%E9%99%80%E7%B4%80%E5%BF%B5%E9%A4%A8_.jpg",
+  "author": "Huicheng1967",
+  "license": "CC BY-SA 4.0"
+ },
+ "美濃區": {
+  "file": "3ff22e0a02c25d.jpg",
+  "title": "高雄市美濃區 美濃客家文物館 - panoramio (4).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E9%9B%84%E5%B8%82%E7%BE%8E%E6%BF%83%E5%8D%80_%E7%BE%8E%E6%BF%83%E5%AE%A2%E5%AE%B6%E6%96%87%E7%89%A9%E9%A4%A8_-_panoramio_(4).jpg",
+  "author": "Chi-Hung Lin",
+  "license": "CC BY-SA 3.0"
+ },
+ "甲仙區": {
+  "file": "5f3bb30f9085cd.jpg",
+  "title": "Provincial Highway 20 entering Jiasian, Kaohsiung from Nanhua, Tainan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Provincial_Highway_20_entering_Jiasian,_Kaohsiung_from_Nanhua,_Tainan.jpg",
+  "author": "Tiouraren (Y.-C. Tsai)",
+  "license": "CC BY-SA 4.0"
+ },
+ "杉林區": {
+  "file": "57bf2370e09231.jpg",
+  "title": "Sunset in Shanlin, Kaohsiung.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Shanlin,_Kaohsiung.jpg",
+  "author": "Bellenion",
+  "license": "CC BY-SA 4.0"
+ },
+ "內門區": {
+  "file": "76e34b6d3043f3.jpg",
+  "title": "2019 Le Façade de Neimen ZiZhu Temple.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2019_Le_Fa%C3%A7ade_de_Neimen_ZiZhu_Temple.jpg",
+  "author": "Taiwankengo",
+  "license": "CC BY-SA 4.0"
+ },
+ "桃源區": {
+  "file": "f78e08fd61b0bf.jpg",
+  "title": "展望 - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%95%E6%9C%9B_-_panoramio.jpg",
+  "author": "Daniel Guo",
+  "license": "CC BY-SA 3.0"
+ },
+ "那瑪夏區": {
+  "file": "573f00d833c71b.jpg",
+  "title": "View along Minsheng Bridge towards Dakanuwa, as taken on 1st October 2020.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_along_Minsheng_Bridge_towards_Dakanuwa,_as_taken_on_1st_October_2020.jpg",
+  "author": "Kai3952",
+  "license": "CC BY-SA 4.0"
+ },
+ "三民區": {
+  "file": "8933e2c8385134.jpg",
+  "title": "高雄三民區玉皇宮.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E9%9B%84%E4%B8%89%E6%B0%91%E5%8D%80%E7%8E%89%E7%9A%87%E5%AE%AE.jpg",
+  "author": "Renehu2001",
+  "license": "CC BY-SA 4.0"
+ },
+ "苓雅區": {
+  "file": "aa55bda3b8c694.jpg",
+  "title": "高雄市文化中心正門 20100130.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E9%AB%98%E9%9B%84%E5%B8%82%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83%E6%AD%A3%E9%96%80_20100130.jpg",
+  "author": "龍本",
+  "license": "CC BY-SA 3.0"
+ },
+ "旗津區": {
+  "file": "fc0eaa166a58e1.jpg",
+  "title": "旗津 旗后燈塔.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%97%97%E6%B4%A5_%E6%97%97%E5%90%8E%E7%87%88%E5%A1%94.jpg",
+  "author": "Guan Zhen Chen",
+  "license": "CC BY-SA 4.0"
+ },
+ "路竹區": {
+  "file": "8de039ce642cb3.jpg",
+  "title": "路竹大社蘇家古厝20180120.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E8%B7%AF%E7%AB%B9%E5%A4%A7%E7%A4%BE%E8%98%87%E5%AE%B6%E5%8F%A4%E5%8E%9D20180120.jpg",
+  "author": "地下高雄",
+  "license": "CC BY-SA 4.0"
+ },
+ "鳥松區": {
+  "file": "410e1219e3515e.jpg",
+  "title": "澄清湖棒球場內野入口側 20110317.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%BE%84%E6%B8%85%E6%B9%96%E6%A3%92%E7%90%83%E5%A0%B4%E5%85%A7%E9%87%8E%E5%85%A5%E5%8F%A3%E5%81%B4_20110317.jpg",
+  "author": "象心力",
+  "license": "CC BY-SA 3.0"
+ },
+ "旗山區": {
+  "file": "cb357bb1b63a81.jpg",
+  "title": "旗山老街.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%97%97%E5%B1%B1%E8%80%81%E8%A1%97.jpg",
+  "author": "Pbdragonwang",
+  "license": "CC BY-SA 3.0"
+ },
+ "六龜區": {
+  "file": "78184f8964b4cc.jpg",
+  "title": "六龜寶來遊客中心.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%85%AD%E9%BE%9C%E5%AF%B6%E4%BE%86%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83.jpg",
+  "author": "Mark19831220",
+  "license": "CC BY-SA 4.0"
+ }
+};
+var PATHS={"w": 760, "h": 946, "districts": {"小港區": {"d": "M215.8,845.0L201.2,854.2L190.8,869.1L189.2,876.6L182.9,869.0L169.2,858.9L168.9,852.5L152.3,864.5L137.0,844.4L140.1,842.1L145.5,849.1L148.6,846.7L155.8,856.4L159.8,853.4L148.5,838.5L145.2,838.1L158.5,829.8L156.1,826.5L163.4,818.1L171.9,813.5L173.6,804.6L190.7,804.4L198.0,801.7L198.1,801.7L210.2,810.7L209.8,816.3L216.7,819.7L220.8,835.0L215.8,845.0Z", "cx": 177.0, "cy": 837.4, "code": "64000110"}, "鹽埕區": {"d": "M134.8,778.4L124.3,771.1L130.8,761.2L131.4,763.8L134.8,773.5L134.8,778.4Z", "cx": 131.8, "cy": 771.1, "code": "64000010"}, "新興區": {"d": "M155.7,761.7L152.1,771.1L144.2,774.1L140.2,760.1L153.2,759.5L155.7,761.7Z", "cx": 150.2, "cy": 764.7, "code": "64000060"}, "前金區": {"d": "M144.2,774.1L134.8,773.5L131.4,763.8L140.2,760.1L144.2,774.1Z", "cx": 139.0, "cy": 769.1, "code": "64000070"}, "前鎮區": {"d": "M163.8,780.5L172.1,782.4L172.9,786.5L160.7,794.1L161.5,804.2L173.6,804.6L171.9,813.5L163.4,818.1L156.1,826.5L140.6,807.1L124.7,781.6L133.7,781.6L139.3,784.6L146.6,779.0L156.3,775.5L163.8,780.5Z", "cx": 156.3, "cy": 793.8, "code": "64000090"}, "楠梓區": {"d": "M167.1,657.8L171.1,662.9L174.8,667.3L174.6,679.0L169.4,684.5L172.3,686.9L161.7,689.9L165.8,695.6L154.3,708.6L148.9,709.3L138.5,700.5L115.9,699.8L113.5,707.9L109.3,710.7L112.1,703.9L107.8,689.3L115.6,679.4L122.9,677.9L124.7,672.6L135.6,673.1L139.8,680.8L150.5,679.6L148.9,674.2L160.8,675.6L162.4,656.8L167.1,657.8Z", "cx": 145.6, "cy": 683.9, "code": "64000040"}, "鳳山區": {"d": "M204.1,758.8L211.9,768.6L204.8,771.6L203.3,784.9L198.8,788.9L198.0,801.7L198.1,801.7L198.0,801.7L190.7,804.4L173.6,804.6L161.5,804.2L160.7,794.1L172.9,786.5L172.1,782.4L163.8,780.5L164.5,776.0L174.7,774.8L178.6,768.2L173.7,765.7L177.9,762.0L182.2,757.7L179.9,750.5L188.6,754.8L201.6,750.5L204.1,758.8Z", "cx": 185.5, "cy": 778.1, "code": "64000120"}, "大寮區": {"d": "M243.4,847.9L229.3,849.1L215.8,845.0L220.8,835.0L216.7,819.7L209.8,816.3L210.2,810.7L198.1,801.7L198.0,801.7L198.8,788.9L203.3,784.9L204.8,771.6L211.9,768.6L204.1,758.8L213.9,753.7L222.8,754.2L233.9,754.2L250.2,746.6L249.6,766.3L248.1,771.1L251.3,784.9L257.9,792.1L259.0,802.6L253.9,827.7L250.6,836.4L246.1,839.6L243.4,847.9Z", "cx": 227.6, "cy": 799.2, "code": "64000140"}, "大樹區": {"d": "M264.7,643.5L264.2,652.3L265.8,689.3L259.7,714.3L253.0,723.8L250.2,746.6L233.9,754.2L222.8,754.2L221.3,747.6L223.7,734.0L219.5,721.5L213.6,717.9L215.7,709.8L216.5,702.4L221.6,694.9L224.2,683.8L219.5,674.7L225.7,672.0L230.9,664.7L231.1,655.2L235.4,649.8L236.9,640.9L244.3,638.2L246.3,641.5L264.7,643.5Z", "cx": 236.2, "cy": 690.8, "code": "64000150"}, "大社區": {"d": "M231.1,655.2L230.9,664.7L225.7,672.0L219.5,674.7L214.4,669.1L206.5,674.0L196.6,695.4L183.1,689.8L174.8,691.4L172.3,686.9L169.4,684.5L174.6,679.0L174.8,667.3L171.1,662.9L177.0,657.3L196.3,662.3L206.1,656.4L208.8,650.6L218.8,653.1L225.9,648.0L231.1,655.2Z", "cx": 200.4, "cy": 669.0, "code": "64000160"}, "仁武區": {"d": "M219.5,674.7L224.2,683.8L221.6,694.9L216.5,702.4L215.7,709.8L213.5,708.1L201.7,719.0L192.3,731.3L185.5,728.2L173.7,729.1L164.7,729.6L163.6,722.6L154.3,708.6L165.8,695.6L161.7,689.9L172.3,686.9L174.8,691.4L183.1,689.8L196.6,695.4L206.5,674.0L214.4,669.1L219.5,674.7Z", "cx": 192.8, "cy": 700.4, "code": "64000170"}, "鳥松區": {"d": "M222.8,754.2L213.9,753.7L204.1,758.8L201.6,750.5L188.6,754.8L179.9,750.5L171.8,745.9L166.9,739.4L173.7,729.1L185.5,728.2L192.3,731.3L201.7,719.0L213.5,708.1L215.7,709.8L213.6,717.9L219.5,721.5L223.7,734.0L221.3,747.6L222.8,754.2Z", "cx": 201.7, "cy": 737.3, "code": "64000180"}, "岡山區": {"d": "M182.7,597.3L182.1,607.1L163.3,615.7L153.1,626.6L155.8,629.5L154.3,644.2L145.5,639.1L138.3,644.2L130.9,644.0L122.6,647.5L109.9,644.8L112.5,640.0L106.9,637.3L104.8,627.3L108.1,623.1L113.0,616.9L108.1,607.1L106.6,597.7L117.2,599.8L122.3,604.8L137.8,595.4L137.7,585.2L148.6,589.3L155.9,588.0L158.0,583.7L166.2,588.9L175.1,587.3L177.4,582.9L180.4,592.0L176.4,595.4L182.7,597.3Z", "cx": 143.0, "cy": 612.2, "code": "64000190"}, "橋頭區": {"d": "M154.3,644.2L161.0,646.1L166.1,641.0L170.3,653.5L167.1,657.8L162.4,656.8L160.8,675.6L148.9,674.2L150.5,679.6L139.8,680.8L135.6,673.1L124.7,672.6L122.9,677.9L115.6,679.4L114.4,669.6L118.3,669.0L123.2,657.9L122.6,647.5L130.9,644.0L138.3,644.2L145.5,639.1L154.3,644.2Z", "cx": 142.1, "cy": 660.4, "code": "64000200"}, "燕巢區": {"d": "M235.9,611.9L239.0,624.5L246.7,630.7L244.3,638.2L236.9,640.9L235.4,649.8L231.1,655.2L225.9,648.0L218.8,653.1L208.8,650.6L206.1,656.4L196.3,662.3L177.0,657.3L171.1,662.9L167.1,657.8L170.3,653.5L166.1,641.0L161.0,646.1L154.3,644.2L155.8,629.5L153.1,626.6L163.3,615.7L182.1,607.1L182.7,597.3L188.5,592.3L191.3,597.2L204.4,597.8L206.6,602.2L229.3,605.7L235.9,611.9Z", "cx": 199.5, "cy": 632.3, "code": "64000210"}, "田寮區": {"d": "M228.5,522.6L235.4,525.9L240.5,533.5L239.2,538.8L245.2,536.6L247.6,544.5L255.7,545.6L260.0,555.4L255.6,565.6L260.9,578.1L250.6,589.0L235.9,611.9L229.3,605.7L206.6,602.2L204.4,597.8L191.3,597.2L188.5,592.3L182.7,597.3L176.4,595.4L180.4,592.0L177.4,582.9L177.4,575.3L182.1,562.1L187.6,555.2L187.2,544.6L183.0,543.3L194.4,531.4L199.3,524.0L199.3,523.9L207.2,515.3L211.3,517.5L221.0,514.1L228.5,522.6Z", "cx": 214.3, "cy": 558.8, "code": "64000220"}, "阿蓮區": {"d": "M183.0,543.3L187.2,544.6L187.6,555.2L182.1,562.1L177.4,575.3L177.4,582.9L175.1,587.3L166.2,588.9L158.0,583.7L155.9,588.0L148.6,589.3L137.7,585.2L141.7,576.9L146.9,574.8L146.0,549.3L136.5,548.4L132.9,539.8L125.2,536.5L124.9,529.7L130.3,529.1L155.6,534.6L161.7,532.8L167.9,542.2L183.0,543.3Z", "cx": 157.9, "cy": 559.3, "code": "64000230"}, "路竹區": {"d": "M125.2,536.5L132.9,539.8L136.5,548.4L146.0,549.3L146.9,574.8L141.7,576.9L137.7,585.2L137.8,595.4L122.3,604.8L117.2,599.8L106.6,597.7L106.9,592.1L97.8,594.1L92.1,584.8L84.5,585.5L82.2,580.0L73.9,575.3L78.2,569.8L79.1,558.4L85.2,556.8L89.5,560.5L106.0,555.6L104.9,546.5L110.4,545.7L109.9,537.2L111.0,531.5L118.6,535.9L125.2,536.5Z", "cx": 110.9, "cy": 566.2, "code": "64000240"}, "湖內區": {"d": "M109.9,537.2L110.4,545.7L104.9,546.5L106.0,555.6L89.5,560.5L85.2,556.8L79.1,558.4L78.1,557.9L77.7,549.0L67.7,546.4L70.4,540.0L63.3,542.6L61.4,532.6L62.3,526.4L57.6,524.1L53.7,515.8L57.0,514.9L75.3,524.4L88.4,519.9L89.5,528.5L95.9,529.6L104.1,537.2L109.9,537.2Z", "cx": 82.5, "cy": 538.6, "code": "64000250"}, "旗山區": {"d": "M314.0,523.4L313.9,523.4L305.3,532.1L306.9,544.5L302.5,557.6L297.0,563.2L314.4,565.6L316.4,568.7L315.5,581.4L307.0,582.9L305.0,592.1L282.1,586.4L276.1,592.8L272.4,618.8L267.0,631.9L264.7,643.5L246.3,641.5L244.3,638.2L246.7,630.7L239.0,624.5L235.9,611.9L250.6,589.0L260.9,578.1L255.6,565.6L260.0,555.4L255.7,545.6L268.1,543.3L276.4,534.4L286.6,515.8L286.3,502.5L296.3,505.9L300.5,496.7L299.6,491.8L309.4,482.8L307.6,477.6L310.2,467.9L316.8,464.4L323.7,468.1L318.4,481.1L316.1,501.6L319.7,507.4L313.9,518.7L314.0,523.4Z", "cx": 288.8, "cy": 550.5, "code": "64000300"}, "美濃區": {"d": "M398.7,466.1L402.1,470.4L400.2,496.3L393.3,506.3L390.5,515.9L382.4,514.5L380.8,524.8L377.6,527.1L377.5,546.4L373.9,555.4L376.2,564.4L376.1,564.4L359.6,578.1L353.6,586.2L343.0,594.7L329.7,594.1L325.0,590.8L305.0,592.1L307.0,582.9L315.5,581.4L316.4,568.7L314.4,565.6L297.0,563.2L302.5,557.6L306.9,544.5L305.3,532.1L313.9,523.4L314.0,523.4L322.3,519.2L333.1,505.1L345.1,496.7L352.8,498.8L359.7,494.8L362.1,477.1L371.8,468.8L380.2,469.8L384.3,461.5L387.4,464.9L398.7,466.1Z", "cx": 352.2, "cy": 529.6, "code": "64000310"}, "六龜區": {"d": "M436.0,462.0L430.0,476.2L437.3,493.6L435.1,519.7L419.4,546.0L418.9,553.1L417.8,550.7L415.6,545.8L397.2,554.0L384.7,556.2L376.2,564.4L376.1,564.4L376.2,564.4L373.9,555.4L377.5,546.4L377.6,527.1L380.8,524.8L382.4,514.5L390.5,515.9L393.3,506.3L400.2,496.3L402.1,470.4L398.7,466.1L394.6,448.7L397.3,443.0L395.6,426.8L386.7,420.2L386.4,416.1L399.8,405.9L399.2,391.1L411.5,379.6L409.3,372.3L418.4,368.7L419.3,360.8L425.0,348.9L432.1,344.5L438.2,350.6L438.1,356.6L446.6,367.8L455.4,355.5L448.9,350.1L443.6,338.7L439.8,336.0L443.1,326.3L452.0,331.0L462.9,345.1L467.1,347.9L484.3,343.2L495.1,345.9L488.0,358.5L480.4,363.1L472.1,360.1L466.4,362.9L464.2,371.9L466.2,384.2L478.4,397.2L469.8,409.4L462.3,412.6L456.6,426.9L439.2,444.2L454.2,449.2L449.4,454.5L436.0,462.0Z", "cx": 426.5, "cy": 434.2, "code": "64000320"}, "甲仙區": {"d": "M420.8,267.8L426.8,275.0L445.4,279.7L444.0,290.0L452.3,299.4L449.2,304.1L443.1,326.3L439.8,336.0L432.1,344.5L425.0,348.9L419.3,360.8L418.4,368.7L409.3,372.3L411.5,379.6L399.2,391.1L399.8,405.9L386.4,416.1L381.2,415.0L375.9,406.2L368.8,401.4L360.2,409.0L348.4,409.5L344.9,414.1L337.8,410.6L338.0,404.6L333.6,393.8L344.0,388.0L360.1,368.2L370.7,348.8L370.8,341.2L381.2,323.0L389.4,316.7L393.1,306.9L396.8,307.1L408.5,296.8L412.6,289.9L409.3,282.7L416.5,269.1L420.8,267.8Z", "cx": 397.1, "cy": 347.1, "code": "64000330"}, "杉林區": {"d": "M386.4,416.1L386.7,420.2L395.6,426.8L397.3,443.0L394.6,448.7L398.7,466.1L387.4,464.9L384.3,461.5L380.2,469.8L371.8,468.8L362.1,477.1L359.7,494.8L352.8,498.8L345.1,496.7L333.1,505.1L322.3,519.2L314.0,523.4L313.9,523.4L314.0,523.4L313.9,518.7L319.7,507.4L316.1,501.6L318.4,481.1L323.7,468.1L316.8,464.4L328.1,436.0L330.3,426.3L327.5,423.1L317.7,430.6L311.7,431.2L302.5,423.5L319.1,404.6L333.6,393.8L338.0,404.6L337.8,410.6L344.9,414.1L348.4,409.5L360.2,409.0L368.8,401.4L375.9,406.2L381.2,415.0L386.4,416.1Z", "cx": 348.1, "cy": 453.4, "code": "64000340"}, "內門區": {"d": "M316.8,464.4L310.2,467.9L307.6,477.6L309.4,482.8L299.6,491.8L300.5,496.7L296.3,505.9L286.3,502.5L286.6,515.8L276.4,534.4L268.1,543.3L255.7,545.6L247.6,544.5L245.2,536.6L239.2,538.8L240.5,533.5L235.4,525.9L228.5,522.6L234.7,519.2L244.3,498.2L249.6,482.1L257.4,464.7L263.5,466.4L265.3,454.8L270.1,454.9L269.5,444.2L285.0,444.1L286.7,434.8L302.5,423.5L311.7,431.2L317.7,430.6L327.5,423.1L330.3,426.3L328.1,436.0L316.8,464.4Z", "cx": 280.3, "cy": 483.7, "code": "64000350"}, "茂林區": {"d": "M561.6,468.5L562.2,472.7L554.8,480.3L557.9,488.1L555.7,503.0L563.2,516.1L564.7,522.9L560.9,529.0L568.6,541.9L570.4,548.8L585.6,551.8L589.7,557.0L585.2,564.4L593.3,569.3L589.4,582.1L580.4,569.5L575.7,574.5L568.0,564.1L556.5,562.6L539.2,575.4L533.0,574.3L532.7,583.4L520.9,588.7L517.9,586.5L509.8,576.7L508.4,570.3L492.1,555.5L479.0,549.6L465.7,548.9L452.8,560.4L442.7,565.0L440.8,570.0L427.8,567.6L426.0,550.7L418.9,553.1L419.4,546.0L435.1,519.7L437.3,493.6L430.0,476.2L436.0,462.0L445.3,466.0L454.2,462.8L468.5,453.6L478.5,445.3L491.0,459.9L514.7,461.7L524.2,452.8L537.3,459.6L544.7,456.2L551.4,464.7L561.6,468.5Z", "cx": 515.3, "cy": 525.3, "code": "64000360"}, "桃源區": {"d": "M432.1,344.5L439.8,336.0L443.6,338.7L448.9,350.1L455.4,355.5L446.6,367.8L438.1,356.6L438.2,350.6L432.1,344.5Z M561.6,468.5L551.4,464.7L544.7,456.2L537.3,459.6L524.2,452.8L514.7,461.7L491.0,459.9L478.5,445.3L468.5,453.6L454.2,462.8L445.3,466.0L436.0,462.0L449.4,454.5L454.2,449.2L439.2,444.2L456.6,426.9L462.3,412.6L469.8,409.4L478.4,397.2L466.2,384.2L464.2,371.9L466.4,362.9L472.1,360.1L480.4,363.1L488.0,358.5L495.1,345.9L484.3,343.2L467.1,347.9L462.9,345.1L452.0,331.0L443.1,326.3L449.2,304.1L452.3,299.4L458.4,301.6L471.7,289.2L478.4,288.2L486.8,280.0L493.2,270.0L495.1,258.6L502.7,250.1L506.5,233.7L510.4,227.2L513.2,215.2L519.4,205.0L521.5,193.4L531.9,185.4L538.1,172.2L543.5,170.8L547.7,159.9L557.0,153.8L556.8,149.9L548.4,141.1L549.0,137.0L542.0,128.4L545.1,130.4L558.4,127.7L562.6,115.2L577.4,93.0L577.3,86.8L584.7,81.9L589.3,82.6L598.0,76.3L607.0,73.2L611.1,62.9L618.2,56.5L627.5,52.8L639.9,54.1L646.4,48.3L653.0,48.5L663.0,43.4L671.2,41.6L696.7,49.6L702.5,49.1L709.2,58.8L704.9,63.5L708.8,72.6L719.6,83.5L719.2,99.9L709.1,105.6L700.6,106.6L697.7,110.6L702.8,114.7L687.1,128.5L686.5,138.7L696.2,140.5L704.8,149.9L711.1,146.1L716.0,154.5L735.3,167.5L733.4,181.4L721.9,186.1L719.1,191.7L715.5,194.6L705.0,195.4L685.7,206.2L673.1,205.9L654.5,229.6L647.5,236.6L638.2,237.1L629.9,242.7L626.8,250.8L626.5,267.6L622.8,270.3L622.5,278.1L627.3,286.9L624.7,292.6L616.3,295.7L613.5,309.1L598.9,317.1L606.2,323.0L607.9,330.0L605.6,344.1L609.1,352.3L609.0,360.8L603.8,375.5L593.1,395.9L602.7,409.1L601.7,416.8L586.7,421.5L586.4,440.3L578.7,442.9L579.3,447.8L571.6,454.7L570.9,460.9L561.6,468.5Z", "cx": 568.8, "cy": 264.5, "code": "64000370"}, "那瑪夏區": {"d": "M452.3,299.4L444.0,290.0L445.4,279.7L426.8,275.0L420.8,267.8L424.5,260.1L422.3,254.1L419.2,250.8L419.0,235.1L413.1,225.4L412.2,218.0L414.9,204.8L413.3,194.8L417.5,191.6L421.1,196.9L426.0,192.7L436.5,197.9L458.8,202.6L462.7,187.6L468.8,181.8L483.4,184.5L483.0,180.0L491.2,171.6L497.5,170.1L505.8,157.7L504.8,151.8L524.7,153.0L532.8,139.6L535.2,140.5L542.0,128.4L549.0,137.0L548.4,141.1L556.8,149.9L557.0,153.8L547.7,159.9L543.5,170.8L538.1,172.2L531.9,185.4L521.5,193.4L519.4,205.0L513.2,215.2L510.4,227.2L506.5,233.7L502.7,250.1L495.1,258.6L493.2,270.0L486.8,280.0L478.4,288.2L471.7,289.2L458.4,301.6L452.3,299.4Z", "cx": 480.4, "cy": 211.1, "code": "64000380"}, "林園區": {"d": "M243.4,847.9L239.8,861.4L242.0,879.5L241.0,904.2L223.1,899.8L189.2,876.6L190.8,869.1L201.2,854.2L215.8,845.0L229.3,849.1L243.4,847.9Z", "cx": 223.5, "cy": 866.8, "code": "64000130"}, "茄萣區": {"d": "M79.1,558.4L78.2,569.8L73.9,575.3L68.8,571.9L59.6,576.0L55.1,566.9L57.7,563.5L43.3,523.2L53.7,515.8L57.6,524.1L62.3,526.4L61.4,532.6L63.3,542.6L70.4,540.0L67.7,546.4L77.7,549.0L78.1,557.9L79.1,558.4Z", "cx": 66.0, "cy": 549.9, "code": "64000260"}, "永安區": {"d": "M106.6,597.7L108.1,607.1L113.0,616.9L108.1,623.1L93.6,621.9L88.0,617.2L75.6,616.3L73.2,612.6L61.7,614.6L55.8,606.0L69.0,601.0L59.6,576.0L68.8,571.9L73.9,575.3L82.2,580.0L84.5,585.5L92.1,584.8L97.8,594.1L106.9,592.1L106.6,597.7Z", "cx": 86.2, "cy": 599.6, "code": "64000270"}, "彌陀區": {"d": "M108.1,623.1L104.8,627.3L106.9,637.3L112.5,640.0L109.9,644.8L103.3,650.3L103.4,656.1L97.7,659.1L97.5,667.3L90.4,653.3L75.6,616.3L88.0,617.2L93.6,621.9L108.1,623.1Z", "cx": 100.0, "cy": 638.4, "code": "64000280"}, "梓官區": {"d": "M122.6,647.5L123.2,657.9L118.3,669.0L114.4,669.6L115.6,679.4L107.8,689.3L97.5,667.3L97.7,659.1L103.4,656.1L103.3,650.3L109.9,644.8L122.6,647.5Z", "cx": 111.4, "cy": 661.5, "code": "64000290"}, "苓雅區": {"d": "M163.8,780.5L156.3,775.5L146.6,779.0L139.3,784.6L133.7,781.6L134.8,778.4L134.8,773.5L144.2,774.1L152.1,771.1L155.7,761.7L157.0,758.1L177.9,762.0L173.7,765.7L178.6,768.2L174.7,774.8L164.5,776.0L163.8,780.5Z", "cx": 156.0, "cy": 773.3, "code": "64000080"}, "三民區": {"d": "M163.6,722.6L164.7,729.6L173.7,729.1L166.9,739.4L171.8,745.9L179.9,750.5L182.2,757.7L177.9,762.0L157.0,758.1L155.7,761.7L153.2,759.5L140.2,760.1L131.4,763.8L130.8,761.2L128.0,753.9L132.6,747.7L136.8,748.6L149.4,744.0L151.2,737.8L163.6,722.6Z", "cx": 155.5, "cy": 747.8, "code": "64000050"}, "旗津區": {"d": "M124.7,781.6L140.6,807.1L156.1,826.5L158.5,829.8L145.2,838.1L141.3,836.4L144.7,827.6L131.3,810.2L125.4,804.7L116.2,791.1L115.4,782.1L108.1,774.3L124.7,781.6Z", "cx": 133.3, "cy": 807.0, "code": "64000100"}, "鼓山區": {"d": "M149.4,744.0L136.8,748.6L132.6,747.7L128.0,753.9L130.8,761.2L124.3,771.1L134.8,778.4L133.7,781.6L124.7,781.6L108.1,774.3L113.5,770.5L102.8,747.5L103.8,737.8L108.8,731.9L121.7,727.6L133.4,732.8L136.9,728.6L145.1,734.5L145.1,742.8L149.4,744.0Z", "cx": 128.2, "cy": 752.0, "code": "64000020"}, "左營區": {"d": "M154.3,708.6L163.6,722.6L151.2,737.8L149.4,744.0L145.1,742.8L145.1,734.5L136.9,728.6L133.4,732.8L121.7,727.6L108.8,731.9L114.4,726.5L113.1,714.6L109.3,710.7L113.5,707.9L115.9,699.8L138.5,700.5L148.9,709.3L154.3,708.6Z", "cx": 134.3, "cy": 721.6, "code": "64000030"}}};
+var state={sel:"鹽埕區",aspect:"all",q:"",view:"all"};
+var tip=document.getElementById('tooltip'),mapbox=document.getElementById('mapbox');
+var byName={};D.forEach(function(d){byName[d[0]]=d;});
+function showTip(name,e){tip.textContent=name+'｜'+byName[name][2];tip.style.opacity=1;moveTip(e);}
+function moveTip(e){var r=mapbox.getBoundingClientRect();var x=e.clientX-r.left+14,y=e.clientY-r.top+14;x=Math.min(x,r.width-tip.offsetWidth-8);tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+
+/* ===== 3D 立體地圖：38 區真實區界擠出成有厚度的板塊 ===== */
+var GROUP3D={
+ core:{cap:0x0e4d68,side:0x082f42,em:0x38e0ff,edge:0x7deeff,h:.30},
+ north:{cap:0x0e4d3a,side:0x08302a,em:0x3dffb0,edge:0x8fffd2,h:.40},
+ east:{cap:0x5a430f,side:0x382a08,em:0xffc857,edge:0xffe1a0,h:.36},
+ mountain:{cap:0x3a2563,side:0x241640,em:0xb78bff,edge:0xd3b8ff,h:.66}
+};
+var LABELS=['桃源區','那瑪夏區','茂林區','六龜區','甲仙區','杉林區','美濃區','旗山區','內門區','田寮區','燕巢區','大樹區','大寮區','鳳山區','小港區','岡山區','楠梓區','左營區','三民區','林園區','路竹區','阿蓮區'];
+function wx(x){return (x-390)*0.01;}
+function wz(y){return (y-472)*0.01;}
+var meshes={},meshList=[],hovered=null,dimSet=null;
+var cam={target:null,radius:13,az:-0.30,pol:0.82};
+var camAnim=null,scene,camera,renderer,beacon,particles,raycaster,ndc,labelEls={},selLabelEl=null,mapOK=false,mapVisible=true;
+var VIEWS3D={
+ all:{t:[-1.0,0,1.0],r:8.6,az:-0.22,pol:0.78},
+ urban:{t:[-2.32,0,2.72],r:2.7,az:-0.24,pol:0.76},
+ north:{t:[-2.42,0,1.12],r:4.2,az:-0.24,pol:0.78},
+ mountain:{t:[0.35,0,-1.1],r:6.2,az:-0.20,pol:0.78}
+};
+function parseShapes(dstr){
+ var shapes=[],cur=null;
+ var toks=dstr.match(/[MLZ]|-?\d+\.?\d*(?:,-?\d+\.?\d*)?/g)||[];
+ for(var i=0;i<toks.length;i++){
+  var t=toks[i];
+  if(t==='M'){cur=[];shapes.push(cur);}
+  else if(t==='Z'){cur=null;}
+  else if(t==='L'){}
+  else if(cur){var xy=t.split(',');cur.push([parseFloat(xy[0]),parseFloat(xy[1])]);}
+ }
+ return shapes.filter(function(p){return p.length>2;}).map(function(pts){
+  var sh=new THREE.Shape();
+  pts.forEach(function(pt,j){var X=wx(pt[0]),Y=-wz(pt[1]);if(j===0)sh.moveTo(X,Y);else sh.lineTo(X,Y);});
+  sh.closePath();return sh;
+ });
+}
+function refreshDistrict(name){
+ var m=meshes[name];if(!m)return;
+ var u=m.userData,sel=(name===state.sel),hov=(name===hovered);
+ var dim=dimSet&&!dimSet[name];
+ u.capMat.opacity=dim?0.13:0.97;u.sideMat.opacity=dim?0.13:0.99;
+ u.capMat.emissiveIntensity=sel?0.95:(hov?0.75:0.34);
+ u.sideMat.emissiveIntensity=sel?0.55:(hov?0.4:0.16);
+ u.edgeMat.color.setHex(sel?0xffd76a:u.edgeHex);
+ u.edgeMat.opacity=dim?0.08:(sel?1:0.85);
+ u.liftTarget=sel?0.46:(hov?0.10:0);
+}
+function refreshAllDistricts(){Object.keys(meshes).forEach(refreshDistrict);}
+function select3D(name){
+ refreshAllDistricts();
+ if(beacon&&meshes[name]){var u=meshes[name].userData;beacon.position.set(u.cx3,u.h+0.55,u.cz3);beacon.visible=true;}
+ if(selLabelEl){selLabelEl.textContent=name.replace('區','');}
+}
+function dim3D(){
+ var any=!!state.q;dimSet=null;
+ if(any){dimSet={};D.forEach(function(d){if(matches(d))dimSet[d[0]]=true;});}
+ refreshAllDistricts();
+}
+function applyCam(){
+ if(!camera)return;
+ var sp=Math.sin(cam.pol);
+ camera.position.set(
+  cam.target.x+cam.radius*sp*Math.sin(cam.az),
+  cam.target.y+cam.radius*Math.cos(cam.pol),
+  cam.target.z+cam.radius*sp*Math.cos(cam.az));
+ camera.lookAt(cam.target);
+ var arrow=document.getElementById('compassArrow');
+ if(arrow)arrow.style.transform='rotate('+(-cam.az*180/Math.PI)+'deg)';
+}
+function animateCam(to,dur){
+ camAnim={t0:performance.now(),dur:dur||750,
+  from:{target:cam.target.clone(),radius:cam.radius,az:cam.az,pol:cam.pol},
+  to:{target:to.target?to.target.clone():cam.target.clone(),
+      radius:to.radius!=null?to.radius:cam.radius,
+      az:to.az!=null?to.az:cam.az,
+      pol:to.pol!=null?to.pol:cam.pol}};
+}
+function fitRadius(base){
+ var r=mapbox.getBoundingClientRect(),a=r.width/Math.max(1,r.height);
+ if(a<0.75)return base*1.32;if(a<1.05)return base;return base*0.92;
+}
+function setView(name){
+ state.view=name;var v=VIEWS3D[name];if(!v||!mapOK)return;
+ animateCam({target:new THREE.Vector3(v.t[0],v.t[1],v.t[2]),radius:fitRadius(v.r),az:v.az,pol:v.pol});
+ document.querySelectorAll('#viewBtns .vbtn[data-view]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===name?'true':'false');});
+ var ab=document.getElementById('angleBtn');if(ab){ab.textContent='俯視';ab.setAttribute('aria-pressed','false');}
+}
+function initMap3D(){
+ if(typeof THREE==='undefined')throw new Error('three.js 未載入');
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+ renderer.domElement.setAttribute('tabindex','0');
+ renderer.domElement.setAttribute('role','application');
+ renderer.domElement.setAttribute('aria-label','高雄市三十八個行政區 3D 立體地圖，可拖曳旋轉、縮放，輕點任一區查看詳情；也可用下方搜尋與總覽卡片選區');
+ mapbox.insertBefore(renderer.domElement,mapbox.firstChild);
+ scene=new THREE.Scene();
+ scene.fog=new THREE.Fog(0x020a14,20,38);
+ camera=new THREE.PerspectiveCamera(46,1,0.1,80);
+ cam.target=new THREE.Vector3(VIEWS3D.all.t[0],0,VIEWS3D.all.t[2]);cam.az=VIEWS3D.all.az;cam.pol=VIEWS3D.all.pol;
+ cam.radius=fitRadius(VIEWS3D.all.r);
+ scene.add(new THREE.AmbientLight(0x9fd8ff,0.75));
+ var key=new THREE.DirectionalLight(0xeaf7ff,1.6);key.position.set(5,11,4);scene.add(key);
+ var p1=new THREE.PointLight(0x38e0ff,60,30);p1.position.set(-7,4,7);scene.add(p1);
+ var p2=new THREE.PointLight(0xb78bff,50,30);p2.position.set(7,3,-7);scene.add(p2);
+ /* 地面：暗色圓盤 + 發光網格 */
+ var disc=new THREE.Mesh(new THREE.CircleGeometry(6.0,64),
+  new THREE.MeshBasicMaterial({color:0x03121f,transparent:true,opacity:0.88}));
+ disc.rotation.x=-Math.PI/2;disc.position.y=-0.06;scene.add(disc);
+ var grid=new THREE.GridHelper(12,30,0x1e7d9c,0x0d3550);
+ grid.position.y=-0.04;grid.material.transparent=true;grid.material.opacity=0.5;scene.add(grid);
+ var ringGeo=new THREE.RingGeometry(5.92,6.0,96);
+ var ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0x38e0ff,transparent:true,opacity:0.55,side:THREE.DoubleSide}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=-0.03;scene.add(ring);
+ /* 漂浮微粒 */
+ var N=320,pos=new Float32Array(N*3);
+ for(var i=0;i<N;i++){var a=Math.random()*Math.PI*2,rr=2+Math.random()*6;
+  pos[i*3]=Math.cos(a)*rr;pos[i*3+1]=0.3+Math.random()*3.2;pos[i*3+2]=Math.sin(a)*rr;}
+ var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ var cv=document.createElement('canvas');cv.width=cv.height=64;
+ var ctx=cv.getContext('2d'),gr=ctx.createRadialGradient(32,32,0,32,32,32);
+ gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.4,'rgba(140,230,255,.7)');gr.addColorStop(1,'rgba(140,230,255,0)');
+ ctx.fillStyle=gr;ctx.fillRect(0,0,64,64);
+ particles=new THREE.Points(pg,new THREE.PointsMaterial({size:0.09,map:new THREE.CanvasTexture(cv),
+  color:0x9feaff,transparent:true,opacity:0.6,depthWrite:false}));
+ scene.add(particles);
+ /* 38 區立體板塊 */
+ Object.keys(PATHS.districts).forEach(function(name){
+  var info=PATHS.districts[name],d=byName[name];if(!d)return;
+  var g=GROUP3D[d[1]];
+  var hash=0;for(var i=0;i<name.length;i++)hash=(hash*31+name.charCodeAt(i))%97;
+  var h=g.h+(hash/97-0.5)*0.07;
+  var capMat=new THREE.MeshStandardMaterial({color:g.cap,emissive:g.em,emissiveIntensity:0.34,
+   roughness:0.38,metalness:0.25,transparent:true,opacity:0.97});
+  var sideMat=new THREE.MeshStandardMaterial({color:g.side,emissive:g.em,emissiveIntensity:0.16,
+   roughness:0.5,metalness:0.3,transparent:true,opacity:0.99});
+  var geo=new THREE.ExtrudeGeometry(parseShapes(info.d),
+   {depth:h,bevelEnabled:true,bevelThickness:0.012,bevelSize:0.012,bevelSegments:1,steps:1});
+  var mesh=new THREE.Mesh(geo,[capMat,sideMat]);
+  mesh.rotation.x=-Math.PI/2;
+  var edgeMat=new THREE.LineBasicMaterial({color:g.edge,transparent:true,opacity:0.85});
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,24),edgeMat));
+  mesh.userData={name:name,capMat:capMat,sideMat:sideMat,edgeMat:edgeMat,edgeHex:g.edge,
+   h:h,cx3:wx(info.cx),cz3:wz(info.cy),lift:0,liftTarget:0};
+  scene.add(mesh);meshes[name]=mesh;meshList.push(mesh);
+ });
+ /* 選中區光標 */
+ beacon=new THREE.Group();
+ var bring=new THREE.Mesh(new THREE.RingGeometry(0.16,0.2,48),
+  new THREE.MeshBasicMaterial({color:0xffd76a,transparent:true,opacity:0.95,side:THREE.DoubleSide,depthWrite:false}));
+ bring.rotation.x=-Math.PI/2;beacon.add(bring);
+ var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.5,12,1,true),
+  new THREE.MeshBasicMaterial({color:0xffd76a,transparent:true,opacity:0.5,depthWrite:false}));
+ beam.position.y=0.75;beacon.add(beam);
+ beacon.visible=false;scene.add(beacon);
+ /* 區名標籤（HTML 投影） */
+ LABELS.forEach(function(name){
+  var el2=document.createElement('div');el2.className='dlabel3d';
+  el2.textContent=name.replace('區','');mapbox.appendChild(el2);labelEls[name]=el2;
+ });
+ selLabelEl=document.createElement('div');selLabelEl.className='dlabel3d sel';
+ mapbox.appendChild(selLabelEl);
+ raycaster=new THREE.Raycaster();ndc=new THREE.Vector2();
+ resizeMap();applyCam();bindMapControls();
+ if(window.ResizeObserver)new ResizeObserver(resizeMap).observe(mapbox);
+ window.addEventListener('resize',resizeMap);
+ if(window.IntersectionObserver)new IntersectionObserver(function(en){mapVisible=en[0].isIntersecting;}).observe(mapbox);
+ mapOK=true;
+ requestAnimationFrame(tickMap);
+}
+function resizeMap(){
+ if(!renderer)return;
+ var r=mapbox.getBoundingClientRect();
+ renderer.setSize(Math.max(50,r.width),Math.max(50,r.height),false);
+ camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();
+}
+var projV=null;
+function placeLabel(el2,x,y,z){
+ if(!projV)projV=new THREE.Vector3();
+ projV.set(x,y,z).project(camera);
+ var r=mapbox.getBoundingClientRect();
+ var sx=(projV.x*0.5+0.5)*r.width,sy=(-projV.y*0.5+0.5)*r.height;
+ if(projV.z>1||sx<-30||sx>r.width+30||sy<-20||sy>r.height+20){el2.style.display='none';return;}
+ el2.style.display='block';
+ el2.style.transform='translate(-50%,-50%) translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';
+}
+function tickMap(now){
+ requestAnimationFrame(tickMap);
+ if(!mapVisible&&!camAnim)return;
+ var t=now||performance.now();
+ if(camAnim){
+  var k=Math.min(1,(t-camAnim.t0)/camAnim.dur);
+  var e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  cam.target.lerpVectors(camAnim.from.target,camAnim.to.target,e);
+  cam.radius=camAnim.from.radius+(camAnim.to.radius-camAnim.from.radius)*e;
+  cam.az=camAnim.from.az+(camAnim.to.az-camAnim.from.az)*e;
+  cam.pol=camAnim.from.pol+(camAnim.to.pol-camAnim.from.pol)*e;
+  if(k>=1)camAnim=null;
+  applyCam();
+ }
+ meshList.forEach(function(m){
+  var u=m.userData;
+  u.lift+=(u.liftTarget-u.lift)*0.14;
+  if(Math.abs(u.liftTarget-u.lift)<0.001)u.lift=u.liftTarget;
+  m.position.y=u.lift;
+ });
+ if(particles)particles.rotation.y=t*0.000012;
+ if(beacon&&beacon.visible){
+  var s=1+Math.sin(t*0.004)*0.18;beacon.children[0].scale.set(s,s,1);
+  var sel=meshes[state.sel];
+  if(sel)beacon.position.y=sel.userData.h+sel.userData.lift+0.06;
+ }
+ renderer.render(scene,camera);
+ LABELS.forEach(function(name){
+  var m=meshes[name];if(!m)return;var u=m.userData;
+  if(name===state.sel){labelEls[name].style.display='none';return;}
+  placeLabel(labelEls[name],u.cx3,u.h+u.lift+0.05,u.cz3);
+ });
+ var sm=meshes[state.sel];
+ if(sm&&selLabelEl)placeLabel(selLabelEl,sm.userData.cx3,sm.userData.h+sm.userData.lift+0.34,sm.userData.cz3);
+}
+function pickDistrict(clientX,clientY){
+ var r=renderer.domElement.getBoundingClientRect();
+ ndc.x=((clientX-r.left)/r.width)*2-1;
+ ndc.y=-((clientY-r.top)/r.height)*2+1;
+ raycaster.setFromCamera(ndc,camera);
+ var hits=raycaster.intersectObjects(meshList,false);
+ return hits.length?hits[0].object.userData.name:null;
+}
+function bindMapControls(){
+ var cvs=renderer.domElement,pointers={},downInfo=null,pinchDist=0,pinchMid=null;
+ cvs.addEventListener('contextmenu',function(e){e.preventDefault();});
+ cvs.addEventListener('pointerdown',function(e){
+  cvs.setPointerCapture(e.pointerId);
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  camAnim=null;
+  if(Object.keys(pointers).length===1)
+   downInfo={x:e.clientX,y:e.clientY,t:performance.now(),moved:0,pan:(e.button===2||e.shiftKey)};
+  else downInfo=null;
+  if(Object.keys(pointers).length===2){
+   var ps=Object.values(pointers);
+   pinchDist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+   pinchMid={x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2};
+  }
+  tip.style.opacity=0;
+ });
+ cvs.addEventListener('pointermove',function(e){
+  if(!pointers[e.pointerId]){
+   if(e.pointerType==='mouse'){
+    var hn=pickDistrict(e.clientX,e.clientY);
+    if(hn!==hovered){hovered=hn;refreshAllDistricts();cvs.style.cursor=hn?'pointer':'grab';}
+    if(hn)showTip(hn,e);else tip.style.opacity=0;
+   }
+   return;
+  }
+  var prev=pointers[e.pointerId];
+  var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var n=Object.keys(pointers).length;
+  if(downInfo)downInfo.moved=Math.max(downInfo.moved,Math.hypot(e.clientX-downInfo.x,e.clientY-downInfo.y));
+  if(n===1){
+   if(downInfo&&downInfo.pan){panCam(dx,dy);}
+   else if(downInfo&&downInfo.moved>5){
+    cam.az-=dx*0.0055;
+    cam.pol=Math.min(1.38,Math.max(0.12,cam.pol-dy*0.005));
+    applyCam();
+   }
+  }else if(n===2){
+   var ps=Object.values(pointers);
+   var nd=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+   var mid={x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2};
+   if(pinchDist>0)cam.radius=clampRadius(cam.radius*pinchDist/Math.max(10,nd));
+   if(pinchMid)panCam(mid.x-pinchMid.x,mid.y-pinchMid.y);
+   pinchDist=nd;pinchMid=mid;applyCam();
+  }
+ });
+ function endPointer(e){
+  var wasDown=downInfo&&Object.keys(pointers).length===1;
+  delete pointers[e.pointerId];
+  if(Object.keys(pointers).length<2){pinchDist=0;pinchMid=null;}
+  if(wasDown&&e.type==='pointerup'){
+   var dt=performance.now()-downInfo.t;
+   if(downInfo.moved<7&&dt<500&&!downInfo.pan){
+    var name=pickDistrict(e.clientX,e.clientY);
+    if(name)select(name,true);
+   }
+  }
+  if(Object.keys(pointers).length===0)downInfo=null;
+ }
+ cvs.addEventListener('pointerup',endPointer);
+ cvs.addEventListener('pointercancel',endPointer);
+ cvs.addEventListener('pointerleave',function(){tip.style.opacity=0;if(hovered){hovered=null;refreshAllDistricts();}});
+ cvs.addEventListener('wheel',function(e){
+  e.preventDefault();camAnim=null;
+  cam.radius=clampRadius(cam.radius*(e.deltaY<0?0.88:1.14));applyCam();
+ },{passive:false});
+ cvs.addEventListener('keydown',function(e){
+  var step=0.14,used=true;
+  if(e.key==='ArrowLeft')cam.az+=step;
+  else if(e.key==='ArrowRight')cam.az-=step;
+  else if(e.key==='ArrowUp')cam.pol=Math.max(0.12,cam.pol-step);
+  else if(e.key==='ArrowDown')cam.pol=Math.min(1.38,cam.pol+step);
+  else if(e.key==='+'||e.key==='=')cam.radius=clampRadius(cam.radius*0.82);
+  else if(e.key==='-'||e.key==='_')cam.radius=clampRadius(cam.radius*1.22);
+  else used=false;
+  if(used){e.preventDefault();camAnim=null;applyCam();}
+ });
+ function clampRadius(r){return Math.min(24,Math.max(1.6,r));}
+ function panCam(dx,dy){
+  var fwd=new THREE.Vector3();camera.getWorldDirection(fwd);fwd.y=0;fwd.normalize();
+  var right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).negate();
+  var scale=cam.radius*0.0016;
+  cam.target.addScaledVector(right,dx*scale).addScaledVector(fwd,-dy*scale);
+  cam.target.x=Math.min(4.5,Math.max(-4.5,cam.target.x));
+  cam.target.z=Math.min(5,Math.max(-5,cam.target.z));
+  cam.target.y=0;applyCam();
+ }
+}
+document.querySelectorAll('#viewBtns .vbtn[data-view]').forEach(function(b){
+ b.addEventListener('click',function(){setView(b.dataset.view);});
+});
+document.getElementById('zoomIn').addEventListener('click',function(){if(mapOK)animateCam({radius:Math.max(1.6,cam.radius*0.72)},420);});
+document.getElementById('zoomOut').addEventListener('click',function(){if(mapOK)animateCam({radius:Math.min(24,cam.radius*1.38)},420);});
+document.getElementById('resetBtn').addEventListener('click',function(){setView('all');});
+document.getElementById('angleBtn').addEventListener('click',function(){
+ if(!mapOK)return;
+ var top=cam.pol>0.45;
+ animateCam({pol:top?0.14:0.82},650);
+ this.textContent=top?'斜視':'俯視';
+ this.setAttribute('aria-pressed',top?'true':'false');
+});
+try{initMap3D();}
+catch(err){
+ var fb=document.createElement('div');fb.className='mapfallback';
+ fb.textContent='此裝置無法啟用 3D 地圖（WebGL 不可用）。仍可用上方搜尋與下方 38 區總覽卡片點選任一行政區，查看飲食、穿著、教育、文化詳情。';
+ mapbox.appendChild(fb);
+}
+/* ===== 152 幅專屬插圖：38 區 × 4 面向逐項母題（原創 SVG 場景插圖）=====
+   每項 = [圖說母題, 背景場景, 前景主體, 道具一, 道具二]，組合經程式檢查全數唯一。 */
+var MOTIFS={
+"鹽埕區":{food:["鴨肉與奶茶街的老市場滋味","market","duckbowl","milktea","lantern"],wear:["騎樓步行與駁二文青休閒","street","casualshirt","glasses","bag"],edu:["鹽埕分館與駁二展覽工作坊","campus","library","paint","book"],culture:["駁二倉庫與大港開唱","harbor","warehouse","music","boat"]},
+"鼓山區":{food:["哈瑪星海產與西子灣咖啡","coast","seafood","coffee","boat"],wear:["美術館都會休閒與柴山機能衣","park","hiking","sunglasses","leaf"],edu:["中山大學與市立美術館","campus","university","paint","book"],culture:["英國領事館與哈瑪星鐵道","harbor","oldhouse","train","lighthouse"]},
+"左營區":{food:["果貿眷村燒餅與餛飩","village","dumpling","bun","lantern"],wear:["海軍軍裝與巨蛋演唱會潮流","city","military","music","star"],edu:["海軍官校與左營高中","campus","shipschool","anchor","book"],culture:["蓮池潭龍虎塔與春秋閣","lake","pagoda","dragon","lotus"]},
+"楠梓區":{food:["後勁小吃與科技人便當","industrial","bento","chip","noodle"],wear:["廠區制服與工程師休閒","industrial","factoryuniform","chip","bag"],edu:["高雄大學與半導體人才培育","campus","chip","university","book"],culture:["後勁聖雲宮與援中港濕地","river","temple","bird","reed"]},
+"三民區":{food:["三鳳中街年貨與吉林夜市","night","marketstall","lantern","dumpling"],wear:["市場日常與醫護學生制服","street","medicaluniform","bag","book"],edu:["高雄醫學大學與文藻外語","campus","medical","globe","book"],culture:["三鳳宮與科學工藝博物館","temple","temple","atom","lantern"]},
+"新興區":{food:["六合夜市木瓜牛奶與海產粥","night","papayamilk","seafood","lantern"],wear:["夜市潮流與辦公商務雙面衣櫃","night","fashiondress","briefcase","music"],edu:["捷運交會的補教與語言中心","city","language","book","train"],culture:["美麗島站光之穹頂","city","dome","train","star"]},
+"前金區":{food:["金融商圈宴客與老字號麵店","city","banquet","noodle","briefcase"],wear:["金融街的西裝與套裝","street","suit","briefcase","glasses"],edu:["市中心學校與市立圖書館總館","campus","library","book","pencil"],culture:["玫瑰聖母堂與愛河畔","river","church","boat","flower"]},
+"苓雅區":{food:["自強夜市與三多百貨美食","night","nightstall","shoppingbag","lantern"],wear:["公務衣著與文化中心藝文裝扮","city","officeoutfit","music","book"],edu:["高雄師範大學與文化中心圖書","campus","university","music","book"],culture:["文化中心與苓雅寮廟宇","city","artcenter","temple","music"]},
+"前鎮區":{food:["前鎮漁港遠洋海鮮批發","port","fishmarket","fish","boat"],wear:["漁港雨鞋防曬與加工區制服","port","fisher","boot","fish"],edu:["高雄展覽館會展與前鎮高中","city","exhibition","book","anchor"],culture:["遠洋漁港吊車與台鋁工業遺址","port","crane","warehouse","fish"]},
+"旗津區":{food:["老街海鮮熱炒與烤小卷","coast","seafood","squid","ferry"],wear:["海灘度假裝扮與漁民防曬衣","coast","beachoutfit","sunglasses","umbrella"],edu:["海事校區與造船人才","harbor","shipschool","anchor","book"],culture:["旗后燈塔、砲台與天后宮","coast","lighthouse","temple","ferry"]},
+"小港區":{food:["機場工業便當與大坪頂鳳梨","industrial","pineapple","bento","plane"],wear:["工廠安全鞋與機場地勤制服","industrial","safetyuniform","plane","helmet"],edu:["高雄餐旅大學與空中大學","campus","chefhat","book","globe"],culture:["鳳鼻頭遺址與紅毛港遷村記憶","coast","ancientpot","boat","crane"]},
+"岡山區":{food:["岡山羊肉爐、豆瓣醬與蜂蜜","market","hotpot","honey","jar"],wear:["空軍軍裝與螺絲工廠工作服","industrial","pilotuniform","screw","helmet"],edu:["空軍軍官學校航空教育","campus","plane","book","wing"],culture:["壽天宮、皮影戲館與醒村","temple","puppet","oldhouse","lantern"]},
+"橋頭區":{food:["糖廠枝仔冰與老街肉包","village","icepop","bun","train"],wear:["新市鎮年輕家庭的休閒日常","park","familyoutfit","bag","leaf"],edu:["新市鎮學校與科學園區","campus","school","chip","book"],culture:["橋仔頭糖廠與十鼓文創","village","sugarfactory","drum","train"]},
+"燕巢區":{food:["燕巢芭樂、棗子與西施柚","farm","guava","jujube","leaf"],wear:["大學生裝扮與農作防曬衣","campus","studentoutfit","hat","backpack"],edu:["三所大學構成的大學城","campus","universitytrio","book","leaf"],culture:["烏山頂泥火山與雞冠山惡地","mountain","mudvolcano","guava","bird"]},
+"田寮區":{food:["月世界土雞城與惡地龍眼","mountain","chickenpot","longan","moon"],wear:["農作與登山的防曬機能衣","mountain","hiking","hat","leaf"],edu:["小校學生通勤往岡山阿蓮","valley","schoolbus","book","moon"],culture:["月世界泥岩惡地與石頭廟","mountain","moonworld","temple","moon"]},
+"阿蓮區":{food:["大崗山龍眼、蜂蜜與寺前素食","mountain","honey","longan","temple"],wear:["登山機能衣與廟會陣頭裝扮","mountain","festivalcostume","hat","lantern"],edu:["阿蓮國中與往岡山升學之路","valley","school","book","bus"],culture:["大崗山超峰寺與二仁溪聚落","mountain","temple","river","longan"]},
+"路竹區":{food:["路竹番茄、雞蛋與養殖漁產","farm","tomato","egg","fish"],wear:["園區休閒商務與農漁機能衣","industrial","officeoutfit","tomato","hat"],edu:["台鋼科大與樹人醫護專校","campus","medical","chip","book"],culture:["路竹老街古厝與科學園區","village","oldhouse","chip","tomato"]},
+"湖內區":{food:["大湖番茄、虱目魚與烏魚","farm","tomato","milkfish","fish"],wear:["農漁防曬衣與跨區通勤日常","farm","farmer","fish","bag"],edu:["湖內國中與往路竹岡山升學","valley","school","book","tomato"],culture:["明寧靖王墓、慈濟宮與二仁溪口","river","templegate","bird","fish"]},
+"茄萣區":{food:["興達港烏魚子與蚵仔","port","mulletroe","oyster","boat"],wear:["漁港防水防曬與賞鳥戶外裝扮","coast","fisher","bird","hat"],edu:["濕地生態與海洋教育課程","coast","ecobook","bird","fish"],culture:["茄萣濕地黑面琵鷺與萬福宮","coast","spoonbill","temple","reed"]},
+"永安區":{food:["石斑魚養殖重鎮的鑽石水產","coast","grouper","fishpond","salt"],wear:["魚塭防水防曬工作服","coast","pondworker","boot","fish"],edu:["漁業與生態結合的小校學習","coast","school","fish","leaf"],culture:["永安鹽田、鑽石沙灘與興達電廠","coast","saltfield","wave","sun"]},
+"彌陀區":{food:["彌陀虱目魚丸與海岸光廊","coast","fishball","milkfish","wave"],wear:["漁業機能衣與海岸遊憩輕便裝","coast","fisher","sunglasses","wave"],edu:["彌陀國中與圖書館公園分館","campus","library","fish","book"],culture:["漯底山自然公園、漁港與媽祖信仰","coast","hill","temple","boat"]},
+"梓官區":{food:["蚵仔寮現撈海鮮與赤崁蚵仔","port","oyster","fish","boat"],wear:["拍賣市場工作裝與饕客休閒穿著","port","auctionworker","fish","hat"],edu:["海洋與漁業教育課程","port","ecobook","oyster","anchor"],culture:["蚵仔寮漁港、赤崁古厝與通安宮","port","oldhouse","temple","boat"]},
+"鳳山區":{food:["中華街夜市與眷村麵食","night","noodle","lantern","dumpling"],wear:["軍校軍裝與衛武營藝文裝扮","city","military","music","book"],edu:["陸軍軍官學校、鳳山高中與圖書館","campus","militaryacademy","book","flag"],culture:["鳳儀書院、東便門、黃埔與衛武營","city","castlegate","book","music"]},
+"林園區":{food:["石化通勤便當、沿海海產與洋蔥","industrial","onion","seafood","factory"],wear:["石化廠制服與安全裝備","industrial","safetyuniform","helmet","factory"],edu:["林園高中技職與石化實習","industrial","school","factory","book"],culture:["海洋濕地公園與鳳芸宮媽祖海巡","coast","wetlandbird","temple","boat"]},
+"大寮區":{food:["大寮紅豆、鳳梨與眷村麵食","farm","redbean","pineapple","noodle"],wear:["工業工作服、農作防曬與眷村日常","industrial","workeroutfit","redbean","hat"],edu:["輔英科大與中山工商醫護技職","campus","medical","gear","book"],culture:["大寮紅豆節與舊鐵橋濕地","river","redbean","bridge","bird"]},
+"大樹區":{food:["大樹鳳梨、玉荷包荔枝與佛光山素食","farm","pineapple","lychee","temple"],wear:["農作機能衣與義工素色衣著","temple","volunteer","pineapple","leaf"],edu:["義守大學與普門中學國際化校園","campus","university","globe","pineapple"],culture:["佛光山、佛陀紀念館與三和瓦窯","temple","templehall","kiln","pineapple"]},
+"大社區":{food:["大社蜜棗、芭樂與觀音山土雞","mountain","jujube","guava","chicken"],wear:["登山機能、工業制服與農作防曬","mountain","hiking","helmet","leaf"],edu:["大社國中與往楠梓仁武升學","valley","school","book","jujube"],culture:["觀音山、青雲宮與神農信仰","mountain","templegate","jujube","leaf"]},
+"仁武區":{food:["工業區便當、連鎖餐飲與仁武烤鴨","industrial","roastduck","bento","factory"],wear:["工廠制服與新社區家庭休閒","industrial","workeroutfit","house","bag"],edu:["仁武高中與人口成長的新校園","campus","school","house","book"],culture:["烤鴨飲食記憶、觀音湖與曹公圳","lake","canal","boat","duck"]},
+"鳥松區":{food:["澄清湖畔、長庚周邊素食與咖啡","lake","coffee","vegetarian","leaf"],wear:["醫院制服、校園裝扮與湖畔運動衣","lake","medicaluniform","leaf","book"],edu:["正修科大與長庚醫學技職連結","campus","gear","medical","book"],culture:["澄清湖、曹公圳與濕地公園","lake","lakebridge","bird","leaf"]},
+"旗山區":{food:["香蕉王國的香蕉蛋糕與枝仔冰","village","banana","icepop","oldhouse"],wear:["老街觀光輕便裝與農作防曬衣","village","casualshirt","banana","hat"],edu:["旗山農工、旗美高中與圖書館","campus","agriculturebook","banana","book"],culture:["巴洛克老街、旗山車站與武德殿","village","baroquehouse","train","banana"]},
+"美濃區":{food:["美濃粄條、客家小炒、擂茶與白玉蘿蔔","village","hakkanoodle","tea","radish"],wear:["客家藍衫與油紙傘節慶登場","village","blueshirt","umbrella","flower"],edu:["客家文物館與客語文化傳承","campus","hakkahouse","book","umbrella"],culture:["油紙傘、菸樓、夥房與黃蝶翠谷","valley","umbrella","tobaccohouse","butterfly"]},
+"六龜區":{food:["六龜蓮霧、梅子、金煌芒果與溫泉餐","mountain","waxapple","plum","hotspring"],wear:["溫泉觀光、登山機能與山區薄外套","mountain","robe","hat","leaf"],edu:["六龜高中偏鄉觀光與農業課程","mountain","school","plum","book"],culture:["寶來溫泉、十八羅漢山與荖濃溪","mountain","hotspring","rocks","river"]},
+"甲仙區":{food:["甲仙芋頭、芋冰與筍子","mountain","taro","ice","bamboo"],wear:["農作防曬衣與南橫過境旅客輕便裝","mountain","farmer","taro","bag"],edu:["甲仙國中小校與通勤旗山就學","valley","school","taro","bus"],culture:["甲仙化石館、貓巷與南橫記憶","mountain","fossil","cat","road"]},
+"杉林區":{food:["杉林瓜果、葫蘆與大愛園區素食","farm","gourd","melon","vegetarian"],wear:["農作機能衣與志工素色衣著","farm","volunteer","gourd","leaf"],edu:["民族大愛國小的人文教育","campus","school","gourd","heart"],culture:["大愛園區、葫蘆藝術與月眉聚落","village","gourdart","house","moon"]},
+"內門區":{food:["總鋪師辦桌、火鶴花與龍眼","village","banquet","flower","longan"],wear:["宋江陣表演服與廟會全區換裝","temple","songjiangcostume","drum","lantern"],edu:["實踐大學餐飲設計與辦桌文化","campus","chefhat","banquet","book"],culture:["紫竹寺、宋江陣與總鋪師源頭","temple","temple","drum","banquet"]},
+"茂林區":{food:["魯凱族吉拿富、小米與山產","mountain","indigenousmeal","millet","butterfly"],wear:["魯凱傳統服、百合花與琉璃珠","mountain","rukaioutfit","lily","bead"],edu:["茂林國中、多納國小與魯凱族語","mountain","school","pattern","book"],culture:["紫蝶幽谷、多納石板屋與魯凱文化","valley","butterfly","stonehouse","lily"]},
+"桃源區":{food:["布農風味餐、水蜜桃、愛玉與山產","mountain","peach","aiyu","millet"],wear:["布農族服飾、射耳祭與高山機能衣","mountain","bununoutfit","bow","leaf"],edu:["桃源國中、部落國小與布農族語","mountain","school","peach","book"],culture:["玉山南麓、梅山拉芙蘭布農文化與南橫","mountain","peak","plum","road"]},
+"那瑪夏區":{food:["那瑪夏水蜜桃、龍鬚菜與螢火蟲季風味餐","mountain","peach","chayote","firefly"],wear:["卡那卡那富與拉阿魯哇祭典服飾","mountain","indigenousoutfit","shell","firefly"],edu:["那瑪夏國中族語復振與民族教育","mountain","school","firefly","book"],culture:["米貢祭、聖貝祭、楠梓仙溪與螢火蟲","river","shellfestival","firefly","peach"]}
+};
+var ASPECT_COLOR={food:"#ffc857",wear:"#b78bff",edu:"#38e0ff",culture:"#ff5da2"};
+var ILLUS_PALETTES=[
+ {sky1:"#062a4a",sky2:"#0b5e7a",glow:"#38e0ff",warm:"#ffc857",soft:"#bfefff",deep:"#04182b"},
+ {sky1:"#2a0a3a",sky2:"#7a1e5e",glow:"#ff5da2",warm:"#ffc857",soft:"#ffd6ea",deep:"#1c0626"},
+ {sky1:"#04302a",sky2:"#0b7a5e",glow:"#3dffb0",warm:"#ffe08a",soft:"#c8ffe8",deep:"#03211c"},
+ {sky1:"#3a1c04",sky2:"#8a4a0b",glow:"#ffc857",warm:"#ff8a5d",soft:"#ffedc2",deep:"#241103"},
+ {sky1:"#101a4a",sky2:"#2f3f9e",glow:"#8fb7ff",warm:"#ffd166",soft:"#dbe7ff",deep:"#090f2e"},
+ {sky1:"#2e0a4a",sky2:"#5e2ea6",glow:"#b78bff",warm:"#7deeff",soft:"#eadcff",deep:"#1a0630"},
+ {sky1:"#04263a",sky2:"#0e7a8a",glow:"#5df2ff",warm:"#ff9e7d",soft:"#d2fbff",deep:"#031824"},
+ {sky1:"#3a0d1e",sky2:"#9e2a4a",glow:"#ff7d9c",warm:"#ffe08a",soft:"#ffe0e8",deep:"#240612"}
+];
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var a=seed||1;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function escA(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function sceneBG(scene,P,seed,uid,layout){
+ var R=rng(seed),s="",i,x,y,w,h;
+ var orbX=[640,150,660][layout],orbY=[86,78,96][layout];
+ s+='<rect width="800" height="450" fill="url(#sky'+uid+')"/>';
+ for(i=0;i<42;i++){x=R()*800;y=R()*240;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(R()*1.8+.6).toFixed(1)+'" fill="#ffffff" opacity="'+(0.25+R()*0.6).toFixed(2)+'"/>';}
+ s+='<circle cx="'+orbX+'" cy="'+orbY+'" r="58" fill="'+P.warm+'" opacity=".18"/><circle cx="'+orbX+'" cy="'+orbY+'" r="34" fill="url(#orb'+uid+')"/><circle cx="'+(orbX-10)+'" cy="'+(orbY-8)+'" r="7" fill="#ffffff" opacity=".35"/>';
+ for(i=0;i<4;i++){x=60+R()*680;y=52+R()*90;s+='<g fill="#ffffff" opacity=".10"><ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="'+(46+R()*40).toFixed(0)+'" ry="13"/><ellipse cx="'+(x+34).toFixed(0)+'" cy="'+(y-9).toFixed(0)+'" rx="34" ry="11"/></g>';}
+ var sea=(scene==="sea"||scene==="coast"||scene==="port"||scene==="harbor"||scene==="lake"||scene==="river");
+ var mount=(scene==="mountain"||scene==="valley");
+ var city=(scene==="city"||scene==="street"||scene==="night"||scene==="market"||scene==="campus"||scene==="industrial");
+ var field=(scene==="farm"||scene==="park");
+ if(mount||sea||field||scene==="village"||scene==="temple"){
+  s+='<path d="M0 300 L110 190 L210 272 L330 158 L450 268 L560 176 L680 276 L800 196 L800 450 L0 450Z" fill="'+P.deep+'" opacity=".55"/>';
+  s+='<path d="M0 340 L140 244 L270 326 L410 222 L540 330 L660 250 L800 336 L800 450 L0 450Z" fill="'+P.deep+'" opacity=".78"/>';
+  for(i=0;i<26;i++){x=R()*800;y=272+R()*92;h=16+R()*22;s+='<path d="M'+x.toFixed(0)+' '+(y-h).toFixed(0)+' L'+(x+8).toFixed(0)+' '+y.toFixed(0)+' L'+(x-8).toFixed(0)+' '+y.toFixed(0)+'Z" fill="'+P.glow+'" opacity=".28"/>';}
+ }
+ if(city){
+  for(i=0;i<15;i++){x=i*56+R()*14;w=34+R()*30;h=90+R()*170;y=356-h;
+   s+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+h.toFixed(0)+'" rx="4" fill="'+P.deep+'" opacity=".82"/>';
+   for(var j=0;j<9;j++){if(R()>.42)s+='<rect x="'+(x+6+R()*(w-14)).toFixed(0)+'" y="'+(y+10+R()*(h-24)).toFixed(0)+'" width="5" height="7" fill="'+P.warm+'" opacity="'+(0.35+R()*0.6).toFixed(2)+'"/>';}
+  }
+  if(scene==="industrial"){s+='<g fill="'+P.deep+'" opacity=".9"><rect x="54" y="196" width="18" height="160"/><rect x="96" y="226" width="14" height="130"/><rect x="676" y="206" width="18" height="150"/></g><g fill="#ffffff" opacity=".16"><circle cx="63" cy="182" r="16"/><circle cx="82" cy="164" r="21"/><circle cx="685" cy="190" r="17"/><circle cx="704" cy="170" r="22"/></g>';}
+ }
+ if(scene==="village"||scene==="temple"||scene==="market"||scene==="night"){
+  for(i=0;i<6;i++){x=18+i*132;y=318+R()*16;s+='<g opacity=".88"><path d="M'+x+' '+y+' L'+(x+52)+' '+(y-34)+' L'+(x+104)+' '+y+'Z" fill="'+P.deep+'"/><rect x="'+(x+12)+'" y="'+y+'" width="80" height="46" fill="'+P.deep+'"/><rect x="'+(x+38)+'" y="'+(y+14)+'" width="26" height="32" fill="'+P.warm+'" opacity=".55"/></g>';}
+  s+='<path d="M-10 118 Q200 176 400 122 T810 118" fill="none" stroke="'+P.warm+'" stroke-width="2" opacity=".55"/>';
+  for(i=0;i<13;i++){x=22+i*63;y=126+Math.sin(i*1.7)*14;s+='<circle cx="'+x+'" cy="'+y.toFixed(0)+'" r="7" fill="'+(i%2?P.glow:P.warm)+'" opacity=".9"/><circle cx="'+x+'" cy="'+y.toFixed(0)+'" r="14" fill="'+(i%2?P.glow:P.warm)+'" opacity=".18"/>';}
+ }
+ if(field){
+  s+='<path d="M0 356 Q200 306 420 348 T800 340 L800 450 L0 450Z" fill="#06351f" opacity=".72"/>';
+  for(i=0;i<7;i++){s+='<path d="M'+(-40+i*30)+' 450 Q400 '+(330+i*16)+' '+(840-i*30)+' 450" fill="none" stroke="'+P.glow+'" stroke-width="2" opacity=".30"/>';}
+  for(i=0;i<18;i++){x=R()*800;y=344+R()*70;s+='<path d="M'+x.toFixed(0)+' '+y.toFixed(0)+' q4 -16 10 -20 M'+x.toFixed(0)+' '+y.toFixed(0)+' q-5 -14 -11 -17" stroke="#3dffb0" stroke-width="2.4" fill="none" opacity=".65"/>';}
+ }
+ if(sea){
+  s+='<rect x="0" y="330" width="800" height="120" fill="url(#water'+uid+')" opacity=".92"/>';
+  for(i=0;i<9;i++){y=344+i*12;s+='<path d="M-20 '+y+' Q60 '+(y-9)+' 140 '+y+' T300 '+y+' T460 '+y+' T620 '+y+' T780 '+y+' T940 '+y+'" fill="none" stroke="'+P.glow+'" stroke-width="2.2" opacity="'+(0.55-i*0.045).toFixed(2)+'"/>';}
+  s+='<g opacity=".85"><path d="M92 322 L150 322 L138 338 L104 338Z" fill="'+P.deep+'"/><path d="M121 322 L121 286 L146 318Z" fill="#ffffff" opacity=".75"/><path d="M650 316 L716 316 L702 332 L664 332Z" fill="'+P.deep+'"/><rect x="678" y="296" width="7" height="22" fill="'+P.deep+'"/></g>';
+ }
+ if(scene==="campus"||scene==="park"){
+  for(i=0;i<10;i++){x=30+i*82+R()*20;y=352;s+='<g><rect x="'+(x-3)+'" y="'+(y-34)+'" width="6" height="36" fill="#2a1a0d"/><circle cx="'+x+'" cy="'+(y-52)+'" r="'+(24+R()*12).toFixed(0)+'" fill="#0b5e3a" opacity=".88"/><circle cx="'+(x-16)+'" cy="'+(y-38)+'" r="17" fill="#0e7a4a" opacity=".8"/></g>';}
+ }
+ s+='<ellipse cx="400" cy="414" rx="330" ry="34" fill="#000000" opacity=".34"/>';
+ s+='<path d="M70 414 Q400 384 730 414" fill="none" stroke="'+P.glow+'" stroke-width="2" opacity=".5"/>';
+ for(i=0;i<20;i++){x=R()*800;y=250+R()*180;s+='<path d="M'+x.toFixed(0)+' '+(y-6).toFixed(0)+' L'+(x+2).toFixed(0)+' '+y.toFixed(0)+' L'+x.toFixed(0)+' '+(y+6).toFixed(0)+' L'+(x-2).toFixed(0)+' '+y.toFixed(0)+'Z" fill="'+P.soft+'" opacity="'+(0.3+R()*0.6).toFixed(2)+'"/>';}
+ return s;
+}
+function steam(x,y,c){return '<g fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M'+(x-26)+' '+y+' q-10 -22 2 -38 q12 -16 2 -34"/><path d="M'+x+' '+(y-4)+' q-10 -24 2 -42 q12 -16 2 -36"/><path d="M'+(x+26)+' '+y+' q-10 -22 2 -38 q12 -16 2 -34"/></g>';}
+function bowlBase(P,inner){
+ return steam(0,-62,P.soft)+'<ellipse cx="0" cy="88" rx="118" ry="18" fill="#000" opacity=".35"/>'
+ +'<path d="M-112 -38 L112 -38 Q104 58 44 82 L-44 82 Q-104 58 -112 -38Z" fill="url(#heroGrad)"/>'
+ +'<path d="M-112 -38 L112 -38 Q108 -8 92 18 L-92 18 Q-108 -8 -112 -38Z" fill="#ffffff" opacity=".14"/>'
+ +'<ellipse cx="0" cy="-38" rx="112" ry="24" fill="#fff7e6"/>'+inner
+ +'<path d="M-84 34 Q0 58 84 34" fill="none" stroke="'+P.warm+'" stroke-width="6" stroke-linecap="round"/>'
+ +'<circle cx="-46" cy="52" r="7" fill="'+P.warm+'"/><circle cx="0" cy="60" r="7" fill="'+P.glow+'"/><circle cx="46" cy="52" r="7" fill="'+P.warm+'"/>'
+ +'<g stroke="#8a4a1f" stroke-width="7" stroke-linecap="round"><path d="M38 -58 L118 -118"/><path d="M58 -50 L136 -100"/></g>';
+}
+function drinkCup(P,color,label){
+ return '<ellipse cx="0" cy="92" rx="86" ry="15" fill="#000" opacity=".35"/><path d="M-58 -72 L58 -72 L44 84 Q0 96 -44 84Z" fill="#ffffff" opacity=".22" stroke="'+P.soft+'" stroke-width="4"/>'
+ +'<path d="M-52 -34 L52 -34 L42 80 Q0 90 -42 80Z" fill="'+color+'"/><ellipse cx="0" cy="-34" rx="52" ry="12" fill="#ffffff" opacity=".55"/>'
+ +'<g fill="#2a1608"><circle cx="-26" cy="62" r="11"/><circle cx="2" cy="72" r="11"/><circle cx="28" cy="58" r="11"/><circle cx="-8" cy="42" r="10"/><circle cx="20" cy="34" r="10"/></g>'
+ +'<path d="M18 -72 L52 -132" stroke="'+P.warm+'" stroke-width="13" stroke-linecap="round"/>'+label
+ +'<path d="M-40 -58 Q-34 10 -30 66" stroke="#ffffff" stroke-width="8" fill="none" opacity=".35" stroke-linecap="round"/>';
+}
+function fruitHero(kind,P){
+ var body="",extra="";
+ var leaf='<path d="M6 -86 Q44 -122 78 -104 Q58 -66 14 -68Z" fill="#22c55e"/><path d="M-4 -88 Q-38 -116 -66 -98 Q-48 -64 -8 -68Z" fill="#16a34a"/><path d="M0 -84 Q4 -104 16 -116" stroke="#7a4a1f" stroke-width="8" fill="none" stroke-linecap="round"/>';
+ if(kind==="pineapple"){
+  body='<ellipse cx="0" cy="18" rx="72" ry="92" fill="url(#goldGrad)"/>';
+  for(var i=-3;i<=3;i++){body+='<path d="M'+(i*22-30)+' -58 Q'+(i*22)+' 18 '+(i*22+30)+' 92" fill="none" stroke="#b45309" stroke-width="4" opacity=".55"/><path d="M'+(i*22+30)+' -58 Q'+(i*22)+' 18 '+(i*22-30)+' 92" fill="none" stroke="#b45309" stroke-width="4" opacity=".45"/>';}
+  body+='<g fill="#16a34a"><path d="M0 -66 L-14 -138 L8 -92 L24 -146 L34 -88 L62 -126 L44 -70Z"/></g>';
+ }else if(kind==="banana"){
+  body='<g fill="url(#goldGrad)" stroke="#b45309" stroke-width="3"><path d="M-18 -92 Q-96 6 -44 96 Q-76 -8 -2 -70Z"/><path d="M6 -98 Q-52 22 8 104 Q-30 0 24 -74Z"/><path d="M30 -92 Q4 28 62 92 Q34 -4 52 -68Z"/></g><rect x="-8" y="-112" width="34" height="24" rx="7" fill="#7a4a1f"/>';
+ }else if(kind==="taro"){
+  body='<path d="M0 -58 Q76 -34 70 38 Q64 104 0 110 Q-64 104 -70 38 Q-76 -34 0 -58Z" fill="#8b6b4a"/><path d="M-58 -8 Q0 18 58 -8 M-62 34 Q0 60 62 34 M-48 74 Q0 96 48 74" fill="none" stroke="#5f4630" stroke-width="6" opacity=".7"/><ellipse cx="58" cy="62" rx="42" ry="34" fill="#e9d5ff" stroke="#a78bfa" stroke-width="5"/><g fill="#7c3aed"><circle cx="44" cy="52" r="4"/><circle cx="66" cy="68" r="4"/><circle cx="56" cy="80" r="3"/></g>'+leaf;
+ }else if(kind==="gourd"||kind==="gourdart"){
+  body='<circle cx="0" cy="-34" r="46" fill="url(#goldGrad)"/><circle cx="0" cy="48" r="68" fill="url(#goldGrad)"/><path d="M-44 18 Q0 40 44 18" fill="none" stroke="#b45309" stroke-width="6"/><path d="M0 -78 Q10 -104 34 -112" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-30 -42 Q0 -58 30 -42 M-42 42 Q0 66 42 42" fill="none" stroke="#92400e" stroke-width="4" opacity=".5"/>'+(kind==="gourdart"?'<circle cx="0" cy="48" r="24" fill="none" stroke="#7c2d12" stroke-width="5"/><path d="M-16 48 L16 48 M0 32 L0 64" stroke="#7c2d12" stroke-width="4"/>':"");
+ }else if(kind==="radish"||kind==="onion"||kind==="chayote"){
+  var col=kind==="radish"?"#f8fafc":(kind==="onion"?"#e9d5ff":"#86efac");
+  body='<path d="M0 -52 Q70 -30 62 34 Q54 88 0 118 Q-54 88 -62 34 Q-70 -30 0 -52Z" fill="'+col+'"/><path d="M-34 -34 Q-20 34 -8 92 M34 -34 Q20 34 8 92" fill="none" stroke="#94a3b8" stroke-width="4" opacity=".55"/><g fill="#22c55e"><path d="M0 -50 Q-8 -104 -40 -122 Q-4 -118 8 -70Z"/><path d="M6 -52 Q22 -108 54 -120 Q30 -82 14 -64Z"/></g>';
+ }else if(kind==="redbean"||kind==="millet"||kind==="egg"){
+  if(kind==="egg"){body='<ellipse cx="-30" cy="22" rx="52" ry="70" fill="#fff7ed"/><ellipse cx="42" cy="34" rx="46" ry="62" fill="#ffedd5"/><circle cx="-30" cy="30" r="24" fill="url(#goldGrad)"/><path d="M-72 78 Q0 104 82 78" stroke="#b45309" stroke-width="7" fill="none"/>';}
+  else{body='<path d="M-96 34 L96 34 Q88 96 34 106 L-34 106 Q-88 96 -96 34Z" fill="url(#heroGrad)"/><ellipse cx="0" cy="34" rx="96" ry="20" fill="#fff7e6"/>';
+   var R=rng(hashStr(kind));for(var j=0;j<42;j++){var a=R()*6.28,r=R()*72;body+='<ellipse cx="'+(Math.cos(a)*r).toFixed(0)+'" cy="'+(34+Math.sin(a)*r*.18).toFixed(0)+'" rx="10" ry="6" fill="'+(kind==="redbean"?"#991b1b":"#f59e0b")+'" transform="rotate('+(R()*180).toFixed(0)+' '+(Math.cos(a)*r).toFixed(0)+' 34)"/>';}
+   body+='<path d="M30 22 Q70 -70 108 -92" stroke="#16a34a" stroke-width="7" fill="none"/><g fill="#f59e0b"><circle cx="74" cy="-48" r="9"/><circle cx="92" cy="-70" r="9"/><circle cx="58" cy="-24" r="8"/></g>';}
+ }else{
+  var cols={peach:["#ffb199","#ff5d73"],plum:["#c084fc","#6d28d9"],guava:["#bbf7d0","#22c55e"],tomato:["#fca5a5","#dc2626"],lychee:["#fda4af","#be123c"],longan:["#d6a35c","#92400e"],jujube:["#bef264","#65a30d"],waxapple:["#fda4af","#e11d48"],melon:["#fef08a","#eab308"],papaya:["#fdba74","#ea580c"]};
+  var c=cols[kind]||cols.peach;
+  if(kind==="waxapple"){body='<path d="M-34 -72 L34 -72 L58 52 Q0 96 -58 52Z" fill="'+c[1]+'"/><path d="M-34 -72 L34 -72 L42 -18 L-42 -18Z" fill="'+c[0]+'" opacity=".75"/><ellipse cx="-20" cy="6" rx="13" ry="42" fill="#ffffff" opacity=".32"/>'+leaf;}
+  else if(kind==="longan"||kind==="lychee"){
+   body='<path d="M0 -96 Q-8 -50 -52 -18 M0 -96 Q10 -48 54 -22 M0 -96 L0 -28" stroke="#7a4a1f" stroke-width="7" fill="none"/>';
+   [[-58,6],[0,34],[58,2],[-28,72],[34,74]].forEach(function(pt){body+='<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="40" fill="'+c[1]+'"/><circle cx="'+(pt[0]-13)+'" cy="'+(pt[1]-14)+'" r="12" fill="'+c[0]+'" opacity=".8"/>';});
+   body+=leaf;
+  }else{
+   body='<circle cx="-8" cy="16" r="82" fill="'+c[1]+'"/><circle cx="42" cy="30" r="64" fill="'+c[0]+'" opacity=".92"/><ellipse cx="-38" cy="-18" rx="24" ry="38" fill="#ffffff" opacity=".34" transform="rotate(-24 -38 -18)"/><path d="M8 -58 Q22 16 8 88" fill="none" stroke="#00000033" stroke-width="6"/>'+leaf;
+   if(kind==="guava"||kind==="melon"){body+='<circle cx="58" cy="66" r="42" fill="#fef9c3" stroke="'+c[1]+'" stroke-width="9"/><g fill="#a16207"><circle cx="44" cy="56" r="4"/><circle cx="66" cy="70" r="4"/><circle cx="54" cy="82" r="4"/></g>';}
+   if(kind==="tomato"){body+='<path d="M-38 -62 L0 -84 L38 -62 L14 -50 L28 -30 L0 -44 L-28 -30 L-14 -50Z" fill="#16a34a"/>';}
+  }
+ }
+ return '<ellipse cx="0" cy="112" rx="104" ry="16" fill="#000" opacity=".35"/>'+body+extra;
+}
+function seaHero(kind,P){
+ if(kind==="squid"){
+  return '<ellipse cx="0" cy="104" rx="92" ry="15" fill="#000" opacity=".35"/><path d="M0 -118 Q58 -54 46 28 L-46 28 Q-58 -54 0 -118Z" fill="#f9a8d4"/><path d="M0 -118 Q30 -60 24 24" fill="none" stroke="#be185d" stroke-width="5" opacity=".5"/><circle cx="-20" cy="-6" r="10" fill="#1e293b"/><circle cx="22" cy="-6" r="10" fill="#1e293b"/><circle cx="-23" cy="-10" r="3.5" fill="#fff"/><circle cx="19" cy="-10" r="3.5" fill="#fff"/><g fill="none" stroke="#ec4899" stroke-width="11" stroke-linecap="round"><path d="M-38 24 Q-58 66 -38 96"/><path d="M-14 28 Q-20 74 -4 102"/><path d="M12 28 Q16 74 34 98"/><path d="M38 24 Q58 60 46 90"/></g><g fill="#fbcfe8"><circle cx="-40" cy="-52" r="6"/><circle cx="30" cy="-70" r="5"/><circle cx="8" cy="-34" r="5"/></g>';
+ }
+ if(kind==="oyster"){
+  return '<ellipse cx="0" cy="96" rx="106" ry="16" fill="#000" opacity=".35"/><path d="M-104 52 Q-96 -34 -22 -58 Q-58 8 -44 58Z" fill="#64748b"/><path d="M104 52 Q96 -34 22 -58 Q58 8 44 58Z" fill="#94a3b8"/><ellipse cx="0" cy="38" rx="76" ry="48" fill="#fef3c7"/><ellipse cx="0" cy="34" rx="52" ry="32" fill="#fde68a"/><circle cx="0" cy="22" r="19" fill="#ffffff"/><circle cx="-6" cy="15" r="6" fill="#e0f2fe"/><path d="M-88 30 Q-52 52 -20 44 M88 30 Q52 52 20 44" stroke="#475569" stroke-width="5" fill="none" opacity=".6"/>';
+ }
+ if(kind==="mulletroe"){
+  return '<ellipse cx="0" cy="100" rx="100" ry="16" fill="#000" opacity=".35"/><g transform="rotate(-18)"><path d="M-34 -96 Q34 -96 30 20 Q26 96 0 108 Q-26 96 -30 20Z" fill="url(#goldGrad)"/><path d="M-18 -80 Q0 0 -8 88 M16 -80 Q6 0 12 84" stroke="#b45309" stroke-width="4" fill="none" opacity=".55"/></g><g transform="translate(52 8) rotate(16) scale(.82)"><path d="M-34 -96 Q34 -96 30 20 Q26 96 0 108 Q-26 96 -30 20Z" fill="#f59e0b"/><path d="M-14 -76 Q0 0 -6 84" stroke="#92400e" stroke-width="4" fill="none" opacity=".55"/></g><path d="M-92 78 Q0 104 92 78" stroke="'+P.glow+'" stroke-width="5" fill="none"/>';
+ }
+ if(kind==="fishball"){
+  var inner='<g fill="#fff7ed" stroke="#d6a35c" stroke-width="3"><circle cx="-52" cy="-48" r="25"/><circle cx="0" cy="-62" r="27"/><circle cx="52" cy="-48" r="25"/><circle cx="-26" cy="-30" r="22"/><circle cx="28" cy="-30" r="22"/></g><g fill="#22c55e"><circle cx="-48" cy="-56" r="4"/><circle cx="4" cy="-70" r="4"/><circle cx="54" cy="-54" r="4"/></g>';
+  return bowlBase(P,inner);
+ }
+ var cols={fish:["#38bdf8","#0369a1"],milkfish:["#e2e8f0","#64748b"],grouper:["#a16207","#713f12"],fishmarket:["#fb923c","#c2410c"]};
+ var c=cols[kind]||cols.fish;
+ var spots=kind==="grouper"?'<g fill="#fef08a"><circle cx="-20" cy="-18" r="8"/><circle cx="22" cy="8" r="7"/><circle cx="52" cy="-26" r="6"/><circle cx="-52" cy="16" r="6"/></g>':"";
+ var extra=kind==="fishmarket"?'<path d="M-112 74 L112 74 L92 108 L-92 108Z" fill="#7a4a1f"/><path d="M-112 74 L112 74" stroke="'+P.warm+'" stroke-width="8"/><g fill="#e2e8f0"><circle cx="-70" cy="88" r="5"/><circle cx="-20" cy="94" r="5"/><circle cx="34" cy="88" r="5"/><circle cx="78" cy="94" r="5"/></g>':"";
+ return '<ellipse cx="0" cy="102" rx="116" ry="15" fill="#000" opacity=".35"/>'
+ +'<path d="M-118 0 Q-58 -72 38 -58 Q104 -46 126 0 Q104 46 38 58 Q-58 72 -118 0Z" fill="'+c[0]+'"/>'
+ +'<path d="M-118 0 L-158 -52 Q-142 0 -158 52Z" fill="'+c[1]+'"/>'
+ +'<path d="M-30 -56 Q6 -96 52 -62 Q10 -44 -30 -56Z" fill="'+c[1]+'"/><path d="M-6 42 Q28 78 62 44 Q24 28 -6 42Z" fill="'+c[1]+'" opacity=".85"/>'
+ +'<path d="M58 -50 Q82 0 58 50" fill="none" stroke="'+c[1]+'" stroke-width="6"/>'
+ +'<g fill="none" stroke="#ffffff" stroke-width="3" opacity=".42"><path d="M-70 -34 Q-46 0 -70 34"/><path d="M-34 -44 Q-10 0 -34 44"/><path d="M2 -48 Q26 0 2 48"/></g>'+spots
+ +'<circle cx="86" cy="-14" r="11" fill="#0f172a"/><circle cx="82" cy="-18" r="4" fill="#fff"/><path d="M104 16 Q116 22 126 12" stroke="#0f172a" stroke-width="5" fill="none" stroke-linecap="round"/>'+extra;
+}
+function foodHero(kind,P){
+ if(["pineapple","banana","taro","gourd","gourdart","radish","onion","chayote","redbean","millet","egg","peach","plum","guava","tomato","lychee","longan","jujube","waxapple","melon"].indexOf(kind)>=0)return fruitHero(kind,P);
+ if(["fish","milkfish","grouper","fishmarket","squid","oyster","mulletroe","fishball"].indexOf(kind)>=0)return seaHero(kind,P);
+ if(kind==="milktea")return drinkCup(P,"#d6a35c",'<circle cx="0" cy="-2" r="24" fill="#ffffff" opacity=".28"/>');
+ if(kind==="papayamilk")return drinkCup(P,"#fb923c",'<path d="M-58 -72 Q-88 -104 -58 -122 Q-34 -98 -44 -72Z" fill="#f97316"/><circle cx="-58" cy="-96" r="7" fill="#431407"/>');
+ if(kind==="coffee")return drinkCup(P,"#5b3418",steam(0,-86,P.soft)+'<path d="M58 -20 Q96 -8 84 28 Q74 56 46 48" fill="none" stroke="#ffffff" stroke-width="9" opacity=".7"/>');
+ if(kind==="tea")return drinkCup(P,"#84cc16",'<path d="M-10 -96 Q24 -128 52 -112 Q36 -78 2 -82Z" fill="#22c55e"/>');
+ if(kind==="honey"||kind==="jar"){
+  return '<ellipse cx="0" cy="102" rx="88" ry="15" fill="#000" opacity=".35"/><path d="M-58 -58 L58 -58 L66 66 Q0 96 -66 66Z" fill="url(#goldGrad)"/><rect x="-64" y="-84" width="128" height="30" rx="12" fill="#92400e"/><path d="M-58 -20 Q0 6 58 -20 L60 30 Q0 56 -60 30Z" fill="#ffffff" opacity=".24"/><circle cx="0" cy="22" r="30" fill="#fff7ed"/><path d="M-16 22 L0 2 L16 22 L0 42Z" fill="#f59e0b"/><path d="M34 -84 Q58 -126 92 -122" stroke="#b45309" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="94" cy="-120" r="14" fill="#fbbf24"/>';
+ }
+ if(kind==="ice"||kind==="icepop"){
+  if(kind==="icepop")return '<ellipse cx="0" cy="106" rx="76" ry="14" fill="#000" opacity=".35"/><rect x="-12" y="34" width="24" height="72" rx="10" fill="#d6a35c"/><path d="M-56 -92 Q0 -122 56 -92 L48 42 Q0 62 -48 42Z" fill="#f9a8d4"/><path d="M-56 -92 Q0 -122 56 -92 L52 -34 Q0 -54 -52 -34Z" fill="#fef3c7"/><path d="M-30 -76 Q-24 0 -28 34" stroke="#ffffff" stroke-width="9" fill="none" opacity=".45" stroke-linecap="round"/><g fill="#be185d"><circle cx="18" cy="-8" r="6"/><circle cx="-8" cy="18" r="5"/></g>';
+  return '<ellipse cx="0" cy="106" rx="92" ry="15" fill="#000" opacity=".35"/><path d="M-62 6 L62 6 L0 112Z" fill="#d6a35c"/><path d="M-44 34 L44 34 M-28 62 L28 62" stroke="#92400e" stroke-width="5"/><circle cx="-38" cy="-24" r="42" fill="#f9a8d4"/><circle cx="38" cy="-24" r="42" fill="#fef3c7"/><circle cx="0" cy="-66" r="46" fill="#a78bfa"/><circle cx="0" cy="-112" r="13" fill="#dc2626"/><path d="M0 -124 Q14 -140 30 -136" stroke="#16a34a" stroke-width="6" fill="none"/>';
+ }
+ if(kind==="bun"){
+  return '<ellipse cx="0" cy="92" rx="112" ry="17" fill="#000" opacity=".35"/><g><circle cx="-52" cy="28" r="56" fill="#fff7ed"/><circle cx="52" cy="28" r="56" fill="#ffedd5"/><circle cx="0" cy="-28" r="62" fill="#ffffff"/><path d="M-24 -66 Q0 -44 24 -66 M-14 -82 Q0 -64 14 -82" stroke="#d6a35c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="0" cy="-38" r="9" fill="#dc2626"/><path d="M-84 58 Q0 86 84 58" stroke="#b45309" stroke-width="6" fill="none"/></g>'+steam(0,-92,P.soft);
+ }
+ if(kind==="chicken"||kind==="duck"){
+  return '<ellipse cx="0" cy="96" rx="104" ry="16" fill="#000" opacity=".35"/><ellipse cx="0" cy="34" rx="92" ry="62" fill="url(#goldGrad)"/><circle cx="62" cy="-22" r="36" fill="#f59e0b"/><path d="M92 -18 L126 -6 L92 8Z" fill="#f97316"/><circle cx="70" cy="-30" r="6" fill="#1e293b"/><path d="M-66 8 Q-112 -28 -96 -66 Q-58 -44 -42 -8Z" fill="#d97706"/><path d="M-30 78 L-38 104 M34 78 L42 104" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><path d="M-44 22 Q0 48 48 18" stroke="#92400e" stroke-width="6" fill="none" opacity=".55"/>';
+ }
+ if(kind==="roastduck"){
+  return '<ellipse cx="0" cy="98" rx="116" ry="17" fill="#000" opacity=".35"/><ellipse cx="0" cy="62" rx="116" ry="30" fill="#e2e8f0"/><ellipse cx="-6" cy="18" rx="88" ry="58" fill="#b45309"/><ellipse cx="-24" cy="-2" rx="52" ry="30" fill="#d97706"/><circle cx="72" cy="-28" r="32" fill="#92400e"/><path d="M98 -24 L134 -12 L98 2Z" fill="#f59e0b"/><circle cx="80" cy="-36" r="6" fill="#fff"/><path d="M-70 34 Q0 66 70 30" stroke="#7c2d12" stroke-width="7" fill="none"/>'+steam(-10,-58,P.soft);
+ }
+ if(kind==="aiyu"){
+  return bowlBase(P,'<g fill="#fde68a" opacity=".92"><path d="M-66 -44 L-22 -58 L-14 -26 L-56 -18Z"/><path d="M-8 -58 L38 -50 L34 -20 L-4 -24Z"/><path d="M44 -48 L78 -34 L58 -16 L36 -26Z"/></g><path d="M64 -72 Q96 -96 112 -78 Q92 -52 68 -56Z" fill="#84cc16"/>');
+ }
+ var inner="";
+ if(kind==="duckbowl")inner='<g><ellipse cx="-42" cy="-46" rx="38" ry="17" fill="#b45309" transform="rotate(-14 -42 -46)"/><ellipse cx="8" cy="-54" rx="40" ry="18" fill="#d97706" transform="rotate(8 8 -54)"/><ellipse cx="54" cy="-42" rx="34" ry="16" fill="#92400e" transform="rotate(18 54 -42)"/><path d="M-70 -34 Q0 -18 70 -34" stroke="#22c55e" stroke-width="7" fill="none"/></g>';
+ else if(kind==="seafood")inner='<g><path d="M-74 -34 Q-40 -78 8 -62 Q-18 -34 -74 -34Z" fill="#fb923c"/><circle cx="-52" cy="-50" r="7" fill="#1e293b"/><path d="M22 -62 Q72 -70 82 -30 Q44 -18 22 -62Z" fill="#f97316"/><circle cx="58" cy="-46" r="7" fill="#1e293b"/><ellipse cx="0" cy="-34" rx="34" ry="17" fill="#fef3c7"/><path d="M-84 -24 Q0 -8 84 -24" stroke="#22c55e" stroke-width="7" fill="none"/></g>';
+ else if(kind==="dumpling")inner='<g fill="#fff7ed" stroke="#d6a35c" stroke-width="3"><path d="M-78 -30 Q-52 -66 -24 -30 Q-52 -16 -78 -30Z"/><path d="M-30 -42 Q0 -80 30 -42 Q0 -26 -30 -42Z"/><path d="M24 -30 Q52 -66 78 -30 Q52 -16 24 -30Z"/></g><g fill="#22c55e"><circle cx="-50" cy="-42" r="4"/><circle cx="0" cy="-56" r="4"/><circle cx="50" cy="-42" r="4"/></g>';
+ else if(kind==="hotpot")inner='<ellipse cx="0" cy="-42" rx="96" ry="20" fill="#991b1b"/><g fill="#fca5a5"><circle cx="-52" cy="-46" r="13"/><circle cx="0" cy="-54" r="15"/><circle cx="52" cy="-44" r="13"/></g><g fill="#22c55e"><circle cx="-26" cy="-38" r="7"/><circle cx="28" cy="-36" r="7"/></g><path d="M-70 -58 Q0 -76 70 -58" stroke="#fbbf24" stroke-width="5" fill="none"/>';
+ else if(kind==="noodle"||kind==="hakkanoodle")inner='<g fill="none" stroke="#fde68a" stroke-width="8" stroke-linecap="round"><path d="M-76 -38 Q-38 -66 0 -40 T76 -42"/><path d="M-66 -28 Q-30 -52 8 -30 T70 -30"/><path d="M-40 -52 Q0 -78 44 -50"/></g><g fill="#22c55e"><circle cx="-48" cy="-48" r="7"/><circle cx="34" cy="-54" r="7"/></g>'+(kind==="hakkanoodle"?'<g fill="#f8fafc"><rect x="-18" y="-62" width="30" height="16" rx="6"/><rect x="28" y="-44" width="26" height="14" rx="6"/></g>':"");
+ else if(kind==="bento")inner='<g><rect x="-82" y="-62" width="164" height="42" rx="12" fill="#fff7ed"/><rect x="-82" y="-62" width="72" height="42" rx="12" fill="#fef3c7"/><ellipse cx="-46" cy="-42" rx="26" ry="13" fill="#b45309"/><circle cx="22" cy="-42" r="15" fill="#f59e0b"/><circle cx="58" cy="-42" r="13" fill="#22c55e"/><path d="M-70 -34 Q-46 -24 -22 -34" stroke="#ffffff" stroke-width="5" fill="none"/></g>';
+ else if(kind==="banquet")inner='<g><ellipse cx="0" cy="-42" rx="92" ry="22" fill="#fef3c7"/><circle cx="-52" cy="-48" r="17" fill="#dc2626"/><circle cx="0" cy="-58" r="20" fill="#f59e0b"/><circle cx="52" cy="-48" r="17" fill="#22c55e"/><path d="M-70 -34 Q0 -18 70 -34" stroke="#b45309" stroke-width="6" fill="none"/></g>';
+ else if(kind==="chickenpot")inner='<ellipse cx="0" cy="-46" rx="72" ry="20" fill="#b45309"/><ellipse cx="-18" cy="-56" rx="40" ry="17" fill="#d97706"/><circle cx="42" cy="-58" r="17" fill="#f59e0b"/><path d="M54 -66 L78 -56 L54 -46Z" fill="#f97316"/><circle cx="46" cy="-62" r="4" fill="#1e293b"/><path d="M-66 -38 Q0 -22 66 -38" stroke="#22c55e" stroke-width="7" fill="none"/>';
+ else if(kind==="vegetarian")inner='<g fill="#22c55e"><ellipse cx="-52" cy="-44" rx="34" ry="18" transform="rotate(-22 -52 -44)"/><ellipse cx="0" cy="-58" rx="38" ry="20"/><ellipse cx="52" cy="-44" rx="34" ry="18" transform="rotate(22 52 -44)"/></g><g fill="#f59e0b"><circle cx="-24" cy="-40" r="9"/><circle cx="26" cy="-42" r="9"/></g>';
+ else if(kind==="indigenousmeal")inner='<g><path d="M-78 -28 Q-40 -72 0 -58 Q40 -72 78 -28 Q0 -8 -78 -28Z" fill="#16a34a"/><ellipse cx="0" cy="-42" rx="52" ry="18" fill="#fef3c7"/><g fill="#f59e0b"><circle cx="-30" cy="-46" r="8"/><circle cx="4" cy="-52" r="8"/><circle cx="34" cy="-44" r="8"/></g></g>';
+ else if(kind==="marketstall"||kind==="nightstall"){
+  return '<ellipse cx="0" cy="104" rx="126" ry="16" fill="#000" opacity=".35"/><path d="M-118 -62 L118 -62 L92 -108 L-92 -108Z" fill="'+(kind==="nightstall"?"#be185d":"#b45309")+'"/><path d="M-118 -62 Q-88 -38 -58 -62 Q-28 -38 2 -62 Q32 -38 62 -62 Q92 -38 118 -62" fill="#fff7ed"/><rect x="-96" y="-48" width="192" height="118" rx="10" fill="#3b2412"/><rect x="-82" y="-32" width="164" height="58" rx="8" fill="#fff7ed" opacity=".92"/><g><circle cx="-52" cy="-8" r="17" fill="#f59e0b"/><circle cx="-12" cy="-14" r="19" fill="#dc2626"/><circle cx="30" cy="-8" r="17" fill="#22c55e"/><circle cx="64" cy="-12" r="14" fill="#f9a8d4"/></g><g fill="'+P.warm+'"><circle cx="-78" cy="-78" r="7"/><circle cx="-38" cy="-88" r="7"/><circle cx="2" cy="-92" r="7"/><circle cx="42" cy="-88" r="7"/><circle cx="80" cy="-78" r="7"/></g>'+steam(0,-34,P.soft);
+ }
+ else inner='<ellipse cx="0" cy="-42" rx="84" ry="19" fill="#fde68a"/><g fill="#f59e0b"><circle cx="-40" cy="-46" r="12"/><circle cx="8" cy="-54" r="14"/><circle cx="48" cy="-44" r="11"/></g>';
+ return bowlBase(P,inner);
+}
+function outfitHero(kind,P){
+ var conf={
+  casualshirt:["#38bdf8","#0369a1","tee"],hiking:["#22c55e","#14532d","vest"],military:["#365314","#1a2e05","military"],
+  factoryuniform:["#2563eb","#172554","vest"],medicaluniform:["#f8fafc","#38bdf8","medical"],fashiondress:["#ec4899","#831843","dress"],
+  suit:["#1e293b","#0f172a","suit"],officeoutfit:["#64748b","#1e293b","suit"],fisher:["#f59e0b","#92400e","rain"],
+  beachoutfit:["#fb923c","#0ea5e9","beach"],safetyuniform:["#f97316","#7c2d12","safety"],pilotuniform:["#1d4ed8","#172554","military"],
+  studentoutfit:["#facc15","#2563eb","tee"],farmer:["#84cc16","#3f6212","farmer"],festivalcostume:["#dc2626","#f59e0b","festival"],
+  blueshirt:["#1e40af","#172554","hakka"],volunteer:["#f8fafc","#94a3b8","volunteer"],workeroutfit:["#475569","#f97316","vest"],
+  songjiangcostume:["#7c2d12","#f59e0b","songjiang"],rukaioutfit:["#111827","#dc2626","indigenous"],bununoutfit:["#111827","#f8fafc","indigenous"],
+  indigenousoutfit:["#7c2d12","#f59e0b","indigenous"],robe:["#7dd3fc","#0369a1","robe"],auctionworker:["#0ea5e9","#facc15","rain"],
+  pondworker:["#14b8a6","#134e4a","rain"],familyoutfit:["#f472b6","#38bdf8","tee"]
+ };
+ var c=conf[kind]||conf.casualshirt;
+ var s='<ellipse cx="0" cy="112" rx="96" ry="15" fill="#000" opacity=".35"/>';
+ s+='<circle cx="0" cy="-78" r="34" fill="#f2c49b"/><path d="M-34 -84 Q-30 -118 0 -118 Q32 -118 34 -82 Q18 -100 0 -98 Q-20 -100 -34 -84Z" fill="#2a1a12"/>';
+ s+='<circle cx="-12" cy="-78" r="4" fill="#1e293b"/><circle cx="12" cy="-78" r="4" fill="#1e293b"/><path d="M-10 -62 Q0 -54 10 -62" stroke="#9a3412" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-22" cy="-66" r="6" fill="#f9a8d4" opacity=".75"/><circle cx="22" cy="-66" r="6" fill="#f9a8d4" opacity=".75"/>';
+ if(c[2]==="dress"){
+  s+='<path d="M-34 -44 L34 -44 L66 82 Q0 104 -66 82Z" fill="'+c[0]+'"/><path d="M-34 -44 Q0 -24 34 -44 L28 -6 Q0 8 -28 -6Z" fill="'+c[1]+'"/><g fill="#ffffff" opacity=".8"><circle cx="-28" cy="34" r="6"/><circle cx="8" cy="52" r="6"/><circle cx="36" cy="26" r="6"/></g>';
+ }else{
+  s+='<path d="M-52 -42 Q0 -58 52 -42 L64 34 L38 42 L34 104 L-34 104 L-38 42 L-64 34Z" fill="'+c[0]+'"/>';
+  s+='<path d="M-52 -42 Q0 -58 52 -42 L56 -8 Q0 -24 -56 -8Z" fill="'+c[1]+'" opacity=".55"/>';
+  s+='<path d="M-64 34 L-92 78 M64 34 L92 78" stroke="#f2c49b" stroke-width="17" stroke-linecap="round"/>';
+  s+='<path d="M-34 104 L-34 72 L34 72 L34 104" fill="'+c[1]+'" opacity=".85"/>';
+ }
+ if(c[2]==="suit"){s+='<path d="M-24 -50 L0 -8 L24 -50 L12 -52 L0 -34 L-12 -52Z" fill="#ffffff"/><path d="M0 -34 L-7 -12 L0 42 L7 -12Z" fill="#be123c"/><rect x="24" y="8" width="22" height="14" rx="3" fill="#ffffff" opacity=".85"/>';}
+ if(c[2]==="military"){s+='<path d="M-38 -104 L38 -104 L30 -122 L-30 -122Z" fill="'+c[1]+'"/><rect x="-40" y="-104" width="80" height="9" fill="#f59e0b"/><g fill="#f59e0b"><rect x="-58" y="-46" width="30" height="10" rx="4"/><rect x="28" y="-46" width="30" height="10" rx="4"/></g><g fill="#facc15"><circle cx="-18" cy="6" r="5"/><circle cx="0" cy="6" r="5"/><circle cx="18" cy="6" r="5"/></g><rect x="-34" y="52" width="68" height="12" fill="#111827"/>';}
+ if(c[2]==="medical"){s+='<path d="M-8 -28 L8 -28 L8 -12 L24 -12 L24 4 L8 4 L8 20 L-8 20 L-8 4 L-24 4 L-24 -12 L-8 -12Z" fill="#dc2626"/><path d="M-30 -44 Q0 -18 30 -44" fill="none" stroke="#0369a1" stroke-width="6"/><circle cx="30" cy="-38" r="9" fill="#0369a1"/>';}
+ if(c[2]==="vest"||c[2]==="safety"){s+='<path d="M-34 -48 L-10 -48 L-14 70 L-38 70Z M34 -48 L10 -48 L14 70 L38 70Z" fill="'+c[1]+'" opacity=".88"/><path d="M-36 8 L36 8 M-36 38 L36 38" stroke="#facc15" stroke-width="9"/>';}
+ if(c[2]==="rain"){s+='<path d="M-42 -96 Q0 -128 42 -96 L54 -84 L-54 -84Z" fill="'+c[0]+'"/><path d="M-54 -84 Q0 -68 54 -84" stroke="'+c[1]+'" stroke-width="7" fill="none"/><rect x="-30" y="18" width="60" height="42" rx="8" fill="'+c[1]+'" opacity=".55"/><path d="M-34 104 L-44 118 L-12 118 L-10 104 M34 104 L44 118 L12 118 L10 104" fill="#111827"/>';}
+ if(c[2]==="beach"){s+='<circle cx="0" cy="8" r="24" fill="#fef08a"/><path d="M-34 52 Q0 70 34 52" stroke="#ffffff" stroke-width="7" fill="none"/><g stroke="#0f172a" stroke-width="6"><circle cx="-14" cy="-78" r="11" fill="#0f172a"/><circle cx="14" cy="-78" r="11" fill="#0f172a"/><path d="M-3 -78 L3 -78"/></g>';}
+ if(c[2]==="farmer"){s+='<ellipse cx="0" cy="-102" rx="58" ry="15" fill="#eab308"/><path d="M-30 -102 Q0 -132 30 -102Z" fill="#facc15"/><path d="M-58 -102 Q0 -88 58 -102" stroke="#a16207" stroke-width="4" fill="none"/><rect x="-28" y="22" width="56" height="40" rx="8" fill="#ffffff" opacity=".28"/>';}
+ if(c[2]==="hakka"){s+='<path d="M-20 -50 L0 -18 L20 -50" fill="none" stroke="#bfdbfe" stroke-width="7"/><g stroke="#bfdbfe" stroke-width="5"><path d="M-18 2 L18 2"/><path d="M-18 26 L18 26"/><path d="M-18 50 L18 50"/></g><g fill="#facc15"><circle cx="0" cy="2" r="5"/><circle cx="0" cy="26" r="5"/><circle cx="0" cy="50" r="5"/></g>';}
+ if(c[2]==="indigenous"){
+  s+='<path d="M-52 -20 L52 -20 L48 16 L-48 16Z" fill="'+c[1]+'"/><g fill="#ffffff"><path d="M-40 0 L-24 -14 L-8 0 L-24 14Z"/><path d="M-6 0 L10 -14 L26 0 L10 14Z"/><path d="M24 0 L38 -12 L48 0 L38 12Z"/></g>';
+  s+='<path d="M-34 44 L34 44" stroke="#facc15" stroke-width="10"/><g fill="#38bdf8"><circle cx="-24" cy="-34" r="6"/><circle cx="0" cy="-38" r="7"/><circle cx="24" cy="-34" r="6"/></g>';
+  if(kind==="rukaioutfit")s+='<g><path d="M34 -108 Q58 -132 72 -112 Q52 -92 36 -96Z" fill="#ffffff"/><circle cx="48" cy="-104" r="6" fill="#facc15"/></g>';
+  if(kind==="bununoutfit")s+='<path d="M-52 -8 L52 -8" stroke="#ffffff" stroke-width="6" stroke-dasharray="10 7"/>';
+ }
+ if(c[2]==="festival"||c[2]==="songjiang"){
+  s+='<path d="M-36 -100 L0 -140 L36 -100Z" fill="'+c[1]+'"/><circle cx="0" cy="-112" r="10" fill="#dc2626"/><path d="M-48 0 L48 0 M-44 36 L44 36" stroke="#facc15" stroke-width="10"/><g fill="#ffffff"><circle cx="-28" cy="18" r="7"/><circle cx="0" cy="18" r="7"/><circle cx="28" cy="18" r="7"/></g>';
+  if(c[2]==="songjiang")s+='<path d="M-30 -92 Q0 -78 30 -92" stroke="#dc2626" stroke-width="7" fill="none"/><circle cx="0" cy="-96" r="7" fill="#111827"/>';
+ }
+ if(c[2]==="volunteer"){s+='<path d="M-16 -44 L16 -44 L12 66 L-12 66Z" fill="#e2e8f0"/><circle cx="0" cy="4" r="17" fill="#38bdf8"/><path d="M-9 4 L-2 12 L11 -6" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>';}
+ if(c[2]==="robe"){s+='<path d="M-30 -50 L0 30 L30 -50" fill="none" stroke="#ffffff" stroke-width="9"/><path d="M-38 44 L38 44" stroke="#0369a1" stroke-width="13"/><circle cx="0" cy="44" r="9" fill="#facc15"/>';}
+ if(c[2]==="tee"){s+='<circle cx="0" cy="12" r="25" fill="#ffffff" opacity=".88"/><path d="M-14 12 Q0 -8 14 12 Q0 28 -14 12Z" fill="'+c[1]+'"/>';}
+ return s;
+}
+function buildingHero(kind,P){
+ var s='<ellipse cx="0" cy="108" rx="128" ry="16" fill="#000" opacity=".35"/>';
+ if(kind==="pagoda"){
+  s+='<rect x="-92" y="72" width="184" height="30" rx="8" fill="#475569"/><path d="M-70 72 L70 72 L54 -66 L-54 -66Z" fill="#f59e0b"/>';
+  for(var i=0;i<4;i++){var y=58-i*34,w=86-i*13;s+='<path d="M'+(-w)+' '+y+' Q0 '+(y-24)+' '+w+' '+y+' L'+(w-18)+' '+(y+13)+' L'+(-w+18)+' '+(y+13)+'Z" fill="#b91c1c"/><rect x="-24" y="'+(y-8)+'" width="48" height="20" rx="5" fill="#fef3c7"/>';}
+  s+='<path d="M0 -92 L14 -66 L-14 -66Z" fill="#facc15"/><circle cx="0" cy="-100" r="10" fill="#facc15"/><path d="M-104 86 Q-60 62 -30 86 M104 86 Q60 62 30 86" stroke="'+P.glow+'" stroke-width="5" fill="none"/>';
+  return s;
+ }
+ if(kind==="lighthouse"){
+  return s+'<path d="M-38 102 L-24 -62 L24 -62 L38 102Z" fill="#f8fafc"/><path d="M-32 34 L32 34 L36 72 L-36 72Z M-27 -28 L27 -28 L29 4 L-29 4Z" fill="#dc2626"/><rect x="-30" y="-92" width="60" height="34" rx="7" fill="#1e293b"/><circle cx="0" cy="-75" r="15" fill="#fde68a"/><path d="M14 -78 L132 -112 L132 -38Z" fill="#fde68a" opacity=".30"/><path d="M-14 -78 L-132 -112 L-132 -38Z" fill="#fde68a" opacity=".20"/><path d="M-38 -92 L0 -118 L38 -92Z" fill="#991b1b"/><rect x="-13" y="62" width="26" height="40" rx="10" fill="#334155"/>';
+ }
+ if(kind==="dome"){
+  return s+'<path d="M-112 88 Q-104 -84 0 -104 Q104 -84 112 88Z" fill="#164e63" opacity=".92"/><path d="M-112 88 Q-60 -70 0 -104 Q60 -70 112 88 M-76 88 Q-44 -44 0 -66 Q44 -44 76 88 M-112 22 Q0 -26 112 22" fill="none" stroke="'+P.glow+'" stroke-width="4" opacity=".8"/><g fill="#facc15"><circle cx="-52" cy="-18" r="8"/><circle cx="0" cy="-52" r="10"/><circle cx="52" cy="-18" r="8"/><circle cx="-26" cy="26" r="7"/><circle cx="30" cy="28" r="7"/></g><rect x="-118" y="84" width="236" height="20" rx="8" fill="#334155"/><path d="M-30 104 L-30 48 Q0 28 30 48 L30 104Z" fill="#fef3c7"/>';
+ }
+ if(kind==="church"){
+  return s+'<rect x="-78" y="-6" width="156" height="108" fill="#e7c9a9"/><path d="M-92 -6 L0 -66 L92 -6Z" fill="#991b1b"/><rect x="-24" y="-112" width="48" height="92" fill="#f3ddbd"/><path d="M-34 -112 L0 -154 L34 -112Z" fill="#7f1d1d"/><path d="M0 -154 L0 -176 M-13 -164 L13 -164" stroke="#facc15" stroke-width="7" stroke-linecap="round"/><path d="M-16 -92 Q0 -108 16 -92 L16 -54 L-16 -54Z" fill="#38bdf8"/><g fill="#38bdf8"><path d="M-58 22 Q-42 4 -26 22 L-26 66 L-58 66Z"/><path d="M26 22 Q42 4 58 22 L58 66 L26 66Z"/></g><path d="M-18 102 L-18 48 Q0 30 18 48 L18 102Z" fill="#5b3418"/>';
+ }
+ if(kind==="castlegate"||kind==="templegate"){
+  return s+'<rect x="-112" y="-34" width="224" height="136" fill="#8a5a3b"/><g fill="#6b4226"><rect x="-112" y="-34" width="224" height="18"/><rect x="-112" y="22" width="224" height="10" opacity=".6"/></g><path d="M-128 -34 L128 -34 L96 -78 L-96 -78Z" fill="#334155"/><path d="M-44 102 L-44 18 Q0 -24 44 18 L44 102Z" fill="#1e293b"/><path d="M-44 102 L-44 18 Q0 -24 44 18 L44 102" fill="none" stroke="#facc15" stroke-width="6"/><g fill="#fde68a"><rect x="-88" y="6" width="26" height="34" rx="5"/><rect x="62" y="6" width="26" height="34" rx="5"/></g>'+(kind==="templegate"?'<g fill="#dc2626"><circle cx="-78" cy="-52" r="13"/><circle cx="78" cy="-52" r="13"/></g>':"");
+ }
+ if(kind==="crane"){
+  return s+'<g stroke="#f59e0b" stroke-width="13" stroke-linecap="round"><path d="M-58 102 L-58 -92"/><path d="M58 102 L58 -92"/><path d="M-118 -92 L132 -92"/><path d="M-58 -92 L58 102 M58 -92 L-58 102" stroke-width="7" opacity=".75"/></g><path d="M74 -92 L74 -28" stroke="#e2e8f0" stroke-width="5"/><rect x="38" y="-28" width="74" height="42" fill="#2563eb"/><path d="M38 -8 L112 -8" stroke="#bfdbfe" stroke-width="5"/><rect x="-118" y="66" width="92" height="38" fill="#dc2626"/><rect x="-104" y="30" width="80" height="36" fill="#0ea5e9"/>';
+ }
+ var roof="#991b1b",wall="#f3ddbd",accent=P.glow;
+ if(kind==="warehouse"){roof="#334155";wall="#b45309";}
+ if(kind==="university"||kind==="universitytrio"||kind==="library"||kind==="school"||kind==="exhibition"||kind==="artcenter"){roof="#0e7490";wall="#e0f2fe";}
+ if(kind==="shipschool"||kind==="militaryacademy"){roof="#1e3a8a";wall="#dbeafe";}
+ if(kind==="sugarfactory"){roof="#7c2d12";wall="#d6a35c";}
+ if(kind==="stonehouse"){roof="#57534e";wall="#a8a29e";}
+ if(kind==="hakkahouse"||kind==="tobaccohouse"){roof="#7c2d12";wall="#e7c9a9";}
+ s+='<rect x="-104" y="-18" width="208" height="120" rx="8" fill="'+wall+'"/>';
+ if(kind==="warehouse")s+='<path d="M-118 -18 L-62 -70 L-6 -18 L50 -70 L118 -18Z" fill="'+roof+'"/><g stroke="#7c2d12" stroke-width="5" opacity=".6"><path d="M-70 -18 L-70 102 M0 -18 L0 102 M70 -18 L70 102"/></g>';
+ else if(kind==="artcenter")s+='<path d="M-122 -18 Q-60 -86 0 -58 Q66 -92 122 -18 Q60 -38 0 -24 Q-62 -40 -122 -18Z" fill="'+roof+'"/>';
+ else if(kind==="exhibition")s+='<path d="M-118 -18 Q0 -96 118 -18Z" fill="#164e63"/><path d="M-88 -34 Q0 -78 88 -34 M-52 -50 Q0 -78 52 -50" fill="none" stroke="'+P.glow+'" stroke-width="4"/>';
+ else if(kind==="temple"||kind==="templehall"||kind==="oldhouse"||kind==="baroquehouse"||kind==="hakkahouse"||kind==="tobaccohouse"||kind==="stonehouse"){
+  s+='<path d="M-126 -14 Q-70 -58 0 -52 Q70 -58 126 -14 Q84 -28 58 -18 L-58 -18 Q-84 -28 -126 -14Z" fill="'+roof+'"/><path d="M-92 -46 Q0 -76 92 -46" fill="none" stroke="#facc15" stroke-width="5" opacity=".8"/>';
+ }else s+='<path d="M-120 -18 L0 -84 L120 -18Z" fill="'+roof+'"/><path d="M-84 -42 L84 -42" stroke="#ffffff" stroke-width="5" opacity=".5"/>';
+ if(kind==="sugarfactory")s+='<rect x="62" y="-126" width="28" height="112" fill="#991b1b"/><ellipse cx="76" cy="-126" rx="22" ry="8" fill="#7f1d1d"/><g fill="#ffffff" opacity=".22"><circle cx="82" cy="-146" r="15"/><circle cx="104" cy="-160" r="19"/></g>';
+ if(kind==="shipschool")s+='<path d="M0 -84 L0 -142 M0 -142 L44 -104 L0 -104Z" fill="#ffffff" stroke="#0369a1" stroke-width="4"/><circle cx="0" cy="-148" r="8" fill="#facc15"/>';
+ if(kind==="school")s+='<circle cx="0" cy="-48" r="22" fill="#ffffff" stroke="#0369a1" stroke-width="6"/><path d="M0 -48 L0 -62 M0 -48 L12 -42" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/><path d="M76 -84 L76 -128 L112 -116 L76 -104Z" fill="#dc2626"/>';
+ if(kind==="university"||kind==="universitytrio"){
+  s+='<g fill="#ffffff"><rect x="-82" y="-8" width="14" height="92"/><rect x="-42" y="-8" width="14" height="92"/><rect x="28" y="-8" width="14" height="92"/><rect x="68" y="-8" width="14" height="92"/></g><circle cx="0" cy="-52" r="17" fill="#facc15"/>';
+  if(kind==="universitytrio")s+='<g opacity=".92"><rect x="-146" y="6" width="62" height="96" fill="#bae6fd"/><path d="M-152 6 L-115 -34 L-78 6Z" fill="#0369a1"/><rect x="84" y="6" width="62" height="96" fill="#bae6fd"/><path d="M78 6 L115 -34 L152 6Z" fill="#0369a1"/></g>';
+ }
+ if(kind==="library")s+='<g><path d="M-44 -70 Q-20 -84 0 -70 Q20 -84 44 -70 L44 -30 Q20 -44 0 -30 Q-20 -44 -44 -30Z" fill="#ffffff" stroke="#0369a1" stroke-width="5"/><path d="M0 -70 L0 -30" stroke="#0369a1" stroke-width="4"/></g>';
+ if(kind==="militaryacademy")s+='<path d="M0 -78 L34 -62 L28 -18 Q0 2 -28 -18 L-34 -62Z" fill="#facc15"/><path d="M0 -66 L0 -16 M-18 -48 L18 -48" stroke="#991b1b" stroke-width="6"/>';
+ if(kind==="baroquehouse")s+='<g fill="#fef3c7"><path d="M-78 8 Q-60 -16 -42 8 L-42 58 L-78 58Z"/><path d="M-20 8 Q0 -18 20 8 L20 58 L-20 58Z"/><path d="M42 8 Q60 -16 78 8 L78 58 L42 58Z"/></g>';
+ if(kind==="stonehouse")s+='<g fill="#78716c" opacity=".75"><circle cx="-70" cy="22" r="17"/><circle cx="-24" cy="44" r="20"/><circle cx="34" cy="20" r="16"/><circle cx="76" cy="52" r="18"/><circle cx="4" cy="78" r="19"/></g>';
+ if(kind==="tobaccohouse")s+='<g stroke="#92400e" stroke-width="6"><path d="M-78 0 L78 0 M-78 34 L78 34"/></g><g fill="#65a30d"><ellipse cx="-52" cy="18" rx="13" ry="22"/><ellipse cx="-16" cy="18" rx="13" ry="22"/><ellipse cx="22" cy="18" rx="13" ry="22"/><ellipse cx="58" cy="18" rx="13" ry="22"/></g>';
+ if(kind==="temple"||kind==="templehall")s+='<g fill="#dc2626"><circle cx="-84" cy="-28" r="15"/><circle cx="84" cy="-28" r="15"/></g><path d="M-84 -43 L-84 -62 M84 -43 L84 -62" stroke="#facc15" stroke-width="5"/><circle cx="0" cy="-64" r="13" fill="#facc15"/>';
+ if(kind!=="baroquehouse"){
+  s+='<g fill="#164e63"><rect x="-82" y="12" width="34" height="42" rx="6"/><rect x="48" y="12" width="34" height="42" rx="6"/></g><g fill="#fde68a" opacity=".85"><rect x="-76" y="18" width="22" height="30" rx="4"/><rect x="54" y="18" width="22" height="30" rx="4"/></g>';
+ }
+ s+='<path d="M-24 102 L-24 34 Q0 14 24 34 L24 102Z" fill="#5b3418"/><circle cx="14" cy="70" r="5" fill="#facc15"/>';
+ s+='<path d="M-128 102 L128 102" stroke="'+accent+'" stroke-width="5" stroke-linecap="round" opacity=".75"/>';
+ return s;
+}
+function objectHero(kind,P){
+ var s='<ellipse cx="0" cy="104" rx="100" ry="15" fill="#000" opacity=".35"/>';
+ switch(kind){
+  case "lantern":return s+'<path d="M0 -118 L0 -76" stroke="#facc15" stroke-width="6"/><ellipse cx="0" cy="-8" rx="64" ry="72" fill="#dc2626"/><path d="M-64 -8 Q0 18 64 -8 M-52 -48 Q0 -24 52 -48 M-52 32 Q0 56 52 32" fill="none" stroke="#facc15" stroke-width="5"/><rect x="-30" y="-84" width="60" height="16" rx="6" fill="#facc15"/><rect x="-30" y="58" width="60" height="16" rx="6" fill="#facc15"/><path d="M0 74 L0 112 M-18 74 L-24 104 M18 74 L24 104" stroke="#facc15" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-8" r="24" fill="#fde68a" opacity=".9"/>';
+  case "book":case "ecobook":case "agriculturebook":
+   return s+'<path d="M0 -72 Q-52 -96 -96 -72 L-96 66 Q-52 42 0 66 Q52 42 96 66 L96 -72 Q52 -96 0 -72Z" fill="#ffffff"/><path d="M0 -72 L0 66" stroke="#94a3b8" stroke-width="5"/><g stroke="#94a3b8" stroke-width="6" stroke-linecap="round"><path d="M-74 -38 L-24 -50"/><path d="M-74 -8 L-24 -20"/><path d="M24 -50 L74 -38"/><path d="M24 -20 L74 -8"/></g>'
+   +(kind==="book"?'<circle cx="0" cy="18" r="24" fill="'+P.glow+'"/><path d="M-12 18 L-3 28 L14 6" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+     :kind==="ecobook"?'<path d="M0 42 Q-42 8 -18 -34 Q28 -28 30 16 Q28 44 0 42Z" fill="#22c55e"/><path d="M-8 34 Q6 0 20 -22" stroke="#14532d" stroke-width="5" fill="none"/>'
+     :'<path d="M0 44 L0 -28 M0 -8 Q-34 -28 -44 -58 Q-12 -54 0 -24 M0 -18 Q34 -38 44 -68 Q12 -64 0 -34" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="0" cy="-36" r="11" fill="#f59e0b"/>');
+  case "music":return s+'<path d="M28 -96 L28 42 M28 -96 Q76 -82 84 -38 Q58 -62 28 -58" fill="none" stroke="'+P.glow+'" stroke-width="13" stroke-linecap="round"/><ellipse cx="4" cy="52" rx="30" ry="22" fill="'+P.warm+'" transform="rotate(-18 4 52)"/><path d="M-58 -52 L-58 62" stroke="'+P.warm+'" stroke-width="11" stroke-linecap="round"/><ellipse cx="-80" cy="70" rx="26" ry="19" fill="'+P.glow+'" transform="rotate(-18 -80 70)"/>';
+  case "boat":case "ferry":
+   return s+'<path d="M-112 38 L112 38 L78 92 L-78 92Z" fill="#0369a1"/><path d="M-112 38 L112 38" stroke="#facc15" stroke-width="9"/>'
+   +(kind==="ferry"?'<rect x="-72" y="-34" width="144" height="72" rx="12" fill="#f8fafc"/><g fill="#38bdf8"><rect x="-56" y="-18" width="24" height="28" rx="5"/><rect x="-18" y="-18" width="24" height="28" rx="5"/><rect x="20" y="-18" width="24" height="28" rx="5"/></g><rect x="-38" y="-72" width="76" height="40" rx="9" fill="#e0f2fe"/><rect x="46" y="-92" width="18" height="44" fill="#334155"/>'
+     :'<path d="M0 38 L0 -104 M0 -104 L66 24 L0 24Z" fill="#ffffff"/><path d="M-8 -84 L-58 24 L-8 24Z" fill="#fde68a"/><path d="M0 -104 L38 -92 L0 -78Z" fill="#dc2626"/>')
+   +'<path d="M-118 104 Q-60 86 0 104 T118 104" fill="none" stroke="'+P.glow+'" stroke-width="6"/>';
+  case "leaf":return s+'<path d="M0 96 Q-92 30 -62 -72 Q38 -104 82 -28 Q66 72 0 96Z" fill="#22c55e"/><path d="M-48 72 Q0 0 58 -58" stroke="#14532d" stroke-width="7" fill="none"/><g stroke="#bbf7d0" stroke-width="4" opacity=".7"><path d="M-22 34 L-52 22"/><path d="M4 2 L-28 -16"/><path d="M30 -30 L2 -48"/></g>';
+  case "flower":return s+'<g fill="#f472b6"><ellipse cx="0" cy="-62" rx="28" ry="48"/><ellipse cx="-56" cy="-20" rx="46" ry="27"/><ellipse cx="56" cy="-20" rx="46" ry="27"/><ellipse cx="-38" cy="42" rx="42" ry="26"/><ellipse cx="38" cy="42" rx="42" ry="26"/></g><circle cx="0" cy="-8" r="30" fill="#facc15"/><path d="M0 22 Q-6 70 -24 104" stroke="#16a34a" stroke-width="9" fill="none"/><path d="M-14 66 Q-58 54 -70 20 Q-30 24 -14 66Z" fill="#22c55e"/>';
+  case "lotus":return s+'<g fill="#f9a8d4"><path d="M0 -96 Q38 -34 0 28 Q-38 -34 0 -96Z"/><path d="M-82 -34 Q-24 -28 -6 30 Q-66 28 -82 -34Z"/><path d="M82 -34 Q24 -28 6 30 Q66 28 82 -34Z"/></g><ellipse cx="0" cy="58" rx="96" ry="30" fill="#16a34a"/><path d="M-96 58 Q0 30 96 58" stroke="#bbf7d0" stroke-width="5" fill="none"/>';
+  case "dragon":return s+'<path d="M-92 62 Q-96 -28 -22 -52 Q54 -76 72 -18 Q86 28 34 44 Q-8 56 -18 22" fill="none" stroke="#16a34a" stroke-width="30" stroke-linecap="round"/><path d="M-92 62 Q-96 -28 -22 -52 Q54 -76 72 -18" fill="none" stroke="#facc15" stroke-width="8" stroke-dasharray="16 14"/><circle cx="78" cy="-34" r="34" fill="#22c55e"/><path d="M58 -62 L42 -96 M88 -64 L92 -100" stroke="#facc15" stroke-width="9" stroke-linecap="round"/><circle cx="88" cy="-42" r="7" fill="#111827"/><path d="M102 -22 Q124 -14 104 -2" stroke="#dc2626" stroke-width="8" fill="none"/><g fill="#facc15"><path d="M-92 62 L-122 34 L-76 30Z"/><path d="M-34 52 L-44 88 L-8 62Z"/></g>';
+  case "anchor":return s+'<circle cx="0" cy="-82" r="22" fill="none" stroke="#e2e8f0" stroke-width="13"/><path d="M0 -60 L0 82 M-58 -34 L58 -34" stroke="#e2e8f0" stroke-width="15" stroke-linecap="round"/><path d="M-84 28 Q-78 88 0 92 Q78 88 84 28" fill="none" stroke="#e2e8f0" stroke-width="15"/><path d="M-84 28 L-108 62 L-58 58Z M84 28 L108 62 L58 58Z" fill="#e2e8f0"/>';
+  case "chip":return s+'<rect x="-66" y="-66" width="132" height="132" rx="18" fill="#0f2a4a" stroke="'+P.glow+'" stroke-width="6"/><rect x="-34" y="-34" width="68" height="68" rx="10" fill="none" stroke="'+P.warm+'" stroke-width="6"/><g stroke="'+P.glow+'" stroke-width="9" stroke-linecap="round"><path d="M-44 -66 L-44 -98 M0 -66 L0 -98 M44 -66 L44 -98 M-44 66 L-44 98 M0 66 L0 98 M44 66 L44 98 M-66 -44 L-98 -44 M-66 0 L-98 0 M-66 44 L-98 44 M66 -44 L98 -44 M66 0 L98 0 M66 44 L98 44"/></g><circle cx="0" cy="0" r="13" fill="'+P.warm+'"/>';
+  case "globe":case "language":return s+'<circle cx="0" cy="-6" r="84" fill="#0ea5e9"/><path d="M-62 -52 Q-18 -78 18 -48 Q-8 -20 -48 -26 Q-76 -30 -62 -52Z M22 22 Q66 2 78 38 Q44 74 8 52 Q-2 34 22 22Z M-70 34 Q-34 22 -18 52 Q-52 76 -70 34Z" fill="#22c55e"/><path d="M-84 -6 L84 -6 M0 -90 Q42 -6 0 78 M0 -90 Q-42 -6 0 78" fill="none" stroke="#e0f2fe" stroke-width="4" opacity=".75"/><path d="M-52 96 L52 96" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>'+(kind==="language"?'<g fill="#ffffff"><rect x="-118" y="-104" width="66" height="44" rx="14"/><rect x="52" y="-118" width="66" height="44" rx="14"/></g><g fill="#0369a1"><circle cx="-100" cy="-82" r="6"/><circle cx="-84" cy="-82" r="6"/><circle cx="-68" cy="-82" r="6"/><circle cx="70" cy="-96" r="6"/><circle cx="86" cy="-96" r="6"/><circle cx="102" cy="-96" r="6"/></g>':"");
+  case "train":return s+'<rect x="-104" y="-58" width="208" height="112" rx="26" fill="#e2e8f0"/><rect x="-104" y="-58" width="208" height="42" rx="20" fill="#0ea5e9"/><g fill="#164e63"><rect x="-82" y="-44" width="42" height="28" rx="6"/><rect x="-24" y="-44" width="42" height="28" rx="6"/><rect x="34" y="-44" width="42" height="28" rx="6"/></g><circle cx="-58" cy="28" r="15" fill="#facc15"/><circle cx="58" cy="28" r="15" fill="#facc15"/><path d="M-104 54 L104 54" stroke="#dc2626" stroke-width="10"/><path d="M-70 74 L-96 108 M70 74 L96 108 M-110 108 L110 108" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>';
+  case "briefcase":return s+'<rect x="-102" y="-42" width="204" height="132" rx="20" fill="#7c2d12"/><rect x="-102" y="-42" width="204" height="42" rx="20" fill="#9a3412"/><path d="M-38 -42 L-38 -78 Q0 -96 38 -78 L38 -42" fill="none" stroke="#5b3418" stroke-width="15"/><rect x="-26" y="-16" width="52" height="38" rx="9" fill="#facc15"/><path d="M-102 34 L102 34" stroke="#431407" stroke-width="7" opacity=".55"/>';
+  case "glasses":case "sunglasses":return s+'<g fill="#0f172a" stroke="'+P.glow+'" stroke-width="6"><rect x="-104" y="-42" width="82" height="66" rx="24"/><rect x="22" y="-42" width="82" height="66" rx="24"/></g><path d="M-22 -26 Q0 -42 22 -26 M-104 -30 L-132 -58 M104 -30 L132 -58" stroke="'+P.glow+'" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-84 -28 L-48 10 M42 -28 L78 10" stroke="#ffffff" stroke-width="8" opacity=".35" stroke-linecap="round"/>';
+  case "umbrella":return s+'<path d="M-122 6 Q-104 -104 0 -116 Q104 -104 122 6 Q92 -18 62 6 Q32 -18 0 6 Q-32 -18 -62 6 Q-92 -18 -122 6Z" fill="#dc2626"/><path d="M0 -116 L0 6 M-62 -88 Q-40 -36 -62 6 M62 -88 Q40 -36 62 6" fill="none" stroke="#facc15" stroke-width="5" opacity=".85"/><g fill="#fde68a"><circle cx="-62" cy="-62" r="9"/><circle cx="0" cy="-78" r="10"/><circle cx="62" cy="-62" r="9"/><circle cx="-28" cy="-34" r="7"/><circle cx="30" cy="-34" r="7"/></g><path d="M0 6 L0 78 Q0 108 34 100" fill="none" stroke="#7a4a1f" stroke-width="11" stroke-linecap="round"/>';
+  case "plane":return s+'<path d="M-118 42 Q-40 -8 72 -28 Q126 -36 122 -8 Q118 22 48 34 L-72 62Z" fill="#e2e8f0"/><path d="M-18 8 L-62 78 L-6 72 L38 22Z" fill="#0ea5e9"/><path d="M-96 34 L-126 -28 L-82 -18 L-58 22Z" fill="#0369a1"/><g fill="#164e63"><circle cx="-28" cy="8" r="7"/><circle cx="2" cy="2" r="7"/><circle cx="32" cy="-4" r="7"/><circle cx="62" cy="-10" r="7"/></g><path d="M-126 78 Q-40 58 70 78" stroke="'+P.glow+'" stroke-width="6" fill="none" stroke-dasharray="14 12"/>';
+  case "helmet":return s+'<path d="M-88 42 Q-88 -72 0 -82 Q88 -72 88 42Z" fill="#facc15"/><path d="M-88 42 L88 42 L98 68 L-98 68Z" fill="#eab308"/><rect x="-18" y="-92" width="36" height="96" rx="14" fill="#f59e0b"/><path d="M-58 -42 Q-34 -66 0 -70" stroke="#ffffff" stroke-width="10" fill="none" opacity=".55" stroke-linecap="round"/>';
+  case "hat":return s+'<ellipse cx="0" cy="34" rx="122" ry="30" fill="#eab308"/><path d="M-62 30 Q-48 -72 0 -80 Q48 -72 62 30Z" fill="#facc15"/><path d="M-62 12 Q0 34 62 12 L62 32 Q0 54 -62 32Z" fill="#b45309"/><path d="M-122 34 Q0 66 122 34" stroke="#a16207" stroke-width="5" fill="none"/>';
+  case "drum":return s+'<ellipse cx="0" cy="-42" rx="88" ry="30" fill="#fff7ed"/><path d="M-88 -42 L-76 72 Q0 100 76 72 L88 -42 Q0 -12 -88 -42Z" fill="#dc2626"/><path d="M-82 -6 L82 -6 M-78 38 L78 38" stroke="#facc15" stroke-width="8"/><g stroke="#facc15" stroke-width="6"><path d="M-70 -34 L-34 62 M-34 -22 L0 72 M34 -22 L0 72 M70 -34 L34 62"/></g><path d="M-54 -62 L-96 -112 M54 -62 L96 -112" stroke="#d6a35c" stroke-width="11" stroke-linecap="round"/><circle cx="-100" cy="-116" r="13" fill="#f59e0b"/><circle cx="100" cy="-116" r="13" fill="#f59e0b"/>';
+  case "house":return buildingHero("oldhouse",P);
+  case "bag":case "shoppingbag":case "backpack":
+   if(kind==="backpack")return s+'<path d="M-58 92 L-58 -34 Q-58 -92 0 -92 Q58 -92 58 -34 L58 92Z" fill="#2563eb"/><rect x="-40" y="6" width="80" height="62" rx="16" fill="#38bdf8"/><path d="M-58 -34 Q0 -58 58 -34" fill="none" stroke="#172554" stroke-width="12"/><rect x="-24" y="-112" width="48" height="28" rx="13" fill="none" stroke="#172554" stroke-width="10"/><circle cx="0" cy="36" r="17" fill="#facc15"/>';
+   return s+'<path d="M-74 -34 L74 -34 L88 96 L-88 96Z" fill="'+(kind==="shoppingbag"?"#ec4899":"#d6a35c")+'"/><path d="M-38 -34 Q-38 -88 0 -88 Q38 -88 38 -34" fill="none" stroke="#5b3418" stroke-width="13"/><circle cx="0" cy="28" r="30" fill="#ffffff" opacity=".88"/><path d="M-16 28 Q0 2 16 28 Q0 50 -16 28Z" fill="'+P.glow+'"/>';
+  case "moon":return s+'<path d="M48 -104 Q-58 -72 -58 8 Q-58 92 52 108 Q-6 62 -6 2 Q-6 -62 48 -104Z" fill="#fde68a"/><g fill="#ffffff"><path d="M72 -72 L80 -48 L104 -40 L80 -32 L72 -8 L64 -32 L40 -40 L64 -48Z"/><circle cx="58" cy="52" r="7"/><circle cx="92" cy="18" r="5"/></g>';
+  case "bus":case "schoolbus":return s+'<rect x="-112" y="-72" width="224" height="128" rx="26" fill="#facc15"/><rect x="-112" y="-72" width="224" height="54" rx="24" fill="#164e63"/><g fill="#bae6fd"><rect x="-92" y="-58" width="38" height="34" rx="6"/><rect x="-40" y="-58" width="38" height="34" rx="6"/><rect x="12" y="-58" width="38" height="34" rx="6"/><rect x="64" y="-58" width="32" height="34" rx="6"/></g><circle cx="-66" cy="66" r="24" fill="#1e293b"/><circle cx="66" cy="66" r="24" fill="#1e293b"/><circle cx="-66" cy="66" r="10" fill="#e2e8f0"/><circle cx="66" cy="66" r="10" fill="#e2e8f0"/><path d="M-112 24 L112 24" stroke="#b45309" stroke-width="9"/>';
+  case "bird":case "spoonbill":case "wetlandbird":
+   return s+'<ellipse cx="-8" cy="8" rx="76" ry="48" fill="#f8fafc"/><path d="M-52 -8 Q6 -62 58 -18 Q8 18 -52 -8Z" fill="#e2e8f0"/><circle cx="70" cy="-42" r="30" fill="#ffffff"/><path d="M94 -42 L150 -26 L96 -12Z" fill="#111827"/>'
+   +(kind==="spoonbill"?'<ellipse cx="142" cy="-25" rx="24" ry="13" fill="#111827"/>':"")
+   +'<circle cx="78" cy="-50" r="6" fill="#111827"/><path d="M-76 2 L-126 -28 L-112 30Z" fill="#cbd5e1"/><path d="M-12 52 L-18 104 M26 50 L34 104" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><path d="M-96 104 Q0 86 96 104" stroke="'+P.glow+'" stroke-width="6" fill="none"/>';
+  case "reed":return s+'<g stroke="#16a34a" stroke-width="9" stroke-linecap="round"><path d="M-62 104 Q-72 0 -52 -96"/><path d="M-18 104 Q-14 -10 2 -112"/><path d="M30 104 Q38 0 62 -88"/><path d="M70 104 Q66 22 88 -54"/></g><g fill="#92400e"><ellipse cx="-52" cy="-96" rx="13" ry="34"/><ellipse cx="2" cy="-112" rx="13" ry="36"/><ellipse cx="62" cy="-88" rx="12" ry="30"/></g><path d="M-104 104 Q0 84 104 104" stroke="'+P.glow+'" stroke-width="6" fill="none"/>';
+  case "sun":return s+'<g stroke="#f59e0b" stroke-width="13" stroke-linecap="round"><path d="M0 -118 L0 -86 M0 86 L0 118 M-118 0 L-86 0 M86 0 L118 0 M-84 -84 L-62 -62 M62 62 L84 84 M84 -84 L62 -62 M-62 62 L-84 84"/></g><circle cx="0" cy="0" r="68" fill="url(#goldGrad)"/><circle cx="-22" cy="-12" r="7" fill="#92400e"/><circle cx="22" cy="-12" r="7" fill="#92400e"/><path d="M-24 22 Q0 42 24 22" stroke="#92400e" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  case "wave":return s+'<path d="M-122 44 Q-70 -62 22 -72 Q104 -80 96 8 Q90 58 34 52 Q-8 46 2 6 Q10 -24 44 -18" fill="none" stroke="#0ea5e9" stroke-width="30" stroke-linecap="round"/><path d="M-122 78 Q-60 52 0 78 T122 78" fill="none" stroke="'+P.glow+'" stroke-width="10" stroke-linecap="round"/><g fill="#ffffff"><circle cx="78" cy="-52" r="10"/><circle cx="104" cy="-24" r="8"/><circle cx="52" cy="-76" r="7"/></g>';
+  case "boot":return s+'<path d="M-58 -96 L28 -96 L28 34 L86 58 Q104 68 96 96 L-58 96Z" fill="#111827"/><path d="M-58 -96 L28 -96 L28 -58 L-58 -58Z" fill="#facc15"/><path d="M-58 96 L96 96" stroke="#f59e0b" stroke-width="12"/><path d="M-34 -34 Q-28 20 -34 72" stroke="#ffffff" stroke-width="8" opacity=".3" fill="none"/>';
+  case "flag":return s+'<path d="M-58 -118 L-58 112" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/><path d="M-58 -112 Q6 -132 78 -104 Q10 -78 -58 -62Z" fill="#dc2626"/><circle cx="4" cy="-96" r="17" fill="#ffffff"/><path d="M-58 112 L58 112" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>';
+  case "factory":return s+'<rect x="-104" y="-6" width="208" height="104" fill="#475569"/><path d="M-104 -6 L-52 -52 L0 -6 L52 -52 L104 -6Z" fill="#334155"/><rect x="58" y="-116" width="30" height="112" fill="#991b1b"/><g fill="#ffffff" opacity=".24"><circle cx="78" cy="-132" r="17"/><circle cx="104" cy="-148" r="22"/></g><g fill="#fde68a"><rect x="-78" y="24" width="34" height="34" rx="5"/><rect x="-24" y="24" width="34" height="34" rx="5"/><rect x="30" y="24" width="34" height="34" rx="5"/></g>';
+  case "bridge":return s+'<path d="M-128 52 Q0 -72 128 52" fill="none" stroke="#b45309" stroke-width="18"/><path d="M-128 52 L128 52" stroke="#7c2d12" stroke-width="12"/><g stroke="#d6a35c" stroke-width="8"><path d="M-84 16 L-84 52 M-42 -12 L-42 52 M0 -24 L0 52 M42 -12 L42 52 M84 16 L84 52"/></g><path d="M-128 92 Q-64 70 0 92 T128 92" fill="none" stroke="'+P.glow+'" stroke-width="7"/>';
+  case "bamboo":return s+'<g><rect x="-66" y="-112" width="30" height="216" rx="14" fill="#22c55e"/><rect x="-12" y="-128" width="32" height="232" rx="15" fill="#16a34a"/><rect x="44" y="-104" width="28" height="208" rx="13" fill="#4ade80"/></g><g stroke="#14532d" stroke-width="6"><path d="M-66 -48 L-36 -48 M-66 28 L-36 28 M-12 -58 L20 -58 M-12 22 L20 22 M44 -36 L72 -36 M44 36 L72 36"/></g><g fill="#22c55e"><path d="M4 -112 Q-52 -142 -84 -116 Q-42 -88 4 -96Z"/><path d="M12 -96 Q62 -132 96 -104 Q52 -76 12 -82Z"/></g>';
+  case "cat":return s+'<circle cx="0" cy="6" r="74" fill="#f59e0b"/><path d="M-58 -42 L-74 -104 L-18 -72Z M58 -42 L74 -104 L18 -72Z" fill="#f59e0b"/><path d="M-56 -58 L-62 -88 L-34 -68Z M56 -58 L62 -88 L34 -68Z" fill="#f9a8d4"/><circle cx="-26" cy="-4" r="8" fill="#111827"/><circle cx="26" cy="-4" r="8" fill="#111827"/><path d="M-8 22 Q0 30 8 22 M0 16 L0 24" stroke="#9a3412" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M-52 18 L-96 8 M-52 32 L-94 38 M52 18 L96 8 M52 32 L94 38"/></g><path d="M-36 -58 Q0 -72 36 -58" stroke="#b45309" stroke-width="8" fill="none"/>';
+  case "firefly":return s+'<g fill="#fde68a"><circle cx="-64" cy="-52" r="13"/><circle cx="18" cy="-84" r="16"/><circle cx="72" cy="-18" r="12"/><circle cx="-28" cy="28" r="15"/><circle cx="52" cy="58" r="11"/><circle cx="-84" cy="54" r="10"/></g><g fill="#fde68a" opacity=".22"><circle cx="-64" cy="-52" r="30"/><circle cx="18" cy="-84" r="38"/><circle cx="72" cy="-18" r="28"/><circle cx="-28" cy="28" r="34"/></g><path d="M-104 96 Q0 66 104 96" stroke="#16a34a" stroke-width="9" fill="none"/>';
+  case "shell":case "shellfestival":
+   return s+'<path d="M0 82 L-96 -34 Q0 -104 96 -34Z" fill="#fde68a"/><g stroke="#d97706" stroke-width="6" fill="none"><path d="M0 82 L-64 -58 M0 82 L-22 -78 M0 82 L22 -78 M0 82 L64 -58"/></g><path d="M-96 -34 Q-64 -6 -32 -34 Q0 -6 32 -34 Q64 -6 96 -34" fill="none" stroke="#b45309" stroke-width="8"/><circle cx="0" cy="34" r="24" fill="#ffffff"/><circle cx="-7" cy="26" r="7" fill="#bae6fd"/>'
+   +(kind==="shellfestival"?'<g fill="#f59e0b"><circle cx="-88" cy="-86" r="10"/><circle cx="88" cy="-86" r="10"/><circle cx="0" cy="-112" r="11"/></g>':"");
+  case "lily":return s+'<g fill="#ffffff"><ellipse cx="0" cy="-58" rx="24" ry="54"/><ellipse cx="-52" cy="-24" rx="48" ry="23" transform="rotate(-28 -52 -24)"/><ellipse cx="52" cy="-24" rx="48" ry="23" transform="rotate(28 52 -24)"/><ellipse cx="-34" cy="34" rx="44" ry="22" transform="rotate(24 -34 34)"/><ellipse cx="34" cy="34" rx="44" ry="22" transform="rotate(-24 34 34)"/></g><circle cx="0" cy="-6" r="22" fill="#facc15"/><path d="M0 16 Q-4 66 -20 104" stroke="#16a34a" stroke-width="9" fill="none"/>';
+  case "star":return s+'<path d="M0 -112 L28 -38 L106 -34 L44 16 L64 92 L0 48 L-64 92 L-44 16 L-106 -34 L-28 -38Z" fill="url(#goldGrad)"/><circle cx="-18" cy="-18" r="9" fill="#92400e"/><circle cx="20" cy="-18" r="9" fill="#92400e"/><path d="M-20 18 Q0 36 20 18" stroke="#92400e" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  case "heart":return s+'<path d="M0 92 Q-112 18 -88 -52 Q-70 -104 -18 -88 Q0 -80 0 -58 Q0 -80 20 -88 Q72 -104 88 -50 Q110 20 0 92Z" fill="#ec4899"/><path d="M-58 -58 Q-38 -78 -16 -66" stroke="#ffffff" stroke-width="10" fill="none" opacity=".55" stroke-linecap="round"/>';
+  case "pencil":return s+'<g transform="rotate(28)"><rect x="-24" y="-96" width="48" height="150" fill="#facc15"/><path d="M-24 54 L0 112 L24 54Z" fill="#fde68a"/><path d="M-9 88 L0 112 L9 88Z" fill="#111827"/><rect x="-24" y="-116" width="48" height="24" rx="8" fill="#f9a8d4"/></g>';
+  case "paint":return s+'<path d="M-84 62 Q-104 -52 0 -84 Q104 -62 88 28 Q78 82 24 66 Q-16 54 -8 18 Q0 -16 -38 -8 Q-72 0 -84 62Z" fill="#f8fafc"/><g><circle cx="-48" cy="-38" r="17" fill="#dc2626"/><circle cx="2" cy="-58" r="17" fill="#f59e0b"/><circle cx="50" cy="-34" r="17" fill="#0ea5e9"/><circle cx="54" cy="18" r="15" fill="#22c55e"/><circle cx="-58" cy="22" r="14" fill="#a855f7"/></g><path d="M52 58 L112 -58" stroke="#7a4a1f" stroke-width="13" stroke-linecap="round"/><path d="M112 -58 L128 -92 L92 -76Z" fill="#38bdf8"/>';
+  case "atom":return s+'<circle cx="0" cy="0" r="20" fill="'+P.warm+'"/><g fill="none" stroke="'+P.glow+'" stroke-width="7"><ellipse cx="0" cy="0" rx="108" ry="42"/><ellipse cx="0" cy="0" rx="108" ry="42" transform="rotate(60)"/><ellipse cx="0" cy="0" rx="108" ry="42" transform="rotate(120)"/></g><g fill="#ffffff"><circle cx="108" cy="0" r="11"/><circle cx="-54" cy="94" r="11"/><circle cx="-54" cy="-94" r="11"/></g>';
+  case "medical":return s+'<rect x="-78" y="-92" width="156" height="184" rx="24" fill="#ffffff"/><path d="M-18 -58 L18 -58 L18 -22 L54 -22 L54 14 L18 14 L18 50 L-18 50 L-18 14 L-54 14 L-54 -22 L-18 -22Z" fill="#dc2626"/><path d="M-58 72 L58 72" stroke="#bae6fd" stroke-width="10" stroke-linecap="round"/>';
+  case "chefhat":return s+'<g fill="#ffffff"><circle cx="-48" cy="-34" r="44"/><circle cx="0" cy="-58" r="52"/><circle cx="50" cy="-34" r="44"/><rect x="-72" y="-22" width="144" height="76" rx="14"/></g><rect x="-76" y="48" width="152" height="38" rx="12" fill="#e2e8f0"/><path d="M-42 66 L42 66" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>';
+  case "gear":return s+'<g fill="#94a3b8">'+[0,45,90,135,180,225,270,315].map(function(a){return '<rect x="-17" y="-116" width="34" height="48" rx="9" transform="rotate('+a+')"/>';}).join("")+'</g><circle cx="0" cy="0" r="78" fill="#cbd5e1"/><circle cx="0" cy="0" r="38" fill="#164e63"/><circle cx="0" cy="0" r="38" fill="none" stroke="'+P.glow+'" stroke-width="7"/>';
+  case "screw":return s+'<g transform="rotate(32)"><rect x="-18" y="-34" width="36" height="132" fill="#cbd5e1"/><path d="M-18 98 L0 132 L18 98Z" fill="#94a3b8"/><g stroke="#64748b" stroke-width="7"><path d="M-18 -8 L18 8 M-18 24 L18 40 M-18 56 L18 72"/></g><rect x="-46" y="-78" width="92" height="44" rx="12" fill="#94a3b8"/><path d="M-30 -56 L30 -56 M0 -72 L0 -40" stroke="#334155" stroke-width="9" stroke-linecap="round"/></g>';
+  case "wing":return s+'<path d="M-104 62 Q-70 -72 96 -104 Q62 -18 -18 22 Q72 8 104 -34 Q78 62 -30 78 Q-78 84 -104 62Z" fill="#e0f2fe"/><path d="M-84 48 Q0 -22 76 -78 M-52 62 Q22 8 84 -28" fill="none" stroke="#38bdf8" stroke-width="6" opacity=".7"/>';
+  case "puppet":return s+'<rect x="-104" y="-96" width="208" height="176" rx="14" fill="#451a03"/><rect x="-86" y="-78" width="172" height="140" fill="#fef3c7"/><circle cx="0" cy="-28" r="38" fill="#f2c49b"/><path d="M-40 -52 Q0 -92 40 -52 L30 -34 Q0 -52 -30 -34Z" fill="#111827"/><circle cx="-14" cy="-30" r="5" fill="#111827"/><circle cx="14" cy="-30" r="5" fill="#111827"/><path d="M-14 -8 Q0 4 14 -8" stroke="#be123c" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-44 62 Q0 18 44 62 L34 84 L-34 84Z" fill="#dc2626"/><path d="M-44 44 L-82 10 M44 44 L82 10" stroke="#f2c49b" stroke-width="13" stroke-linecap="round"/><path d="M-104 -96 L104 -96" stroke="#facc15" stroke-width="10"/>';
+  case "salt":case "saltfield":return s+'<path d="M-126 72 L126 72 L88 104 L-88 104Z" fill="#164e63"/><g fill="#ffffff"><path d="M-86 72 L-42 -28 L4 72Z"/><path d="M-18 72 L34 -52 L86 72Z"/><path d="M42 72 L82 -12 L118 72Z"/></g><path d="M-42 -28 L-42 72 M34 -52 L34 72" stroke="#bae6fd" stroke-width="5"/><circle cx="88" cy="-82" r="28" fill="url(#goldGrad)"/>';
+  case "road":return s+'<path d="M-34 112 L-10 -112 L34 -112 L96 112Z" fill="#334155"/><path d="M8 92 L14 48 M18 18 L22 -28 M26 -58 L29 -92" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/><path d="M-34 112 L-10 -112 M96 112 L34 -112" stroke="#e2e8f0" stroke-width="7"/><g fill="#16a34a"><circle cx="-78" cy="-62" r="34"/><circle cx="104" cy="-78" r="30"/></g>';
+  case "bow":return s+'<path d="M-62 -112 Q72 0 -62 112" fill="none" stroke="#92400e" stroke-width="13" stroke-linecap="round"/><path d="M-62 -112 L-62 112" stroke="#e2e8f0" stroke-width="5"/><path d="M-62 0 L104 0" stroke="#d6a35c" stroke-width="9" stroke-linecap="round"/><path d="M104 0 L72 -18 L80 0 L72 18Z" fill="#e2e8f0"/><path d="M-62 0 L-96 -22 L-88 0 L-96 22Z" fill="#dc2626"/>';
+  case "bead":return s+'<g>'+[0,40,80,120,160,200,240,280,320].map(function(a,i){var r=72,x=Math.cos(a*Math.PI/180)*r,y=Math.sin(a*Math.PI/180)*r;var cols=["#38bdf8","#facc15","#dc2626","#22c55e","#a855f7"];return '<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="24" fill="'+cols[i%5]+'"/><circle cx="'+(x-7).toFixed(0)+'" cy="'+(y-8).toFixed(0)+'" r="7" fill="#ffffff" opacity=".65"/>';}).join("")+'</g><circle cx="0" cy="0" r="30" fill="#fff7ed"/><path d="M-14 0 L0 -16 L14 0 L0 16Z" fill="#dc2626"/>';
+  case "pattern":return s+'<rect x="-96" y="-84" width="192" height="168" rx="16" fill="#111827"/><g fill="#f8fafc"><path d="M-72 -36 L-36 -72 L0 -36 L-36 0Z"/><path d="M0 -36 L36 -72 L72 -36 L36 0Z"/><path d="M-72 36 L-36 0 L0 36 L-36 72Z"/><path d="M0 36 L36 0 L72 36 L36 72Z"/></g><g fill="#dc2626"><circle cx="-36" cy="-36" r="10"/><circle cx="36" cy="-36" r="10"/><circle cx="-36" cy="36" r="10"/><circle cx="36" cy="36" r="10"/></g>';
+  case "river":return s+'<path d="M-122 72 Q-58 -62 24 -52 Q104 -42 82 34 Q66 92 -8 78 Q-66 66 -42 18" fill="none" stroke="#0ea5e9" stroke-width="34" stroke-linecap="round"/><path d="M-122 72 Q-58 -62 24 -52" fill="none" stroke="#bae6fd" stroke-width="8" opacity=".8"/><g fill="#16a34a"><circle cx="-92" cy="-62" r="30"/><circle cx="96" cy="-72" r="26"/></g>';
+  case "kiln":return s+'<path d="M-88 96 L-62 -54 Q0 -96 62 -54 L88 96Z" fill="#b45309"/><path d="M-42 96 L-42 22 Q0 -16 42 22 L42 96Z" fill="#431407"/><path d="M-24 96 Q-34 48 0 24 Q34 48 24 96Z" fill="#f97316"/><path d="M-10 96 Q-14 62 2 44 Q18 64 12 96Z" fill="#facc15"/><g stroke="#7c2d12" stroke-width="6" opacity=".65"><path d="M-76 -8 L76 -8 M-84 40 L84 40"/></g>';
+  case "butterfly":return s+'<g fill="#7c3aed"><ellipse cx="-58" cy="-42" rx="58" ry="40" transform="rotate(-28 -58 -42)"/><ellipse cx="58" cy="-42" rx="58" ry="40" transform="rotate(28 58 -42)"/><ellipse cx="-48" cy="42" rx="48" ry="34" transform="rotate(24 -48 42)"/><ellipse cx="48" cy="42" rx="48" ry="34" transform="rotate(-24 48 42)"/></g><g fill="#c4b5fd"><circle cx="-62" cy="-48" r="13"/><circle cx="62" cy="-48" r="13"/><circle cx="-46" cy="40" r="10"/><circle cx="46" cy="40" r="10"/></g><ellipse cx="0" cy="0" rx="17" ry="72" fill="#2e1065"/><path d="M-6 -66 Q-38 -104 -66 -108 M6 -66 Q38 -104 66 -108" stroke="#2e1065" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-70" cy="-108" r="8" fill="#facc15"/><circle cx="70" cy="-108" r="8" fill="#facc15"/>';
+  case "mudvolcano":case "moonworld":case "hill":case "rocks":case "peak":
+   if(kind==="peak")return s+'<path d="M-132 102 L-34 -92 L18 -28 L58 -118 L132 102Z" fill="#334155"/><path d="M58 -118 L86 -58 L58 -72 L34 -48Z" fill="#f8fafc"/><path d="M-34 -92 L-8 -48 L-34 -60 L-54 -38Z" fill="#e2e8f0"/><path d="M-132 102 L132 102" stroke="'+P.glow+'" stroke-width="7"/><circle cx="96" cy="-96" r="24" fill="url(#goldGrad)"/>';
+   return s+'<path d="M-132 102 L-78 -34 L-34 22 L8 -78 L52 18 L88 -44 L132 102Z" fill="'+(kind==="hill"?"#166534":"#78716c")+'"/><path d="M-78 -34 L-52 102 M8 -78 L8 102 M88 -44 L76 102" stroke="#00000055" stroke-width="7" fill="none"/>'
+   +(kind==="mudvolcano"?'<ellipse cx="8" cy="-78" rx="34" ry="15" fill="#a8a29e"/><path d="M-8 -84 Q2 -126 22 -132 Q34 -104 20 -82Z" fill="#d6d3d1"/><circle cx="34" cy="-116" r="10" fill="#e7e5e4"/>':"")
+   +(kind==="moonworld"?'<circle cx="82" cy="-92" r="30" fill="#fde68a"/><path d="M-104 62 Q0 34 104 62" stroke="#e7e5e4" stroke-width="6" fill="none" opacity=".7"/>':"")
+   +(kind==="hill"?'<g fill="#22c55e"><circle cx="-62" cy="-18" r="28"/><circle cx="34" cy="-34" r="34"/><circle cx="88" cy="-8" r="24"/></g>':"");
+  case "hotspring":return s+'<ellipse cx="0" cy="62" rx="118" ry="42" fill="#0ea5e9"/><ellipse cx="0" cy="54" rx="92" ry="30" fill="#7dd3fc"/><g fill="#78716c"><circle cx="-104" cy="48" r="34"/><circle cx="104" cy="48" r="36"/><circle cx="-66" cy="82" r="28"/><circle cx="70" cy="84" r="30"/></g>'+steam(0,34,"#ffffff")+'<path d="M-70 58 Q0 38 70 58" stroke="#ffffff" stroke-width="6" fill="none" opacity=".75"/>';
+  case "fossil":return s+'<circle cx="0" cy="0" r="96" fill="#d6a35c"/><circle cx="0" cy="0" r="78" fill="#e7c9a9"/><path d="M-58 42 Q-72 -34 8 -58 Q78 -72 72 4 Q66 66 -6 58 Q-52 52 -42 8 Q-34 -30 8 -28 Q42 -24 34 12" fill="none" stroke="#92400e" stroke-width="17" stroke-linecap="round"/><g stroke="#b45309" stroke-width="6"><path d="M-52 -28 L-30 -8 M-12 -52 L2 -24 M42 -44 L34 -12 M58 28 L28 34"/></g>';
+  case "ancientpot":return s+'<path d="M-42 -84 L42 -84 L58 -42 Q96 18 58 76 Q0 112 -58 76 Q-96 18 -58 -42Z" fill="#b45309"/><ellipse cx="0" cy="-84" rx="48" ry="16" fill="#7c2d12"/><path d="M-70 -6 Q0 28 70 -6 M-62 42 Q0 72 62 42" fill="none" stroke="#fde68a" stroke-width="7"/><g fill="#fde68a"><path d="M-36 16 L-18 -8 L0 16 L-18 34Z"/><path d="M8 16 L26 -8 L44 16 L26 34Z"/></g>';
+  case "canal":case "lakebridge":return objectHero("bridge",P)+'<path d="M-118 104 Q-58 84 0 104 T118 104" fill="none" stroke="#38bdf8" stroke-width="9"/>';
+  case "fishpond":return s+'<rect x="-122" y="-58" width="244" height="150" rx="18" fill="#0369a1"/><path d="M-122 -8 L122 -8 M-40 -58 L-40 92 M44 -58 L44 92" stroke="#bae6fd" stroke-width="7" opacity=".75"/><g fill="#f59e0b"><ellipse cx="-76" cy="-32" rx="26" ry="13"/><ellipse cx="8" cy="34" rx="30" ry="15"/><ellipse cx="82" cy="-32" rx="24" ry="12"/></g><g fill="#111827"><circle cx="-62" cy="-36" r="4"/><circle cx="24" cy="30" r="4"/><circle cx="94" cy="-36" r="4"/></g>';
+  default:return s+'<circle cx="0" cy="0" r="76" fill="'+P.glow+'" opacity=".28"/><path d="M0 -92 L24 -28 L92 -24 L38 18 L56 86 L0 46 L-56 86 L-38 18 L-92 -24 L-24 -28Z" fill="url(#goldGrad)"/>';
+ }
+}
+function heroSVG(kind,P){
+ if(["casualshirt","hiking","military","factoryuniform","medicaluniform","fashiondress","suit","officeoutfit","fisher","beachoutfit","safetyuniform","pilotuniform","studentoutfit","farmer","festivalcostume","blueshirt","volunteer","workeroutfit","songjiangcostume","rukaioutfit","bununoutfit","indigenousoutfit","robe","auctionworker","pondworker","familyoutfit"].indexOf(kind)>=0)return outfitHero(kind,P);
+ if(["warehouse","oldhouse","pagoda","temple","templehall","dome","church","artcenter","crane","lighthouse","sugarfactory","university","universitytrio","library","school","shipschool","militaryacademy","exhibition","baroquehouse","stonehouse","hakkahouse","tobaccohouse","castlegate","templegate"].indexOf(kind)>=0)return buildingHero(kind,P);
+ if(["duckbowl","seafood","dumpling","hotpot","noodle","hakkanoodle","bento","banquet","vegetarian","indigenousmeal","marketstall","nightstall","chickenpot","milktea","papayamilk","coffee","tea","honey","jar","ice","icepop","bun","chicken","duck","roastduck","aiyu","pineapple","banana","taro","gourd","gourdart","radish","onion","chayote","redbean","millet","egg","peach","plum","guava","tomato","lychee","longan","jujube","waxapple","melon","fish","milkfish","grouper","fishmarket","squid","oyster","mulletroe","fishball"].indexOf(kind)>=0)return foodHero(kind,P);
+ return objectHero(kind,P);
+}
+function illusSVG(d,key,uid){
+ var m=MOTIFS[d[0]][key],idx=D.indexOf(d),ai=ASPECTS.findIndex(function(a){return a[0]===key;});
+ var P=ILLUS_PALETTES[(idx*3+ai*2)%ILLUS_PALETTES.length];
+ var layout=(idx+ai)%3,heroX=[400,292,508][layout],seed=hashStr(d[0]+key+m[0]);
+ var label=d[0]+ASPECTS[ai][1]+"插圖："+m[0];
+ return '<svg viewBox="0 0 800 450" role="img" aria-label="'+escA(label)+'" preserveAspectRatio="xMidYMid slice">'
+ +'<title>'+escA(label)+'</title><defs>'
+ +'<linearGradient id="sky'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.sky1+'"/><stop offset=".62" stop-color="'+P.sky2+'"/><stop offset="1" stop-color="'+P.deep+'"/></linearGradient>'
+ +'<radialGradient id="orb'+uid+'"><stop offset="0" stop-color="#fff7d6"/><stop offset=".55" stop-color="'+P.warm+'"/><stop offset="1" stop-color="'+P.warm+'" stop-opacity=".25"/></radialGradient>'
+ +'<linearGradient id="water'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5e7a"/><stop offset="1" stop-color="#02131f"/></linearGradient>'
+ +'<linearGradient id="heroGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38e0ff"/><stop offset="1" stop-color="#0b5e7a"/></linearGradient>'
+ +'<linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>'
+ +'</defs>'
+ +sceneBG(m[1],P,seed,uid,layout)
+ +'<circle cx="'+heroX+'" cy="238" r="148" fill="'+ASPECT_COLOR[key]+'" opacity=".14"/><circle cx="'+heroX+'" cy="238" r="124" fill="none" stroke="'+ASPECT_COLOR[key]+'" stroke-width="2" stroke-dasharray="8 10" opacity=".65"/>'
+ +'<g transform="translate('+(heroX-205)+' 330) scale(.44)">'+heroSVG(m[3],P)+'</g>'
+ +'<g transform="translate('+(heroX+205)+' 322) scale(.40)">'+heroSVG(m[4],P)+'</g>'
+ +'<g transform="translate('+heroX+' 244) scale(1.12)">'+heroSVG(m[2],P)+'</g>'
+ +'<rect x="7" y="7" width="786" height="436" rx="18" fill="none" stroke="'+ASPECT_COLOR[key]+'" stroke-width="2.5" opacity=".55"/>'
+ +'<path d="M7 54 L7 25 Q7 7 25 7 L54 7 M746 7 L775 7 Q793 7 793 25 L793 54 M793 396 L793 425 Q793 443 775 443 L746 443 M54 443 L25 443 Q7 443 7 425 L7 396" fill="none" stroke="'+P.soft+'" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
+ +'</svg>';
+}
+function illusCaption(d,key){var ai=ASPECTS.findIndex(function(a){return a[0]===key;});return d[0]+"・"+ASPECTS[ai][1]+"插圖｜"+MOTIFS[d[0]][key][0];}
+
+var detail=document.getElementById('detail');
+var curAspect='food';
+function aspectText(d,key){return d[3+ASPECTS.findIndex(function(a){return a[0]===key;})];}
+var portraits={"鹽埕區": ["奶茶選邊站", "左手樺達，右手雙妃。你問我哪杯好喝，是想害我沒朋友？"], "鼓山區": ["柴山談判代表", "我住美術館，包包買得起。上柴山那根香蕉，我保不住。"], "左營區": ["高鐵站接待員", "你說你到左營了。高鐵、台鐵舊站，還是你在蓮池潭餵魚？"], "楠梓區": ["房價先進製程", "我還沒進台積電，房東已經幫我算好分紅了。"], "三民區": ["市場袋袋相傳", "我媽說去三鳳中街補個貨，沒說要我把兩隻手借她掛。"], "新興區": ["六合夜市臨演", "我平常不逛六合。今天有台北朋友來，我才第一次吃這攤。"], "前金區": ["午休精算師", "從辦公室走到漢神只要五分鐘。從漢神走出來要一個月薪水。"], "苓雅區": ["下班分兩段", "四維路下班打卡，苓雅市場再打一次。雞排算前菜。"], "前鎮區": ["夢時代健走隊", "說好只去吹冷氣。走了一萬步，兩手都沒空按電梯。"], "旗津區": ["風向決定髮型", "我出門有整理頭髮啊。你要看渡輪開之前的照片嗎？"], "小港區": ["自帶消音鍵", "我跟你講一個祕密⋯⋯等一下，這班飛過去再講。"], "岡山區": ["羊肉爐工程師", "羊肉爐少了豆瓣醬，跟機台少一顆螺絲一樣。能動，我不能接受。"], "橋頭區": ["冰棒時區", "一出糖廠站就要買冰。你說等一下？等一下就剩木棒了。"], "燕巢區": ["芭樂口試委員", "你說這顆很脆？坐下來，我切三顆給你重新定義一下。"], "田寮區": ["月球常客", "朋友問我去月世界要帶什麼。我說，帶六個人，土雞才吃得完。"], "阿蓮區": ["登山附贈伴手禮", "本來只是去大崗山走走，下山兩手各提一罐龍眼蜜，剛好練臂力。"], "路竹區": ["產線品管員", "上班挑晶片，下班挑小番茄。這盒有一顆顏色沒跟上。"], "湖內區": ["定位申訴中", "我在高雄的大湖。對，沒有草莓。你先把苗栗那張車票退掉。"], "茄萣區": ["追星看潮汐", "你去興達港追海鮮，我追的那隻有腳環，還會飛。"], "永安區": ["石斑身分證", "這尾石斑哪裡養的我知道。你問我表弟念哪間大學，我要問我媽。"], "彌陀區": ["魚丸測試員", "虱目魚丸有沒有彈性？我阿嬤咬一口，連哪一家做的都講得出來。"], "梓官區": ["漁港失手日記", "我只是去蚵仔寮看一下船。先幫我把冷凍庫清一層出來。"], "鳳山區": ["鳳山還有多遠", "我已經在鳳山了。你也在鳳山？那再給我半小時。"], "林園區": ["下班追水母", "同事以為我下班跑去水族館。我只是在海洋濕地蹲到腿麻。"], "大寮區": ["紅豆餡稽查員", "這叫紅豆餅？皮都咬兩口了，我們大寮的紅豆還沒出場。"], "大樹區": ["水果外交官", "親戚突然傳訊息問我最近好嗎。我看一下月份，玉荷包快熟了。"], "大社區": ["登山熱量會計", "爬觀音山消耗的熱量，一桌土雞就補回來了。蜜棗算水果，另計。"], "仁武區": ["烤鴨代購專線", "我說我要回仁武，群組突然活了。半隻、全隻、骨架要炒辣。"], "鳥松區": ["環湖進度報告", "約好澄清湖跑一圈，第一公里跑了七分鐘，第二公里拍了四十分鐘。"], "旗山區": ["香蕉客服中心", "喂？香蕉蛋糕、香蕉冰、香蕉蛋捲都有。你要香蕉本人喔？"], "美濃區": ["粄條點餐快手", "紙傘慢慢挑，粄條先點。乾的，油蔥多一點，還要一盤野蓮。"], "六龜區": ["氣溫一降就上線", "高雄人說終於可以穿長袖了。我說，寶來那池可以下去了。"], "甲仙區": ["芋頭比例守門員", "芋頭冰要吃得到芋頭塊。只有紫色的話，我自己有色鉛筆。"], "杉林區": ["瓜類空間規劃師", "我爸說送我一顆葫蘆。我以為掛後照鏡，結果得把後座放倒。"], "內門區": ["流水席召集人", "我爸說週末請幾個朋友來家裡吃。剛剛帳篷已經搭到巷口了。"], "茂林區": ["賞蝶反被賞", "我扛著長鏡頭等了兩小時。紫斑蝶停在我頭上，整團都拍到了。"], "桃源區": ["距離單位是彎", "你說導航顯示只剩十公里。我說，先別急著把安全帽拿下來。"], "那瑪夏區": ["賞螢季後勤組", "你說看完螢火蟲還要再來找我。我猜你已經查好水蜜桃產季了。"]}, reader=document.createElement('dialog'), pageNo=0;
+reader.id='reader';reader.setAttribute('aria-label','用偏見畫出高雄人');
+reader.innerHTML='<div aria-live="polite"></div><nav><button>← 上一區</button><button>關閉</button><button>下一區 →</button></nav>';
+document.body.appendChild(reader);
+function portrait(i,large){
+ var n=D[i][0],p=portraits[n],tag=large?'div':'button';
+ return '<'+tag+' class="portrait" '+(large?'':'aria-label="放大閱讀'+n+'人物梗圖" onclick="readPage('+i+')"')+'><span class="headband">用偏見畫出高雄人 <small>'+String(i+1).padStart(2,'0')+' / 38</small></span><span class="split"><span class="face f'+i+'" role="img" aria-label="'+n+p[0]+'插畫"></span><span><strong>'+(large?n.slice(0,-1)+'人｜':'')+p[0]+'</strong><span class="quip">「'+p[1]+'」</span></span></span><span class="footnote">在地玩笑・純屬想像<b>'+(large?n:'放大看圖 ↗')+'</b></span></'+tag+'>';
+}
+function readPage(i){pageNo=(i+38)%38;reader.firstChild.innerHTML=portrait(pageNo,true);if(!reader.open)reader.showModal();reader.scrollTop=0}
+reader.querySelectorAll('button').forEach(function(b,j){b.onclick=function(){if(j===1)reader.close();else readPage(pageNo+j-1)}});
+reader.onkeydown=function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();readPage(pageNo+(e.key==='ArrowLeft'?-1:1))}};
+reader.onclick=function(e){if(e.target===reader)reader.close()};
+
+function renderDetail(){
+ var d=byName[state.sel],g=GROUPS[d[1]];
+ var tabs=ASPECTS.map(function(a){return '<button class="tab" role="tab" id="tab-'+a[0]+'" data-aspect="'+a[0]+'" aria-selected="'+(curAspect===a[0])+'" aria-controls="aspectPanel" tabindex="'+(curAspect===a[0]?'0':'-1')+'">'+a[1]+'</button>';}).join('');
+ var cur=ASPECTS.filter(function(a){return a[0]===curAspect;})[0];
+ var ph=PHOTOS[d[0]];
+ var fig=ph?'<p class="photolabel">實景照片</p><figure class="photo"><img src="'+ph.file+'" alt="'+d[0]+'實景照片：'+ph.title+'"><figcaption>'+d[0]+'實景｜'+ph.title+'｜作者：'+(ph.author||'見來源頁')+'｜授權：'+ph.license+'｜<a href="'+ph.page+'" target="_blank" rel="noopener">Wikimedia Commons 來源</a></figcaption></figure>'
+ :'<p class="photolabel">生活圈示意圖</p><figure class="photo"><img src="'+g.img+'" alt="'+g.cap+'"><figcaption>'+d[0]+'暫無合適授權實景圖，顯示所屬生活圈示意插圖（非實景）</figcaption></figure>';
+ detail.innerHTML='<div class="dbody"><div class="dgroup">'+g.name+' · '+g.sub+'</div><div class="dname">'+d[0]+'</div><p class="dkey">「'+d[2]+'」</p>'
+ +portrait(D.indexOf(d),false)
+ +'<p class="tabhint">點選面向，只顯示該項的插圖與介紹。</p>'
+ +'<div class="tabs" role="tablist" aria-label="選擇面向">'+tabs+'</div>'
+ +'<div class="aspect" id="aspectPanel" role="tabpanel" aria-labelledby="tab-'+curAspect+'">'
+ +'<figure class="illus">'+illusSVG(d,curAspect,'detail')+'<figcaption>'+illusCaption(d,curAspect)+'</figcaption></figure>'
+ +'<h3>'+cur[1]+'｜'+d[0]+'</h3><p>'+aspectText(d,curAspect)+'</p></div>'
+ +fig+'</div>';
+ detail.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){setAspect(t.dataset.aspect);});
+  t.addEventListener('keydown',function(e){
+   var idx=ASPECTS.findIndex(function(a){return a[0]===curAspect;}),n=null;
+   if(e.key==='ArrowRight')n=(idx+1)%4;else if(e.key==='ArrowLeft')n=(idx+3)%4;
+   if(n!==null){e.preventDefault();setAspect(ASPECTS[n][0]);var nt=detail.querySelector('.tab[data-aspect="'+ASPECTS[n][0]+'"]');if(nt)nt.focus();}
+  });
+ });
+}
+function syncChips(){
+ document.querySelectorAll('#aspectChips .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.aspect===state.aspect?'true':'false');});
+}
+function setAspect(key){
+ curAspect=key;state.aspect=key;syncChips();renderDetail();renderGrid();renderGroups();
+}
+function select(name,scroll){
+ state.sel=name;
+ select3D(name);
+ document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('sel',c.dataset.name===name);});
+ renderDetail();
+ if(scroll&&window.innerWidth<=900){detail.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+/* legend */
+document.getElementById('legend').innerHTML=Object.keys(GROUPS).map(function(k){var g=GROUPS[k];return '<span style="color:'+g.color+'"><i style="background:'+g.fill+';border:1px solid '+g.color+'"></i></span><span style="margin-left:-10px">'+g.name+'（'+D.filter(function(d){return d[1]===k;}).length+' 區）</span>';}).join('');
+/* groups cards：選定面向時只呈現該面向重點 */
+function renderGroups(){
+ document.getElementById('groups').innerHTML=Object.keys(GROUPS).map(function(k){var g=GROUPS[k];
+  var rows=ASPECTS.filter(function(a){return state.aspect==='all'||a[0]===state.aspect;})
+   .map(function(a){return '<div class="row"><b>'+a[1]+'</b>　'+g[a[0]]+'</div>';}).join('');
+  return '<article class="gcard"><img src="'+g.img+'" alt="'+g.cap+'" loading="lazy"><div class="gbody"><h3 style="color:'+g.color+'">'+g.name+'</h3><p>'+g.desc+'</p>'
+  +rows
+  +'<p style="margin-top:8px">'+D.filter(function(d){return d[1]===k;}).map(function(d){return d[0];}).join('・')+'</p></div></article>';}).join('');
+}
+/* aspect chips */
+var chipsBox=document.getElementById('aspectChips');
+[['all','全部']].concat(ASPECTS).forEach(function(a){
+ var b=document.createElement('button');b.className='chip';b.dataset.aspect=a[0];b.textContent=a[1];b.setAttribute('aria-pressed',a[0]==='all'?'true':'false');
+ b.addEventListener('click',function(){
+  if(a[0]==='all'){state.aspect='all';syncChips();renderGrid();renderGroups();}
+  else setAspect(a[0]);
+ });
+ chipsBox.appendChild(b);
+});
+/* grid */
+var grid=document.getElementById('grid');
+function matches(d){
+ if(!state.q)return true;
+ var hay=portraits[d[0]].join(' ')+d.join(' ')+GROUPS[d[1]].name;
+ return state.q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;});
+}
+function renderGrid(){
+ var list=D.filter(matches);
+ document.getElementById('count').textContent='顯示 '+list.length+' / 38 區'+(state.aspect!=='all'?'，以「'+ASPECTS.filter(function(a){return a[0]===state.aspect;})[0][1]+'」面向呈現':'');
+ document.getElementById('empty').hidden=list.length>0;
+ grid.innerHTML=list.map(function(d){
+  var key=state.aspect==='all'?curAspect:state.aspect;
+  var label=ASPECTS.filter(function(a){return a[0]===key;})[0][1];
+  return '<button class="card'+(d[0]===state.sel?' sel':'')+'" data-name="'+d[0]+'" aria-label="'+d[0]+' '+label+'"><div class="thumb" aria-hidden="true">'+illusSVG(d,key,'g'+D.indexOf(d))+'</div><div class="cg">'+GROUPS[d[1]].name+'</div><h3>'+d[0]+'</h3><p class="ck">'+d[2]+'</p><div class="ca">'+label+'｜'+MOTIFS[d[0]][key][0]+'</div><p>'+aspectText(d,key)+'</p></button>';
+ }).join('');
+ grid.querySelectorAll('.card').forEach(function(c){c.addEventListener('click',function(){
+   select(c.dataset.name,true);
+   if(window.innerWidth>900)document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});
+ });});
+ dim3D();
+}
+document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value.trim();renderGrid();});
+renderGroups();renderGrid();select(state.sel,false);
+</script>
+</body>
+</html>
